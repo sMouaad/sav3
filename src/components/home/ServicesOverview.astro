@@ -1,6 +1,9 @@
 ---
+import type { ImageMetadata } from 'astro';
+import { Picture } from 'astro:assets';
 import Icon from '../Icon.astro';
 import SectionHeading from '../SectionHeading.astro';
+import { servicePhotos, type ServiceKey } from '../../config/service-photos';
 import { useT } from '../../i18n';
 import { path, type Lang } from '../../i18n/routes';
 
@@ -10,47 +13,81 @@ interface Props {
 const { lang } = Astro.props;
 const t = useT(lang);
 const s = t.home.services;
-const anchorFor = (key: string) => t.anchors[key as 'commercial' | 'residential' | 'specialized'];
+
+/*
+ * Mosaïque : la 1re carte (commercial) occupe la colonne de gauche sur toute la hauteur,
+ * les deux autres s'empilent à droite (colonnes 7fr / 5fr au-delà de 60em, conteneur max 1216 px).
+ *
+ * La photo est recadrée en `object-fit: cover` : quand la carte est plus « haute » que la photo,
+ * l'image est affichée plus large que la carte (hauteur × ratio). Les `sizes` prennent donc
+ * le maximum entre la largeur de la carte et cette largeur recadrée.
+ * Hauteurs des cartes : mobile 22rem (352 px) ; bureau 19rem (304 px), carte principale 2 × 19rem + 1rem (624 px).
+ */
+const sizesFor = (lead: boolean, photo: ImageMetadata) => {
+  const ratio = photo.width / photo.height;
+  const cropped = (height: number) => `${Math.ceil(height * ratio)}px`;
+  return lead
+    ? `(min-width: 76em) max(700px, ${cropped(624)}), (min-width: 60em) max(56vw, ${cropped(624)}), max(100vw, ${cropped(352)})`
+    : `(min-width: 76em) max(500px, ${cropped(304)}), (min-width: 60em) max(40vw, ${cropped(304)}), max(100vw, ${cropped(352)})`;
+};
+const widthsFor = (photo: ImageMetadata) => [480, 700, 1000, 1400, 1900].filter((w) => w <= photo.width);
 ---
 
 <section class="section" aria-labelledby="services-title">
   <div class="container">
-    <SectionHeading id="services-title" eyebrow={s.eyebrow} title={s.title} intro={s.intro} layout="split" />
+    <SectionHeading id="services-title" title={s.title} intro={s.intro} layout="split" />
 
-    <ul class="cards" role="list">
+    <ul class="mosaic" role="list">
       {
-        t.categories.map((cat, i) => (
-          <li class="card" data-reveal>
-            <div class="card__top">
-              <span class:list={['hex-badge', i === 0 && 'hex-badge--navy', i === 2 && 'hex-badge--gold']}>
-                <Icon name={cat.icon} />
-              </span>
-              <span class="card__index" aria-hidden="true">0{i + 1}</span>
-            </div>
-            <h3>
-              <a href={path('services', lang, anchorFor(cat.key))} class="card__link">
-                {cat.name}
-              </a>
-            </h3>
-            <p class="card__summary">{cat.summary}</p>
-            <ul class="card__list" role="list">
-              {cat.highlights.map((item) => (
-                <li>
-                  <Icon name="check" size={18} strokeWidth={2.25} />
-                  {item}
-                </li>
-              ))}
-            </ul>
-            <span class="card__more" aria-hidden="true">
-              {s.cardLink}
-              <Icon name="arrowRight" size={18} />
-            </span>
-          </li>
-        ))
+        t.categories.map((cat, i) => {
+          const key = cat.key as ServiceKey;
+          const photo = servicePhotos[key];
+          const lead = i === 0;
+          return (
+            <li class:list={['svc', { 'svc--lead': lead }]}>
+              {photo ? (
+                <Picture
+                  src={photo}
+                  alt={cat.imageAlt}
+                  width={Math.min(photo.width, lead ? 1900 : 1400)}
+                  widths={widthsFor(photo)}
+                  sizes={sizesFor(lead, photo)}
+                  formats={['avif', 'webp']}
+                  loading="lazy"
+                  decoding="async"
+                  class="svc__img"
+                />
+              ) : (
+                <div class="svc__img svc__img--todo" data-todo="D6">
+                  <span class="svc__todo">
+                    <Icon name="image" size={16} />
+                    {s.photoPlaceholder}
+                  </span>
+                </div>
+              )}
+              <div class="svc__body">
+                <h3>
+                  <a href={path('services', lang, t.anchors[key])} class="svc__link">
+                    {cat.name}
+                  </a>
+                </h3>
+                <ul class="svc__points" role="list">
+                  {cat.cardPoints.map((point) => (
+                    <li>{point}</li>
+                  ))}
+                </ul>
+                <span class="svc__more" aria-hidden="true">
+                  {s.cardLink}
+                  <Icon name="arrowRight" size={18} />
+                </span>
+              </div>
+            </li>
+          );
+        })
       }
     </ul>
 
-    <div class="footnote" data-reveal>
+    <div class="footnote">
       <span class="hex-badge hex-badge--sm hex-badge--gold"><Icon name="clipboard" /></span>
       <p>{s.footnote}</p>
       <a class="text-link" href={path('quote', lang)}>
@@ -62,106 +99,156 @@ const anchorFor = (key: string) => t.anchors[key as 'commercial' | 'residential'
 </section>
 
 <style>
-  .cards {
+  .mosaic {
     display: grid;
-    gap: 1.25rem;
+    gap: 1rem;
   }
-  .card {
+
+  /* ---------- Carte : photo en fond, texte en bas ---------- */
+  .svc {
     position: relative;
+    isolation: isolate;
     display: flex;
     flex-direction: column;
-    padding: clamp(1.5rem, 3vw, 2.25rem);
-    border: 1px solid var(--line);
+    justify-content: flex-end;
+    min-height: 22rem;
+    overflow: hidden;
     border-radius: var(--radius-lg);
-    background: var(--surface);
-    box-shadow: var(--shadow-sm);
-    transition:
-      transform 0.3s var(--ease),
-      box-shadow 0.3s var(--ease),
-      border-color 0.3s var(--ease);
+    background: var(--navy-900);
+    color: #fff;
   }
-  .card:hover {
-    transform: translateY(-4px);
-    border-color: var(--blue-300);
-    box-shadow: var(--shadow-lg);
+  .svc :global(picture) {
+    display: contents;
   }
-  .card:focus-within {
-    border-color: var(--blue-500);
+  .svc :global(img),
+  .svc__img {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
   }
-  .card__top {
-    display: flex;
+  @media (prefers-reduced-motion: no-preference) {
+    .svc :global(img) {
+      transition: transform 0.8s var(--ease);
+    }
+    .svc:hover :global(img),
+    .svc:focus-within :global(img) {
+      transform: scale(1.04);
+    }
+  }
+
+  /* Emplacement neutre tant que la photo n'est pas fournie (D6).
+     Fond volontairement clair : c'est le pire cas pour le contraste du texte blanc. */
+  .svc__img--todo {
+    background: repeating-linear-gradient(135deg, #dfe6ee 0 14px, #e9eef4 14px 28px);
+  }
+  .svc__todo {
+    position: absolute;
+    top: 1rem;
+    left: 1rem;
+    display: inline-flex;
     align-items: center;
-    justify-content: space-between;
-    margin-bottom: 1.5rem;
+    gap: 0.4rem;
+    padding: 0.35rem 0.75rem;
+    border: 1.5px dashed var(--navy-700);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--navy-900);
+    font-size: var(--fs-xs);
+    font-weight: 700;
   }
-  .card__index {
-    color: #8194ab; /* 3,1:1 sur blanc — seuil AA pour grand texte */
-    font-size: 2.25rem;
+
+  /* Dégradé sous le texte : il est porté par le bloc de texte lui-même, donc il suit sa hauteur.
+     Partout où il y a du texte, le voile marine est opaque à ≥ 82 % : blanc sur le pire fond
+     (photo blanche) ≈ 10:1, et l'or des puces ≈ 5:1. Le contraste AA ne dépend donc pas de la photo. */
+  .svc__body {
+    display: grid;
+    gap: 0.85rem;
+    padding: 6rem clamp(1.5rem, 3vw, 2.25rem) clamp(1.5rem, 3vw, 2.25rem);
+    background: linear-gradient(
+      to top,
+      rgb(11 30 66 / 0.94) 0%,
+      rgb(11 30 66 / 0.82) calc(100% - 6rem),
+      rgb(11 30 66 / 0) 100%
+    );
+  }
+  .svc h3 {
+    max-width: 18ch;
+    color: #fff;
+    font-size: clamp(1.5rem, 1.25rem + 1vw, 2rem);
     font-weight: 800;
-    letter-spacing: -0.04em;
-    line-height: 1;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
   }
-  .card h3 {
-    font-size: clamp(1.25rem, 1.1rem + 0.5vw, 1.5rem);
+  .svc--lead h3 {
+    font-size: clamp(1.75rem, 1.35rem + 1.6vw, 2.625rem);
   }
+
   /* Toute la carte est cliquable, mais un seul lien est annoncé */
-  .card__link {
+  .svc__link {
+    color: inherit;
     text-decoration: none;
   }
-  .card__link::after {
+  .svc__link::after {
     content: '';
     position: absolute;
     inset: 0;
+    z-index: 1;
     border-radius: inherit;
   }
-  .card__link:focus-visible {
+  /* Anneau de focus tracé sur la carte elle-même, à l'extérieur, pour ne pas être rogné par overflow: hidden */
+  .svc__link:focus-visible {
     outline: none;
   }
-  .card__link:focus-visible::after {
+  .svc:has(.svc__link:focus-visible) {
     outline: 3px solid var(--gold-500);
     outline-offset: 3px;
   }
-  .card__summary {
-    margin-top: 0.75rem;
-    color: var(--muted);
-    font-size: var(--fs-sm);
-  }
-  .card__list {
+
+  .svc__points {
     display: grid;
-    gap: 0.55rem;
-    margin: 1.5rem 0 2rem;
-    padding-top: 1.5rem;
-    border-top: 1px dashed var(--line-strong);
-    color: var(--ink-2);
+    gap: 0.4rem;
+    color: #e6ecf5;
     font-size: var(--fs-sm);
     font-weight: 550;
   }
-  .card__list li {
+  .svc__points li {
     display: flex;
-    gap: 0.6rem;
-    line-height: 1.45;
+    align-items: baseline;
+    gap: 0.65rem;
+    line-height: 1.4;
   }
-  .card__list :global(svg) {
+  /* Puce hexagonale or, reprise du logo */
+  .svc__points li::before {
+    content: '';
     flex: none;
-    color: var(--blue-600);
-    margin-top: 0.05rem;
+    width: 0.55rem;
+    height: 0.62rem;
+    background: var(--gold-500);
+    clip-path: var(--hex);
+    transform: translateY(0.05rem);
   }
-  .card__more {
+
+  .svc__more {
     display: inline-flex;
     align-items: center;
     gap: 0.45rem;
-    margin-top: auto;
-    color: var(--blue-600);
+    margin-top: 0.35rem;
+    color: #fff;
     font-size: var(--fs-sm);
     font-weight: 700;
+    text-decoration: underline;
+    text-decoration-color: rgb(255 255 255 / 0);
+    text-underline-offset: 0.3em;
   }
-  .card__more :global(svg) {
-    transition: transform 0.25s var(--ease);
-  }
-  .card:hover .card__more :global(svg) {
-    transform: translateX(4px);
+  .svc:hover .svc__more,
+  .svc:focus-within .svc__more {
+    text-decoration-color: var(--gold-500);
   }
 
+  /* ---------- Note sous les cartes ---------- */
   .footnote {
     display: flex;
     flex-wrap: wrap;
@@ -180,8 +267,15 @@ const anchorFor = (key: string) => t.anchors[key as 'commercial' | 'residential'
   }
 
   @media (min-width: 60em) {
-    .cards {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+    .mosaic {
+      grid-template-columns: 7fr 5fr;
+      grid-auto-rows: minmax(19rem, auto);
+    }
+    .svc {
+      min-height: 0;
+    }
+    .svc--lead {
+      grid-row: span 2;
     }
   }
 </style>

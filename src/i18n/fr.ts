@@ -5,8 +5,8 @@
  */
 export const fr = {
   meta: {
-    siteName: 'SAV3GROUP Corporation Ottawa Ltd',
-    ogImageAlt: 'SAV3GROUP Corporation Ottawa Ltd — Power • Passion • Integrity',
+    siteName: 'SAV3GROUP',
+    ogImageAlt: 'Logo SAV3GROUP et slogan « Des espaces impeccables. Une confiance durable. » : entretien ménager commercial, résidentiel et industriel à Ottawa, Gatineau et leurs régions environnantes, au Québec et en Ontario',
   },
 
   common: {
@@ -21,7 +21,7 @@ export const fr = {
     backHome: "Retour à l'accueil",
     home: 'Accueil',
     breadcrumb: "Fil d'Ariane",
-    homeAria: 'SAV3GROUP Corporation Ottawa Ltd, accueil',
+    homeAria: 'SAV3GROUP, accueil',
     optional: 'facultatif',
   },
 
@@ -32,7 +32,7 @@ export const fr = {
     faq: 'faq',
     commercial: 'commercial',
     residential: 'residentiel',
-    specialized: 'specialise',
+    industrial: 'industriel',
   },
 
   nav: {
@@ -43,23 +43,53 @@ export const fr = {
     careers: 'Carrières',
   },
 
+  /**
+   * Les trois catégories de services.
+   * Textes fournis par le client : docs/contenu/services-fr.md (ne pas réécrire le fond).
+   * `cardPoints` : intitulés repris mot pour mot du texte client, affichés sur les cartes de l'accueil.
+   * `imageAlt` : À REMPLACER avec la photo de la catégorie (décision D6). Les photos se branchent dans
+   * src/config/service-photos.ts ; tant qu'elles valent null, la carte affiche un emplacement neutre.
+   * `groups[].title` vide : liste sans sous-titre.
+   */
   categories: [
     {
       key: 'commercial',
       icon: 'building',
       name: 'Commercial et institutionnel',
       short: 'Commercial',
-      summary: "Bureaux, commerces, cliniques, entrepôts et immeubles : un entretien planifié selon le rythme de vos activités.",
-      highlights: ['Bureaux et espaces administratifs', 'Magasins et grandes surfaces', 'Cliniques et cabinets', "Préposé à l'entretien de jour"],
-      intro: "Un programme d'entretien régulier, organisé selon vos horaires, l'achalandage et les exigences propres à chaque site.",
-      note: "En milieu de soins, nos interventions portent sur les zones non critiques — accueil, bureaux, salles d'attente et surfaces courantes — selon les protocoles applicables.",
-      services: [
-        { icon: 'briefcase', title: 'Bureaux et espaces administratifs', text: 'Postes de travail, salles de réunion, réceptions, cuisines, salles de pause, sanitaires et espaces communs.', tag: 'Entretien régulier' },
-        { icon: 'store', title: 'Magasins et grandes surfaces', text: 'Allées de vente, entrées, caisses, zones de produits frais, arrière-boutiques, entrepôts et toilettes.', tag: 'Commerce de détail' },
-        { icon: 'stethoscope', title: 'Cliniques et cabinets', text: "Entretien des aires d'accueil, bureaux, salles d'attente et surfaces courantes selon les protocoles applicables.", tag: 'Milieux de soins non critiques' },
-        { icon: 'warehouse', title: 'Entrepôts et installations', text: 'Nettoyage des zones de circulation, espaces de travail, salles du personnel et surfaces accessibles.', tag: 'Sites industriels légers' },
-        { icon: 'buildings', title: 'Immeubles et copropriétés', text: "Halls d'entrée, ascenseurs, couloirs, escaliers, vitres intérieures et parties communes.", tag: 'Gestion immobilière' },
-        { icon: 'userCheck', title: "Préposé à l'entretien de jour", text: "Présence sur place pour l'entretien continu des toilettes, poubelles, entrées et lieux achalandés.", tag: 'Service « day porter »' },
+      imageAlt: '',
+      cardPoints: ['Entretien et remise en état des planchers', 'Nettoyage commercial régulier', 'Nettoyage spécialisé'],
+      heading: "Nos services d'entretien ménager commercial",
+      intro:
+        "SAV3GROUP offre des services de nettoyage et d'entretien des planchers pour les commerces, les bureaux, les cliniques et les autres établissements commerciaux à Ottawa et à Gatineau. Que vous ayez besoin d'un entretien régulier ou d'une remise en état ponctuelle, nous adaptons nos interventions à vos horaires et à l'achalandage de vos locaux.",
+      groups: [
+        {
+          title: 'Entretien et remise en état des planchers',
+          items: [
+            { title: 'Décapage et cirage', text: "Retrait des anciennes couches de fini et application d'un nouveau fini protecteur sur les revêtements compatibles, comme les carreaux de vinyle de composition (VCT)." },
+            { title: 'Polissage et lustrage', text: 'Restauration de la brillance des planchers et atténuation des marques de passage.' },
+            { title: 'Lavage mécanique des planchers', text: "Nettoyage à l'autolaveuse des grandes surfaces, des allées commerciales et des zones à fort achalandage." },
+            { title: 'Nettoyage en profondeur des sols', text: "Nettoyage des bordures, des coins et des zones difficiles d'accès où la saleté s'accumule." },
+            { title: 'Nettoyage des tapis et carpettes', text: 'Aspiration, traitement des taches et nettoyage en profondeur par extraction, selon le type de tapis.' },
+          ],
+        },
+        {
+          title: 'Nettoyage commercial régulier',
+          items: [
+            { title: 'Commerces et bureaux', text: 'Dépoussiérage, aspiration, lavage des sols et vidage des poubelles.' },
+            { title: 'Toilettes et salles de pause', text: "Nettoyage des lavabos, cuvettes, comptoirs, tables, micro-ondes et planchers, avec réapprovisionnement des produits d'hygiène." },
+            { title: 'Entrées et espaces communs', text: "Nettoyage des portes vitrées, des tapis d'entrée, des couloirs et des aires d'accueil." },
+            { title: 'Désinfection des points de contact', text: 'Entretien ciblé des poignées, interrupteurs, rampes et autres surfaces fréquemment touchées.' },
+            { title: 'Service de préposé de jour (day porter)', text: "Vérifications pendant les heures d'ouverture, entretien des toilettes et des entrées, vidage des poubelles et intervention en cas de déversement." },
+          ],
+        },
+        {
+          title: 'Nettoyage spécialisé',
+          items: [
+            { title: 'Nettoyage après construction ou rénovation', text: "Dépoussiérage des surfaces, nettoyage des vitres accessibles et lavage des planchers avant l'ouverture ou la réoccupation des locaux." },
+            { title: 'Nettoyage en profondeur ponctuel', text: 'Remise en état des espaces qui nécessitent un entretien plus poussé, notamment après des travaux, un déménagement ou une période de fort achalandage.' },
+          ],
+        },
       ],
     },
     {
@@ -67,41 +97,53 @@ export const fr = {
       icon: 'house',
       name: 'Résidentiel',
       short: 'Résidentiel',
-      summary: 'Maisons, condos et logements locatifs : un entretien régulier ou ponctuel, selon vos priorités.',
-      highlights: ['Ménage de maisons et de condos', 'Grand ménage en profondeur', 'Avant ou après un déménagement', 'Logements locatifs'],
-      intro: 'Un service attentif et discret, avec une liste de tâches établie selon votre domicile et votre rythme de vie.',
-      note: 'La liste des tâches, la fréquence et la durée de chaque visite sont convenues avec vous avant la première intervention.',
-      services: [
-        { icon: 'house', title: 'Ménage de maisons et de condos', text: 'Époussetage, surfaces, cuisine, salles de bain, sols, aspirateur et entretien des pièces de vie.', tag: 'Régulier ou ponctuel' },
-        { icon: 'sparkles', title: 'Grand ménage en profondeur', text: 'Nettoyage détaillé des plinthes, portes, surfaces accessibles, recoins, cuisines et sanitaires.', tag: 'Grand ménage saisonnier' },
-        { icon: 'truck', title: 'Avant ou après un déménagement', text: "Préparation d'un logement à l'arrivée ou au départ : armoires accessibles, surfaces, pièces et planchers.", tag: 'Entrée / sortie' },
-        { icon: 'paintRoller', title: 'Après des travaux résidentiels', text: "Enlèvement de la poussière fine et nettoyage des surfaces après rénovation, selon l'état des lieux.", tag: 'Après rénovation' },
-        { icon: 'key', title: 'Logements locatifs', text: 'Remise en état des espaces entre occupants ou séjours, selon un cahier des charges établi.', tag: 'Locations et gestionnaires' },
-        { icon: 'sliders', title: 'Entretien personnalisé', text: 'Priorités particulières, fréquence flexible et liste de tâches adaptée à votre domicile.', tag: 'Sur demande' },
+      imageAlt: '',
+      cardPoints: ['Ménage résidentiel régulier', 'Nettoyage Airbnb et locations de courte durée', 'Nettoyage avant ou après un déménagement'],
+      heading: "Nos services d'entretien ménager résidentiel",
+      intro:
+        "SAV3GROUP offre des services de nettoyage pour les maisons, les condos, les appartements et les logements de courte durée à Ottawa, à Gatineau et dans d'autres secteurs de l'Ontario et du Québec.",
+      groups: [
+        {
+          title: '',
+          items: [
+            { title: 'Nettoyage Airbnb et locations de courte durée', text: 'Ménage entre deux séjours, nettoyage de la cuisine et des salles de bain, changement de la literie fournie et préparation du logement pour les prochains voyageurs.' },
+            { title: 'Nettoyage avant la mise en location', text: "Préparation des appartements et des condos avant les visites ou l'arrivée d'un nouveau locataire. Le service peut inclure le nettoyage des armoires, des électroménagers et des plinthes." },
+            { title: 'Nettoyage avant ou après un déménagement', text: "Nettoyage des pièces, des placards, des salles de bain et des planchers avant l'emménagement ou après la remise des clés." },
+            { title: 'Ménage résidentiel régulier', text: 'Dépoussiérage, aspiration, lavage des sols et entretien de la cuisine et des salles de bain, selon la fréquence souhaitée.' },
+            { title: 'Grand ménage ponctuel', text: "Nettoyage approfondi des surfaces, des plinthes et des zones difficiles d'accès." },
+            { title: 'Lavage de vitres résidentielles', text: 'Nettoyage des vitres intérieures et extérieures accessibles, des portes vitrées et des cadres.' },
+          ],
+        },
       ],
     },
     {
-      key: 'specialized',
-      icon: 'sparkles',
-      name: 'Nettoyage spécialisé',
-      short: 'Spécialisé',
-      summary: 'Après construction, planchers, tapis et vitres : des interventions ciblées, évaluées au cas par cas.',
-      highlights: ['Après construction et rénovation', 'Entretien des planchers', 'Tapis et moquettes', 'Vitres et surfaces vitrées accessibles'],
-      intro: "Des interventions ponctuelles ou planifiées qui demandent une méthode, un équipement et une évaluation propres à chaque projet.",
-      note: "Les vitres sont nettoyées lorsqu'elles sont accessibles, sans intervention en hauteur non prévue. Les méthodes pour les planchers et les tapis dépendent du revêtement et sont confirmées après évaluation.",
-      services: [
-        { icon: 'hardHat', title: 'Après construction et rénovation', text: 'Nettoyage initial et final : poussières, surfaces, vitrages accessibles, sols et préparation avant occupation.', tag: 'Chantiers achevés' },
-        { icon: 'layers', title: 'Entretien des planchers', text: "Balayage mécanisé, lavage à l'autorécureuse, décapage, cirage et remise en état selon le revêtement.", tag: 'Sols commerciaux' },
-        { icon: 'waves', title: 'Tapis et moquettes', text: "Aspiration approfondie, détachage et nettoyage selon la fibre, la méthode et l'équipement convenus.", tag: 'Sur évaluation' },
-        { icon: 'window', title: 'Vitres et surfaces vitrées', text: 'Portes vitrées, cloisons, vitrines et vitres intérieures accessibles, sans interventions en hauteur non prévues.', tag: 'Accessibilité à confirmer' },
-        { icon: 'sprayCan', title: 'Nettoyage en profondeur', text: 'Interventions ciblées sur les zones très sollicitées, les saletés accumulées et les espaces à remettre à niveau.', tag: 'Ponctuel' },
-        { icon: 'droplets', title: 'Entretien des sanitaires', text: "Nettoyage, approvisionnement, désinfection des points de contact et suivi de la propreté des salles d'eau.", tag: 'Selon protocole' },
+      key: 'industrial',
+      icon: 'warehouse',
+      name: 'Industriel',
+      short: 'Industriel',
+      imageAlt: '',
+      cardPoints: ['Lavage mécanique des planchers', 'Dégraissage des sols', 'Nettoyage des quais de chargement'],
+      heading: "Nos services d'entretien ménager industriel",
+      intro:
+        "SAV3GROUP offre des services de nettoyage pour les entrepôts, les centres de distribution, les ateliers et les installations industrielles à Ottawa, à Gatineau et dans d'autres secteurs de l'Ontario et du Québec. Nous adaptons nos interventions à vos horaires de production et aux zones de circulation de votre établissement.",
+      groups: [
+        {
+          title: '',
+          items: [
+            { title: 'Lavage mécanique des planchers', text: "Nettoyage à l'autolaveuse des sols en béton, des allées d'entrepôt et des zones de circulation." },
+            { title: 'Dégraissage des sols', text: "Nettoyage ciblé des traces d'huile et de graisse sur les surfaces compatibles." },
+            { title: 'Nettoyage des quais de chargement', text: "Balayage et lavage des quais, des accès et des zones de réception et d'expédition." },
+            { title: 'Dépoussiérage des surfaces accessibles', text: 'Entretien des rayonnages, des rebords et des surfaces de travail.' },
+            { title: 'Entretien des espaces du personnel', text: 'Nettoyage des bureaux, des vestiaires, des toilettes et des salles de pause.' },
+            { title: 'Nettoyage après travaux', text: 'Élimination de la poussière et des résidus de travaux sur les surfaces et les planchers avant la remise en service des locaux.' },
+          ],
+        },
       ],
     },
   ],
 
   home: {
-    title: 'SAV3GROUP Corporation Ottawa Ltd | Entretien ménager commercial et résidentiel à Ottawa–Gatineau',
+    title: 'SAV3GROUP | Entretien ménager commercial et résidentiel à Ottawa–Gatineau',
     description: "Entretien ménager commercial et résidentiel à Ottawa et Gatineau : bureaux, commerces, cliniques, immeubles, nettoyage après construction et entretien des planchers. Demandez une soumission gratuite.",
     hero: {
       eyebrow: 'Entretien ménager · Ottawa et Gatineau',
@@ -109,7 +151,7 @@ export const fr = {
       lead: 'Nettoyage commercial et résidentiel adapté à chaque espace. Des équipes coordonnées, des méthodes rigoureuses et un service qui reflète vos exigences.',
       secondary: 'Découvrir nos services',
       points: ['Plans sur mesure', 'Suivi de la qualité', 'Commercial et résidentiel'],
-      imageAlt: "Préposée à l'entretien qui nettoie une fenêtre, gants et équipement de protection",
+      imageAlt: "Préposée à l'entretien en polo noir aux couleurs de l'entreprise, qui essuie un bureau avec un chiffon en microfibre bleu",
       cardLabel: 'Notre engagement',
       cardText: 'La qualité ne se promet pas seulement.',
       cardStrong: 'Elle se vérifie.',
@@ -122,10 +164,11 @@ export const fr = {
       { icon: 'shield', title: 'Qualité suivie', text: 'Vérifications et ajustements' },
     ],
     services: {
-      eyebrow: 'Nos services',
       title: ['Un seul partenaire.', 'Des solutions complètes.'],
       intro: "De l'entretien quotidien au nettoyage spécialisé, nous adaptons le travail à vos lieux, à vos horaires et à vos priorités.",
       cardLink: 'Voir le détail',
+      /** Marqueur visible tant que la photo de la catégorie n'est pas fournie (D6). */
+      photoPlaceholder: 'Photo à remplacer',
       footnote: "Une prestation particulière ? Les méthodes, l'équipement, la fréquence et la disponibilité sont confirmés lors de l'évaluation du projet.",
       footnoteLink: 'Parlons-en',
     },
@@ -180,7 +223,7 @@ export const fr = {
     },
     about: {
       eyebrow: 'À propos',
-      title: ['SAV3GROUP Corporation', 'Ottawa Ltd'],
+      title: ['SAV3GROUP'],
       lead: "Une entreprise de services d'entretien ménager qui privilégie la fiabilité, la coordination et la qualité de chaque intervention.",
       text: 'Que vous gériez un magasin, des bureaux, un immeuble, un chantier ou une résidence, notre objectif est simple : construire un programme de nettoyage clair, adapté et durable.',
       cta: 'Discuter de votre projet',
@@ -197,7 +240,7 @@ export const fr = {
       intro: 'Voici les réponses aux questions les plus courantes avant de demander une soumission.',
       items: [
         { q: 'Offrez-vous des services commerciaux et résidentiels ?', a: "Oui. Nous étudions les besoins des entreprises, des gestionnaires d'immeubles et des particuliers dans la région d'Ottawa–Gatineau." },
-        { q: 'Quelles régions desservez-vous ?', a: 'Ottawa, Gatineau et les environs, selon la disponibilité des équipes. Indiquez votre ville dans la demande de soumission.' },
+        { q: 'Quelles régions desservez-vous ?', a: 'Ottawa, Gatineau et leurs régions environnantes, au Québec et en Ontario. Indiquez votre ville dans la demande de soumission.' },
         { q: 'Peut-on réserver des nettoyages réguliers ou ponctuels ?', a: 'Oui. La fréquence peut être quotidienne, hebdomadaire, mensuelle ou ponctuelle selon vos besoins et les disponibilités confirmées.' },
         { q: 'Faites-vous le nettoyage après construction ?', a: "Nous évaluons les projets de nettoyage après travaux, y compris la poussière, les surfaces, les vitrages accessibles et les planchers. La soumission précise l'étendue des tâches." },
         { q: "Intervenez-vous en dehors des heures d'ouverture ?", a: "Les horaires d'intervention sont organisés selon les besoins du site, l'accès aux lieux et les disponibilités de l'équipe. Contactez-nous pour étudier votre demande." },
@@ -219,13 +262,12 @@ export const fr = {
   },
 
   services: {
-    title: 'Nos services | Entretien commercial, résidentiel et spécialisé | SAV3GROUP',
-    description: "Entretien de bureaux, commerces, cliniques et immeubles, ménage résidentiel, nettoyage après construction, planchers, tapis et vitres à Ottawa et Gatineau.",
+    title: 'Nos services | Entretien commercial, résidentiel et industriel | SAV3GROUP',
+    description: "Entretien ménager commercial, résidentiel et industriel à Ottawa et Gatineau : planchers, bureaux et commerces, nettoyage après construction, locations de courte durée, déménagements, entrepôts et quais de chargement.",
     eyebrow: 'Nos services',
     heading: "Des solutions d'entretien complètes",
-    lead: "Commercial, résidentiel ou spécialisé : chaque prestation est adaptée à vos lieux, à vos horaires et à vos priorités. L'étendue exacte des tâches est confirmée lors de l'évaluation.",
+    lead: "Commercial, résidentiel ou industriel : chaque prestation est adaptée à vos lieux, à vos horaires et à vos priorités. L'étendue exacte des tâches est confirmée lors de l'évaluation.",
     jumpLabel: 'Catégories de services',
-    noteLabel: 'Bon à savoir',
     quoteFor: 'Demander une soumission',
   },
 
@@ -266,7 +308,7 @@ export const fr = {
   },
 
   quote: {
-    title: 'Demande de soumission gratuite | SAV3GROUP Corporation Ottawa Ltd',
+    title: 'Demande de soumission gratuite | SAV3GROUP',
     description: "Demandez une soumission sans engagement pour l'entretien ménager de vos bureaux, commerce, immeuble ou résidence à Ottawa et Gatineau.",
     eyebrow: 'Demande de soumission',
     heading: 'Parlez-nous de votre projet',
@@ -342,7 +384,7 @@ export const fr = {
 
   careers: {
     title: 'Carrières en entretien ménager à Ottawa–Gatineau | SAV3GROUP',
-    description: "Envoyez votre candidature spontanée à SAV3GROUP Corporation Ottawa Ltd pour l'entretien ménager commercial et résidentiel à Ottawa et Gatineau.",
+    description: "Envoyez votre candidature spontanée à SAV3GROUP pour l'entretien ménager commercial et résidentiel à Ottawa et Gatineau.",
     eyebrow: 'Carrières',
     heading: 'Travaillez avec SAV3GROUP',
     lead: "Vous avez le souci du travail bien fait ? Faites-nous parvenir votre candidature spontanée pour nos opérations d'entretien ménager commercial et résidentiel dans la région d'Ottawa–Gatineau.",
@@ -394,8 +436,8 @@ export const fr = {
   },
 
   privacy: {
-    title: 'Politique de confidentialité | SAV3GROUP Corporation Ottawa Ltd',
-    description: 'Comment SAV3GROUP Corporation Ottawa Ltd recueille, utilise et protège les renseignements transmis par les formulaires de ce site.',
+    title: 'Politique de confidentialité | SAV3GROUP',
+    description: 'Comment SAV3GROUP recueille, utilise et protège les renseignements transmis par les formulaires de ce site.',
     eyebrow: 'Vos renseignements',
     heading: 'Politique de confidentialité',
     lead: 'Informations sur les renseignements personnels transmis par les formulaires de ce site.',
@@ -415,8 +457,8 @@ export const fr = {
   },
 
   thanks: {
-    title: 'Merci — demande transmise | SAV3GROUP Corporation Ottawa Ltd',
-    description: 'Votre demande a bien été transmise à SAV3GROUP Corporation Ottawa Ltd.',
+    title: 'Merci — demande transmise | SAV3GROUP',
+    description: 'Votre demande a bien été transmise à SAV3GROUP.',
     eyebrow: 'Message transmis',
     heading: 'Merci, votre demande a bien été envoyée.',
     text: 'Notre équipe prendra connaissance de votre message et communiquera avec vous à partir des coordonnées indiquées.',
@@ -424,7 +466,7 @@ export const fr = {
   },
 
   notFound: {
-    title: 'Page introuvable | SAV3GROUP Corporation Ottawa Ltd',
+    title: 'Page introuvable | SAV3GROUP',
     description: "La page demandée n'existe pas ou a été déplacée.",
     eyebrow: 'Erreur 404',
     heading: 'Page introuvable.',
@@ -432,12 +474,12 @@ export const fr = {
   },
 
   footer: {
-    tagline: 'Entretien ménager commercial et résidentiel à Ottawa–Gatineau.',
+    tagline: 'Entretien ménager commercial et résidentiel à Ottawa, Gatineau et leurs régions environnantes.',
     servicesTitle: 'Services',
     companyTitle: 'Entreprise',
     regionTitle: 'Région desservie',
-    region: 'Ottawa · Gatineau',
-    regionNote: 'Et environs, selon disponibilité.',
+    region: 'Ottawa, Gatineau et leurs régions environnantes',
+    regionNote: 'Québec et Ontario',
     contact: 'Nous écrire',
     rights: 'Tous droits réservés.',
     privacy: 'Confidentialité',

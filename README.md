@@ -1,4 +1,4 @@
-# SAV3GROUP Corporation Ottawa Ltd — Site Web
+# SAV3GROUP — Site Web
 
 Site vitrine bilingue (français par défaut, anglais sous `/en/`) construit avec **[Astro](https://astro.build) 7**.
 Il est généré en pages HTML statiques, presque sans JavaScript, et conçu pour **Netlify** (hébergement + Netlify Forms).

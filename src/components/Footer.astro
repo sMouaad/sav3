@@ -14,7 +14,7 @@ const t = useT(lang);
 const alt = otherLang(lang);
 const year = new Date().getFullYear();
 const { phone, email } = site.contact;
-const anchorFor = { commercial: t.anchors.commercial, residential: t.anchors.residential, specialized: t.anchors.specialized } as const;
+const anchorFor = { commercial: t.anchors.commercial, residential: t.anchors.residential, industrial: t.anchors.industrial } as const;
 const mottoColors = ['navy', 'blue', 'gold'];
 ---
 
@@ -58,7 +58,7 @@ const mottoColors = ['navy', 'blue', 'gold'];
       <div class="site-footer__col">
         <h2>{t.footer.regionTitle}</h2>
         <p class="site-footer__region"><Icon name="mapPin" size={18} /> {t.footer.region}</p>
-        <p class="site-footer__muted">{t.footer.regionNote}</p>
+        <p class="site-footer__muted site-footer__region-note">{t.footer.regionNote}</p>
         <ul role="list" class="site-footer__contact">
           {phone && <li><a href={telHref(phone)}><Icon name="phone" size={18} />{phone}</a></li>}
           {email && <li><a href={`mailto:${email}`}><Icon name="mail" size={18} />{email}</a></li>}
@@ -173,10 +173,19 @@ const mottoColors = ['navy', 'blue', 'gold'];
   }
   .site-footer__region {
     display: flex;
-    align-items: center;
+    align-items: flex-start;
     gap: 0.45rem;
     color: #fff;
     font-weight: 650;
+  }
+  /* Icône calée sur la 1re ligne quand la zone desservie passe sur plusieurs lignes */
+  .site-footer__region :global(svg) {
+    flex: none;
+    margin-top: 0.2em;
+  }
+  /* « Québec et Ontario » aligné sur le texte, pas sur l'icône (18 px + espacement) */
+  .site-footer__region-note {
+    padding-left: calc(1.125rem + 0.45rem);
   }
   .site-footer__region :global(svg),
   .site-footer__contact :global(svg) {

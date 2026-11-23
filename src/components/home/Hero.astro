@@ -1,7 +1,7 @@
 ---
 import { Picture } from "astro:assets";
 import Icon from "../Icon.astro";
-import heroImage from "../../assets/photos/nettoyage-bureaux.png";
+import heroImage from "../../assets/photos/nettoyage-bureaux.jpg";
 import { useT } from "../../i18n";
 import { path, type Lang } from "../../i18n/routes";
 
@@ -11,6 +11,17 @@ interface Props {
 const { lang } = Astro.props;
 const t = useT(lang);
 const h = t.home.hero;
+
+/*
+ * `sizes` = largeur réellement affichée de la photo (3:2) recadrée en object-fit: cover,
+ * et non la largeur du cadre.
+ * - ≥ 81em (1296 px) : conteneur plafonné à 76rem → cadre 1:1 de 506 × 506 px → photo 759 px.
+ * - 64em à 81em : cadre = 0,46 × (100vw − 80px − 5vw) − 24px, photo = cadre × 1,5.
+ * - < 64em : cadre 4:3 pleine largeur (≈ 92vw) → photo = cadre × 0,75 × 1,5 ≈ 104vw.
+ * À modifier si le format du cadre (.hero__frame) change.
+ */
+const heroSizes =
+  "(min-width: 81em) 759px, (min-width: 64em) calc(66vw - 91px), 104vw";
 ---
 
 <section class="hero" aria-labelledby="hero-title">
@@ -77,10 +88,11 @@ const h = t.home.hero;
           src={heroImage}
           alt={h.imageAlt}
           width={1280}
-          widths={[480, 720, 960, 1280]}
-          sizes="(min-width: 64em) 42vw, (min-width: 40em) 80vw, 100vw"
+          widths={[480, 640, 960, 1280, 1536]}
+          sizes={heroSizes}
           formats={["avif", "webp"]}
           loading="eager"
+          decoding="auto"
           fetchpriority="high"
           class="hero__img"
         />
@@ -215,9 +227,10 @@ const h = t.home.hero;
     color: var(--blue-600);
   }
 
+  /* La carte déborde sous le cadre sans masquer le geste (main et chiffon, bas de la photo). */
   .hero__media {
     position: relative;
-    padding: 0 0 2.5rem;
+    padding: 0 0 4.5rem;
   }
   .hero__frame {
     position: relative;
@@ -298,15 +311,16 @@ const h = t.home.hero;
     .hero__grid {
       grid-template-columns: 1.08fr 0.92fr;
     }
+    /* Carré : la source 1536×1024 reste nette en 2x (D9). */
     .hero__frame {
-      aspect-ratio: 4 / 5;
+      aspect-ratio: 1 / 1;
     }
     .hero__media {
-      padding: 0 0 0 1.5rem;
+      padding: 0 0 2.5rem 1.5rem;
     }
     .hero__card {
       left: -1rem;
-      bottom: 2.5rem;
+      bottom: 0;
     }
   }
   @media (max-width: 30em) {

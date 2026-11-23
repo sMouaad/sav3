@@ -16,7 +16,7 @@ const tones = ['navy', 'blue', 'gold'];
   <div class="container about">
     <div class="about__copy">
       <p class="eyebrow">{a.eyebrow}</p>
-      <h2 id="about-title">{a.title[0]}<br /><span class="accent">{a.title[1]}</span></h2>
+      <h2 id="about-title">{a.title[0]}{a.title[1] && <><br /><span class="accent">{a.title[1]}</span></>}</h2>
       <p class="about__lead">{a.lead}</p>
       <p class="about__text">{a.text}</p>
       <a class="btn btn--lg" href={path('quote', lang)}>

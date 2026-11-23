@@ -6,8 +6,8 @@ import type { Dictionary } from './fr';
  */
 export const en: Dictionary = {
   meta: {
-    siteName: 'SAV3GROUP Corporation Ottawa Ltd',
-    ogImageAlt: 'SAV3GROUP Corporation Ottawa Ltd — Power • Passion • Integrity',
+    siteName: 'SAV3GROUP',
+    ogImageAlt: 'SAV3GROUP logo and tagline “Spotless spaces. Lasting trust.”: commercial, residential and industrial cleaning in Ottawa, Gatineau and their surrounding areas, in Quebec and Ontario',
   },
 
   common: {
@@ -22,7 +22,7 @@ export const en: Dictionary = {
     backHome: 'Back to home',
     home: 'Home',
     breadcrumb: 'Breadcrumb',
-    homeAria: 'SAV3GROUP Corporation Ottawa Ltd, home',
+    homeAria: 'SAV3GROUP, home',
     optional: 'optional',
   },
 
@@ -33,7 +33,7 @@ export const en: Dictionary = {
     faq: 'faq',
     commercial: 'commercial',
     residential: 'residential',
-    specialized: 'specialized',
+    industrial: 'industrial',
   },
 
   nav: {
@@ -44,23 +44,49 @@ export const en: Dictionary = {
     careers: 'Careers',
   },
 
+  /**
+   * The three service categories. Translation of the client's French text (docs/contenu/services-fr.md),
+   * to be reviewed with the client in lot 5. `imageAlt`: TO REPLACE once the photos are supplied (D6).
+   */
   categories: [
     {
       key: 'commercial',
       icon: 'building',
       name: 'Commercial and institutional',
       short: 'Commercial',
-      summary: 'Offices, retail, clinics, warehouses and buildings: cleaning planned around the pace of your operations.',
-      highlights: ['Offices and administrative spaces', 'Stores and big-box retail', 'Clinics and practices', 'Day porter service'],
-      intro: 'A regular cleaning program organized around your hours, your foot traffic and the requirements of each site.',
-      note: 'In healthcare settings, our work covers non-critical areas — reception, offices, waiting rooms and everyday surfaces — following the applicable protocols.',
-      services: [
-        { icon: 'briefcase', title: 'Offices and administrative spaces', text: 'Workstations, meeting rooms, reception areas, kitchens, break rooms, washrooms and common areas.', tag: 'Regular cleaning' },
-        { icon: 'store', title: 'Stores and big-box retail', text: 'Sales aisles, entrances, checkouts, fresh-food areas, back rooms, stockrooms and washrooms.', tag: 'Retail' },
-        { icon: 'stethoscope', title: 'Clinics and practices', text: 'Cleaning of reception areas, offices, waiting rooms and everyday surfaces following the applicable protocols.', tag: 'Non-critical care settings' },
-        { icon: 'warehouse', title: 'Warehouses and facilities', text: 'Cleaning of traffic areas, work areas, staff rooms and accessible surfaces.', tag: 'Light industrial sites' },
-        { icon: 'buildings', title: 'Buildings and condominiums', text: 'Lobbies, elevators, hallways, stairwells, interior glass and common areas.', tag: 'Property management' },
-        { icon: 'userCheck', title: 'Day porter service', text: 'On-site staff for ongoing upkeep of washrooms, waste bins, entrances and high-traffic areas.', tag: 'Day porter' },
+      imageAlt: '',
+      cardPoints: ['Floor care and restoration', 'Regular commercial cleaning', 'Specialized cleaning'],
+      heading: 'Our commercial cleaning services',
+      intro:
+        'SAV3GROUP provides cleaning and floor care services for stores, offices, clinics and other commercial establishments in Ottawa and Gatineau. Whether you need regular maintenance or a one-time restoration, we schedule our work around your hours and the foot traffic in your premises.',
+      groups: [
+        {
+          title: 'Floor care and restoration',
+          items: [
+            { title: 'Stripping and waxing', text: 'Removal of old finish layers and application of a new protective finish on compatible flooring, such as vinyl composition tile (VCT).' },
+            { title: 'Polishing and buffing', text: 'Restoring the shine of floors and reducing scuff marks.' },
+            { title: 'Machine floor scrubbing', text: 'Auto-scrubber cleaning of large areas, retail aisles and high-traffic zones.' },
+            { title: 'Deep floor cleaning', text: 'Cleaning of edges, corners and hard-to-reach areas where dirt builds up.' },
+            { title: 'Carpet and rug cleaning', text: 'Vacuuming, spot treatment and deep extraction cleaning, depending on the type of carpet.' },
+          ],
+        },
+        {
+          title: 'Regular commercial cleaning',
+          items: [
+            { title: 'Stores and offices', text: 'Dusting, vacuuming, floor washing and emptying garbage bins.' },
+            { title: 'Washrooms and break rooms', text: 'Cleaning of sinks, toilets, counters, tables, microwaves and floors, with restocking of hygiene supplies.' },
+            { title: 'Entrances and common areas', text: 'Cleaning of glass doors, entrance mats, hallways and reception areas.' },
+            { title: 'Disinfection of touchpoints', text: 'Targeted cleaning of handles, switches, handrails and other frequently touched surfaces.' },
+            { title: 'Day porter service', text: 'Checks during business hours, washroom and entrance upkeep, emptying garbage bins and spill response.' },
+          ],
+        },
+        {
+          title: 'Specialized cleaning',
+          items: [
+            { title: 'Post-construction or renovation cleaning', text: 'Dusting of surfaces, cleaning of accessible windows and floor washing before the premises open or are reoccupied.' },
+            { title: 'One-time deep cleaning', text: 'Restoring spaces that need more thorough care, especially after work, a move or a period of heavy traffic.' },
+          ],
+        },
       ],
     },
     {
@@ -68,41 +94,53 @@ export const en: Dictionary = {
       icon: 'house',
       name: 'Residential',
       short: 'Residential',
-      summary: 'Houses, condos and rental units: regular or one-time cleaning, based on your priorities.',
-      highlights: ['House and condo cleaning', 'Deep cleaning', 'Move-in and move-out cleaning', 'Rental units'],
-      intro: 'Careful, discreet service with a task list built around your home and your routine.',
-      note: 'The task list, frequency and length of each visit are agreed with you before the first visit.',
-      services: [
-        { icon: 'house', title: 'House and condo cleaning', text: 'Dusting, surfaces, kitchen, bathrooms, floors, vacuuming and upkeep of living areas.', tag: 'Regular or one-time' },
-        { icon: 'sparkles', title: 'Deep cleaning', text: 'Detailed cleaning of baseboards, doors, accessible surfaces, corners, kitchens and bathrooms.', tag: 'Seasonal deep clean' },
-        { icon: 'truck', title: 'Move-in and move-out cleaning', text: 'Getting a home ready for arrival or departure: accessible cupboards, surfaces, rooms and floors.', tag: 'Move in / move out' },
-        { icon: 'paintRoller', title: 'After home renovations', text: 'Removal of fine dust and cleaning of surfaces after renovation work, depending on the condition of the space.', tag: 'Post-renovation' },
-        { icon: 'key', title: 'Rental units', text: 'Turnover cleaning between tenants or stays, based on an agreed checklist.', tag: 'Rentals and property managers' },
-        { icon: 'sliders', title: 'Custom cleaning', text: 'Specific priorities, flexible frequency and a task list tailored to your home.', tag: 'On request' },
+      imageAlt: '',
+      cardPoints: ['Regular home cleaning', 'Airbnb and short-term rental cleaning', 'Move-in or move-out cleaning'],
+      heading: 'Our residential cleaning services',
+      intro:
+        'SAV3GROUP provides cleaning services for houses, condos, apartments and short-term rentals in Ottawa, Gatineau and other areas of Ontario and Quebec.',
+      groups: [
+        {
+          title: '',
+          items: [
+            { title: 'Airbnb and short-term rental cleaning', text: 'Turnover cleaning between stays, kitchen and bathroom cleaning, changing the supplied bedding and preparing the unit for the next guests.' },
+            { title: 'Pre-rental cleaning', text: "Preparing apartments and condos before showings or a new tenant's arrival. The service can include cleaning cabinets, appliances and baseboards." },
+            { title: 'Move-in or move-out cleaning', text: 'Cleaning of rooms, closets, bathrooms and floors before moving in or after handing over the keys.' },
+            { title: 'Regular home cleaning', text: 'Dusting, vacuuming, floor washing and kitchen and bathroom upkeep, at the frequency you choose.' },
+            { title: 'One-time deep cleaning', text: 'Thorough cleaning of surfaces, baseboards and hard-to-reach areas.' },
+            { title: 'Residential window cleaning', text: 'Cleaning of accessible interior and exterior windows, glass doors and frames.' },
+          ],
+        },
       ],
     },
     {
-      key: 'specialized',
-      icon: 'sparkles',
-      name: 'Specialized cleaning',
-      short: 'Specialized',
-      summary: 'Post-construction, floors, carpets and windows: targeted work, assessed case by case.',
-      highlights: ['Post-construction and renovation', 'Floor care', 'Carpets and rugs', 'Accessible windows and glass'],
-      intro: 'One-time or scheduled work that calls for a method, equipment and an assessment specific to each project.',
-      note: 'Windows are cleaned where they can be reached without unplanned work at height. Floor and carpet methods depend on the surface and are confirmed after assessment.',
-      services: [
-        { icon: 'hardHat', title: 'Post-construction and renovation', text: 'Rough and final cleans: dust, surfaces, accessible glass, floors and preparation for occupancy.', tag: 'Completed job sites' },
-        { icon: 'layers', title: 'Floor care', text: 'Mechanical sweeping, auto-scrubber washing, stripping, waxing and restoration depending on the floor type.', tag: 'Commercial floors' },
-        { icon: 'waves', title: 'Carpets and rugs', text: 'Deep vacuuming, spot removal and cleaning based on the fibre, method and equipment agreed.', tag: 'After assessment' },
-        { icon: 'window', title: 'Windows and glass surfaces', text: 'Glass doors, partitions, storefronts and accessible interior windows, with no unplanned work at height.', tag: 'Access to be confirmed' },
-        { icon: 'sprayCan', title: 'Deep cleaning', text: 'Targeted work on high-use areas, built-up dirt and spaces that need to be brought back up to standard.', tag: 'One-time' },
-        { icon: 'droplets', title: 'Washroom care', text: 'Cleaning, restocking, disinfection of touch points and ongoing monitoring of washroom cleanliness.', tag: 'Per protocol' },
+      key: 'industrial',
+      icon: 'warehouse',
+      name: 'Industrial',
+      short: 'Industrial',
+      imageAlt: '',
+      cardPoints: ['Machine floor scrubbing', 'Floor degreasing', 'Loading dock cleaning'],
+      heading: 'Our industrial cleaning services',
+      intro:
+        'SAV3GROUP provides cleaning services for warehouses, distribution centres, workshops and industrial facilities in Ottawa, Gatineau and other areas of Ontario and Quebec. We schedule our work around your production hours and the traffic areas of your facility.',
+      groups: [
+        {
+          title: '',
+          items: [
+            { title: 'Machine floor scrubbing', text: 'Auto-scrubber cleaning of concrete floors, warehouse aisles and traffic areas.' },
+            { title: 'Floor degreasing', text: 'Targeted cleaning of oil and grease marks on compatible surfaces.' },
+            { title: 'Loading dock cleaning', text: 'Sweeping and washing of docks, access points and shipping and receiving areas.' },
+            { title: 'Dusting of accessible surfaces', text: 'Upkeep of shelving, ledges and work surfaces.' },
+            { title: 'Staff area upkeep', text: 'Cleaning of offices, locker rooms, washrooms and break rooms.' },
+            { title: 'Post-work cleaning', text: 'Removal of dust and work residue from surfaces and floors before the premises are put back into service.' },
+          ],
+        },
       ],
     },
   ],
 
   home: {
-    title: 'SAV3GROUP Corporation Ottawa Ltd | Commercial and Residential Cleaning in Ottawa–Gatineau',
+    title: 'SAV3GROUP | Commercial and Residential Cleaning in Ottawa–Gatineau',
     description: 'Commercial and residential cleaning in Ottawa and Gatineau: offices, retail, clinics, buildings, post-construction cleaning and floor care. Request a free quote.',
     hero: {
       eyebrow: 'Cleaning services · Ottawa and Gatineau',
@@ -110,7 +148,7 @@ export const en: Dictionary = {
       lead: 'Commercial and residential cleaning tailored to every space. Coordinated teams, rigorous methods and a service that lives up to your standards.',
       secondary: 'Explore our services',
       points: ['Tailored plans', 'Quality follow-up', 'Commercial and residential'],
-      imageAlt: 'Cleaner wiping a window while wearing gloves and protective equipment',
+      imageAlt: 'Cleaner in a black company polo shirt wiping down a desk with a blue microfibre cloth',
       cardLabel: 'Our commitment',
       cardText: 'Quality isn’t just promised.',
       cardStrong: 'It’s verified.',
@@ -123,10 +161,10 @@ export const en: Dictionary = {
       { icon: 'shield', title: 'Quality follow-up', text: 'Checks and adjustments' },
     ],
     services: {
-      eyebrow: 'Our services',
       title: ['One partner.', 'Complete solutions.'],
       intro: 'From day-to-day upkeep to specialized cleaning, we adapt the work to your space, your schedule and your priorities.',
       cardLink: 'See details',
+      photoPlaceholder: 'Photo to be replaced',
       footnote: 'Need something specific? Methods, equipment, frequency and availability are confirmed when we assess your project.',
       footnoteLink: 'Let’s talk',
     },
@@ -181,7 +219,7 @@ export const en: Dictionary = {
     },
     about: {
       eyebrow: 'About',
-      title: ['SAV3GROUP Corporation', 'Ottawa Ltd'],
+      title: ['SAV3GROUP'],
       lead: 'A cleaning services company that puts reliability, coordination and quality first in every job.',
       text: 'Whether you manage a store, offices, a building, a job site or a home, our goal is simple: to build a cleaning program that is clear, tailored and sustainable.',
       cta: 'Discuss your project',
@@ -198,7 +236,7 @@ export const en: Dictionary = {
       intro: 'Here are answers to the questions we hear most often before a quote request.',
       items: [
         { q: 'Do you offer both commercial and residential services?', a: 'Yes. We look at the needs of businesses, property managers and homeowners across the Ottawa–Gatineau region.' },
-        { q: 'Which areas do you serve?', a: 'Ottawa, Gatineau and the surrounding area, depending on team availability. Let us know your city in the quote request.' },
+        { q: 'Which areas do you serve?', a: 'Ottawa, Gatineau and their surrounding areas, in Quebec and Ontario. Let us know your city in the quote request.' },
         { q: 'Can I book regular or one-time cleaning?', a: 'Yes. Cleaning can be daily, weekly, monthly or one-time, depending on your needs and confirmed availability.' },
         { q: 'Do you do post-construction cleaning?', a: 'We assess post-construction cleaning projects, including dust, surfaces, accessible glass and floors. The quote sets out the scope of work.' },
         { q: 'Can you clean outside business hours?', a: 'Schedules are planned around the site’s needs, building access and team availability. Contact us so we can look at your request.' },
@@ -220,13 +258,12 @@ export const en: Dictionary = {
   },
 
   services: {
-    title: 'Our Services | Commercial, Residential and Specialized Cleaning | SAV3GROUP',
-    description: 'Office, retail, clinic and building cleaning, residential cleaning, post-construction cleaning, floors, carpets and windows in Ottawa and Gatineau.',
+    title: 'Our Services | Commercial, Residential and Industrial Cleaning | SAV3GROUP',
+    description: 'Commercial, residential and industrial cleaning in Ottawa and Gatineau: floor care, offices and stores, post-construction cleaning, short-term rentals, moves, warehouses and loading docks.',
     eyebrow: 'Our services',
     heading: 'Complete cleaning solutions',
-    lead: 'Commercial, residential or specialized: every service is adapted to your space, your schedule and your priorities. The exact scope of work is confirmed during the assessment.',
+    lead: 'Commercial, residential or industrial: every service is adapted to your space, your schedule and your priorities. The exact scope of work is confirmed during the assessment.',
     jumpLabel: 'Service categories',
-    noteLabel: 'Good to know',
     quoteFor: 'Request a quote',
   },
 
@@ -267,7 +304,7 @@ export const en: Dictionary = {
   },
 
   quote: {
-    title: 'Request a Free Quote | SAV3GROUP Corporation Ottawa Ltd',
+    title: 'Request a Free Quote | SAV3GROUP',
     description: 'Request a no-obligation quote for cleaning your office, store, building or home in Ottawa and Gatineau.',
     eyebrow: 'Quote request',
     heading: 'Tell us about your project',
@@ -342,7 +379,7 @@ export const en: Dictionary = {
 
   careers: {
     title: 'Cleaning Jobs in Ottawa–Gatineau | Careers at SAV3GROUP',
-    description: 'Send a general application to SAV3GROUP Corporation Ottawa Ltd for commercial and residential cleaning work in Ottawa and Gatineau.',
+    description: 'Send a general application to SAV3GROUP for commercial and residential cleaning work in Ottawa and Gatineau.',
     eyebrow: 'Careers',
     heading: 'Work with SAV3GROUP',
     lead: 'Take pride in a job well done? Send us a general application for our commercial and residential cleaning operations in the Ottawa–Gatineau region.',
@@ -394,8 +431,8 @@ export const en: Dictionary = {
   },
 
   privacy: {
-    title: 'Privacy Policy | SAV3GROUP Corporation Ottawa Ltd',
-    description: 'How SAV3GROUP Corporation Ottawa Ltd collects, uses and protects the information submitted through this website’s forms.',
+    title: 'Privacy Policy | SAV3GROUP',
+    description: 'How SAV3GROUP collects, uses and protects the information submitted through this website’s forms.',
     eyebrow: 'Your information',
     heading: 'Privacy policy',
     lead: 'Information about the personal information submitted through the forms on this website.',
@@ -415,8 +452,8 @@ export const en: Dictionary = {
   },
 
   thanks: {
-    title: 'Thank You — Request Sent | SAV3GROUP Corporation Ottawa Ltd',
-    description: 'Your request has been sent to SAV3GROUP Corporation Ottawa Ltd.',
+    title: 'Thank You — Request Sent | SAV3GROUP',
+    description: 'Your request has been sent to SAV3GROUP.',
     eyebrow: 'Message sent',
     heading: 'Thank you, your request has been sent.',
     text: 'Our team will review your message and get back to you using the contact information you provided.',
@@ -424,7 +461,7 @@ export const en: Dictionary = {
   },
 
   notFound: {
-    title: 'Page Not Found | SAV3GROUP Corporation Ottawa Ltd',
+    title: 'Page Not Found | SAV3GROUP',
     description: 'The page you requested does not exist or has been moved.',
     eyebrow: 'Error 404',
     heading: 'Page not found.',
@@ -432,12 +469,12 @@ export const en: Dictionary = {
   },
 
   footer: {
-    tagline: 'Commercial and residential cleaning in Ottawa–Gatineau.',
+    tagline: 'Commercial and residential cleaning in Ottawa, Gatineau and their surrounding areas.',
     servicesTitle: 'Services',
     companyTitle: 'Company',
     regionTitle: 'Service area',
-    region: 'Ottawa · Gatineau',
-    regionNote: 'And surrounding area, subject to availability.',
+    region: 'Ottawa, Gatineau and their surrounding areas',
+    regionNote: 'Quebec and Ontario',
     contact: 'Contact us',
     rights: 'All rights reserved.',
     privacy: 'Privacy',

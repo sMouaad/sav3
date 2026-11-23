@@ -80,3 +80,7 @@ Pages (FR / EN) : accueil, services, soumission/quote, carrières/careers, confi
 ### Qualité
 - Conserver le niveau actuel : accessibilité WCAG 2.2 AA, `prefers-reduced-motion` respecté, aucun débordement horizontal de 360 à 1440 px.
 - Lancer `npm run check` et `npm run build` sans erreur avant de présenter un lot comme terminé.
+
+## Backlog
+
+Backlog : `TASKS.md`. Décisions : `docs/decisions.md`. Chaque lot se lance avec `/lot-N`.

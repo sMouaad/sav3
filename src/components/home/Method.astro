@@ -12,6 +12,14 @@ interface Props {
 const { lang } = Astro.props;
 const t = useT(lang);
 const m = t.home.method;
+
+/*
+ * `sizes` = largeur réellement affichée de la photo (3:2) recadrée en object-fit: cover.
+ * - ≥ 81em : cadre 4:5 de 568 × 710 px → photo 1065 px.
+ * - 64em à 81em : cadre = (100vw − 80px − 6vw) / 2, photo = cadre × 1,875.
+ * - < 64em : cadre 4:3 pleine largeur (≈ 92vw) → photo ≈ 104vw.
+ */
+const methodSizes = '(min-width: 81em) 1065px, (min-width: 64em) calc(88vw - 75px), 104vw';
 ---
 
 <section id={t.anchors.method} class="section section--dark method" aria-labelledby="method-title">
@@ -49,8 +57,8 @@ const m = t.home.method;
           src={roomImage}
           alt={m.imageAlt}
           width={960}
-          widths={[480, 720, 960]}
-          sizes="(min-width: 64em) 40vw, 100vw"
+          widths={[640, 960, 1280, 1600, 2160]}
+          sizes={methodSizes}
           formats={['avif', 'webp']}
         />
       </div>

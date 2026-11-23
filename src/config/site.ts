@@ -22,10 +22,20 @@ export interface PrivacyOfficer {
 }
 
 export const site = {
-  legalName: 'SAV3GROUP Corporation Ottawa Ltd',
+  /** Nom légal confirmé par le client (D1) : SAV3GROUP, sans autre mention. */
+  legalName: 'SAV3GROUP',
   shortName: 'SAV3GROUP',
   motto: ['Power', 'Passion', 'Integrity'] as const,
-  areaServed: ['Ottawa', 'Gatineau'] as const,
+  /**
+   * Zone desservie (données structurées) : Ottawa, Gatineau et leurs régions environnantes, Québec et Ontario.
+   * Les villes sont rattachées à leur province pour lever toute ambiguïté.
+   */
+  areaServed: [
+    { type: 'City', name: 'Ottawa', province: 'Ontario' },
+    { type: 'City', name: 'Gatineau', province: 'Québec' },
+    { type: 'State', name: 'Ontario' },
+    { type: 'State', name: 'Québec' },
+  ] as const,
 
   /** Coordonnées publiques — À CONFIRMER (README, point 1). */
   contact: {
