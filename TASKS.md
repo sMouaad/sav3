@@ -65,33 +65,29 @@ Dépend de : Lots 1 à 4 · Bloqué par : textes EN validés
 - [ ] Faire relire la traduction EN des services (`categories` dans `en.ts`, ajoutée au lot 2 pour garder la même structure que fr.ts)
 - [ ] Vérifier `hreflang`, sélecteur de langue, URLs
 
-## Lot 7 — Bandeau défilant des logos collaborateurs  `[ ]`  → `/lot-7`
-Dépend de : Lot 2 · Décisions liées : D4, D16, D17 (toutes décidées le 23/11/2026) · À faire avant le lot 6
+## Lot 7 — Bandeau défilant des logos collaborateurs  `[x]`  → `/lot-7`
+Dépend de : Lot 2 · Décisions liées : D4, D16, D17 (toutes décidées le 23/11/2026)
 Titre : « Ils nous font confiance » (EN : « They trust us », à relire au lot 5), sans phrase d'introduction. Les 5 logos sont autorisés.
-Logos fournis dans `src/assets/photos/logo-collab/` (5 PNG transparents) : GDI Services aux immeubles,
-MODERN, S&I Cleaning, United Services Group, La Trappe à Fromage.
-Modèle : une rangée de logos centrés sous un titre (capture « Ils nous font confiance »), mais en **défilement continu**.
-- [ ] Préparer les sources : renommer en slugs (`gdi.png`, `modern.png`, `si-cleaning.png`, `united-services-group.png`,
-      `la-trappe-a-fromage.png`, pas d'espaces, d'accents ni de « - Copie ») et rogner les marges transparentes (seuil alpha :
-      MODERN et UNITED ont beaucoup de vide autour du dessin). Garder le PNG, nécessaire pour la transparence
-- [ ] Liste des logos dans `src/config/partner-logos.ts` (même principe que `service-photos.ts` : import + nom de l'entreprise,
-      ordre d'affichage). Le texte alternatif est le nom de l'entreprise, sans « logo de »
-- [ ] Composant `src/components/home/PartnerLogos.astro` : titre « Ils nous font confiance » depuis `fr.ts`/`en.ts` (D17), logos via `<Picture>`
-      (AVIF/WebP + repli PNG), `loading="lazy"`, `decoding="async"`, `width`/`height` fixés
-- [ ] Taille optique homogène : les formats vont de 5,3:1 (GDI) à 0,8:1 (La Trappe à Fromage). Ne pas fixer une hauteur
-      unique : équilibrer par la surface (hauteur max + largeur max par logo), pour qu'aucun logo n'écrase les autres
-- [ ] Défilement en CSS seul (`@keyframes` + `translateX(-50%)`), liste dupliquée pour une boucle sans saut ; la copie est
-      `aria-hidden="true"` avec `alt=""`. Fondu sur les bords (`mask-image`), vitesse lente et constante
-- [ ] Accessibilité (WCAG 2.2.2 « Mettre en pause, arrêter, masquer ») : pause au survol et au focus, **bouton Pause/Lecture**
-      visible (script dans `src/scripts/`, pas de script en ligne, CSP), `prefers-reduced-motion: reduce` → aucune animation,
-      logos affichés en grille statique centrée comme sur la capture
-- [ ] Emplacement sur l'accueil et sort du bloc « Collaborations mentionnées » de `Experience.astro` (liste de noms
-      S&I Cleaning / United) : à proposer dans le plan. Respecter `site.references.showPartners` ; passer `partnersApproved` à `true` (D4/D16 : autorisation obtenue)
-      (rien n'est affiché si `showPartners` est `false`, mention « à confirmer » tant que l'approbation manque)
-- [ ] Version EN : même composant, textes dans `en.ts` (structure identique à `fr.ts`), relecture au lot 5
-- [ ] Vérifier : `check` et `build` OK, captures 1440/390 px (animation active et `reduced-motion`), 0 débordement
-      horizontal de 360 à 1440 px, 0 erreur console, poids servi de chaque logo (cible < 15 Ko), pause fonctionnelle
-      au clavier
+- [x] Sources renommées en slugs (`gdi.png`, `modern.png`, `si-cleaning.png`, `united-services-group.png`, `la-trappe-a-fromage.png`),
+      rognées à la limite du dessin (alpha > 8, marge 2 px) et limitées à 800 × 400 px. PNG conservé (transparence). Sources : 46 à 169 Ko (avant : 130 Ko à 1,6 Mo)
+- [x] `src/config/partner-logos.ts` : import + nom de chaque entreprise, ordre d'affichage. Texte alternatif = nom de l'entreprise
+- [x] `src/components/home/PartnerLogos.astro` : `<Picture>` AVIF/WebP + repli PNG, densités 1x/2x, `loading="lazy"`, `decoding="async"`, `width`/`height` fixés
+- [x] Taille optique équilibrée par la surface (6 800 px², hauteur max 72 px, largeur max 184 px) : GDI 184×35, MODERN 183×37, S&I 170×40, United 111×61, La Trappe 59×72
+- [x] Défilement horizontal natif (`overflow-x: auto`, barre masquée), avance automatique à 35 px/s par `src/scripts/partners.ts`, boucle sans saut
+      (liste rendue 4 fois : 1 réelle + 3 copies `aria-hidden="true"`, `alt=""`), fondu des bords par `mask-image`
+- [x] Défilement à la main (demande du client, 23/11/2026) : doigt, pavé tactile, souris (cliquer-glisser), clavier (Tab sur la zone `role="group"`
+      « Logos de nos collaborateurs », puis ← →). La molette verticale et le glisser vertical au doigt font toujours défiler la page
+- [x] Arrêt de l'avance automatique au survol, au focus clavier et pendant un geste ; reprise 2 s après.
+      Petit bouton rond Pause/Lecture (36 px, icône seule, sous le bord droit du bandeau) pour un arrêt durable : WCAG 2.2.2 respecté (D18).
+      Le défilement à la main reste possible à l'arrêt. Libellé lu et infobulle : « Mettre en pause / Reprendre le défilement des logos ».
+      Amélioration progressive : grille statique centrée par défaut (sans JavaScript ou avec `prefers-reduced-motion: reduce`). Aucun script ni style en ligne (CSP)
+- [x] Chargement : aucun logo demandé en haut de page ; à l'approche du bandeau (400 px), les images passent en chargement immédiat pour ne jamais défiler vides. L'avance s'arrête quand le bandeau est hors écran
+- [x] Emplacement : section propre, après « Expérience terrain », avant « À propos ». Le panneau « Collaborations mentionnées » d'`Experience.astro` est retiré (ses textes aussi) ; `partnersApproved` passé à `true`, `showPartners` respecté
+- [x] Textes FR/EN dans `home.partners` (structure identique)
+- [x] Vérifier : `check` et `build` OK, captures 1440/390 px (défilement et `reduced-motion`), défilement testé à la souris, au pavé tactile, au clavier et au doigt
+      (événements tactiles réels), boucle dans les deux sens, survol, 0 erreur console,
+      bandeau sans débordement de 360 à 1440 px (le seul débordement restant est celui de l'en-tête, antérieur, voir lot 6).
+      Poids servi (AVIF) : 2,2 à 6,6 Ko par logo ; WebP ≤ 13,3 Ko ; repli PNG 2x jusqu'à 33 Ko (navigateurs sans AVIF ni WebP seulement)
 
 ## Lot 6 — Vérification finale et mise en ligne  `[ ]`  → `/lot-6`
 Dépend de : tous les lots

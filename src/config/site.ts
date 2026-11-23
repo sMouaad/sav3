@@ -47,10 +47,10 @@ export const site = {
 
   /** Références d'expérience (README, points 2 et 3). */
   references: {
-    /** Afficher les collaborations S&I Cleaning et United. */
+    /** Afficher le bandeau des logos collaborateurs (lot 7, src/config/partner-logos.ts). */
     showPartners: true,
-    /** Passer à true une fois l'autorisation écrite obtenue : retire la mention « à confirmer ». */
-    partnersApproved: false,
+    /** Autorisation confirmée par le client pour les 5 logos (D4, D16). false = mention « à confirmer » sous le bandeau. */
+    partnersApproved: true,
     /** false = remplace « Walmart » et « Metro » par des catégories génériques si l'approbation n'est pas obtenue. */
     showVenueBrands: true,
   },

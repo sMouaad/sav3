@@ -1,0 +1,239 @@
+---
+import { Picture } from 'astro:assets';
+import Icon from '../Icon.astro';
+import { partnerLogos } from '../../config/partner-logos';
+import { site } from '../../config/site';
+import { useT } from '../../i18n';
+import type { Lang } from '../../i18n/routes';
+
+interface Props {
+  lang: Lang;
+}
+const t = useT(Astro.props.lang);
+const p = t.home.partners;
+const { showPartners, partnersApproved } = site.references;
+
+/*
+ * Taille optique : chaque logo reçoit la même surface (AREA px²), bornée par une hauteur
+ * et une largeur maximales. Une hauteur unique ferait paraître les logos larges (GDI 5,3:1)
+ * énormes et le logo rond (La Trappe à Fromage 0,8:1) minuscule, ou l'inverse.
+ * Les dimensions passent par les attributs width/height (pas de style en ligne : CSP).
+ */
+const AREA = 6800;
+const MAX_H = 72;
+const MAX_W = 184;
+const sized = partnerLogos.map((logo) => {
+  const ratio = logo.image.width / logo.image.height;
+  let h = Math.sqrt(AREA / ratio);
+  let w = h * ratio;
+  if (h > MAX_H) [h, w] = [MAX_H, MAX_H * ratio];
+  if (w > MAX_W) [w, h] = [MAX_W, MAX_W / ratio];
+  return { ...logo, width: Math.round(w), height: Math.round(h) };
+});
+
+/*
+ * La liste est rendue 4 fois (1 réelle + 3 copies masquées aux lecteurs d'écran) : sur grand écran,
+ * une rangée de 5 logos est moins large que la zone visible, et la boucle a besoin de place
+ * de part et d'autre pour rester sans saut, y compris quand on fait défiler à la main.
+ */
+const COPIES = 4;
+---
+
+{
+  showPartners && (
+    <section class="section partners" aria-labelledby="partners-title">
+      <div class="container">
+        <h2 id="partners-title" class="partners__title">
+          {p.title}
+        </h2>
+
+        {/*
+          Par défaut (sans JavaScript, ou prefers-reduced-motion: reduce) : grille statique centrée.
+          src/scripts/partners.ts transforme la zone en défilement horizontal (avance automatique,
+          défilement à la main au doigt, au pavé tactile, à la souris par glisser, au clavier).
+        */}
+        <div class="marquee" data-marquee>
+          <div class="marquee__frame">
+            <div class="marquee__viewport" data-marquee-viewport data-label={p.scrollLabel}>
+              <div class="marquee__track">
+                {Array.from({ length: COPIES }, (_, copy) => (
+                  <ul class:list={['marquee__list', { 'marquee__list--clone': copy > 0 }]} role="list" aria-hidden={copy > 0 ? 'true' : undefined}>
+                    {sized.map((logo) => (
+                      <li class="marquee__item">
+                        <Picture
+                          src={logo.image}
+                          alt={copy > 0 ? '' : logo.name}
+                          width={logo.width}
+                          height={logo.height}
+                          densities={[1, 2]}
+                          formats={['avif', 'webp']}
+                          fallbackFormat="png"
+                          loading="lazy"
+                          decoding="async"
+                          draggable="false"
+                        />
+                      </li>
+                    ))}
+                  </ul>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* WCAG 2.2.2 : arrêt durable de l'avance automatique (D18). Masqué tant que le script n'a pas activé le défilement. */}
+          <div class="marquee__controls">
+            <button
+              type="button"
+              class="marquee__toggle"
+              data-marquee-toggle
+              data-label-pause={p.pause}
+              data-label-play={p.play}
+              title={p.pause}
+              hidden
+            >
+              <Icon name="pause" size={16} strokeWidth={2} class="marquee__icon marquee__icon--pause" />
+              <Icon name="play" size={16} strokeWidth={2} class="marquee__icon marquee__icon--play" />
+              <span class="visually-hidden" data-marquee-toggle-label>{p.pause}</span>
+            </button>
+          </div>
+        </div>
+
+        {!partnersApproved && <p class="partners__pending">{p.pending}</p>}
+      </div>
+    </section>
+  )
+}
+
+<script>
+  import '../../scripts/partners';
+</script>
+
+<style>
+  /* Suit la section « Expérience » (même fond blanc) : son espacement bas suffit au-dessus. */
+  .partners {
+    padding-top: 0;
+    padding-bottom: clamp(3.5rem, 7vw, 5.5rem);
+  }
+  .partners__title {
+    margin-bottom: clamp(1.75rem, 4vw, 2.5rem);
+    font-size: clamp(1.375rem, 1.2rem + 0.8vw, 1.75rem);
+    letter-spacing: -0.02em;
+    text-align: center;
+  }
+
+  /* ---------- État statique (par défaut) : grille centrée ---------- */
+  .marquee__list {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 2rem 3rem;
+  }
+  .marquee__list--clone {
+    display: none;
+  }
+  .marquee__item {
+    flex: none;
+  }
+  .marquee__item :global(img) {
+    max-width: none;
+    user-select: none;
+  }
+
+  /* ---------- Défilement (activé par le script) ---------- */
+  @media (prefers-reduced-motion: no-preference) {
+    .marquee.is-animated {
+      --gap: clamp(3rem, 5vw, 4.5rem);
+    }
+    .is-animated .marquee__frame {
+      border-radius: var(--radius-sm);
+    }
+    .is-animated .marquee__viewport {
+      overflow-x: auto;
+      overflow-y: hidden;
+      overscroll-behavior-x: contain;
+      scroll-behavior: auto;
+      scrollbar-width: none;
+      cursor: grab;
+      /* Fondu des bords : les logos apparaissent et disparaissent progressivement */
+      mask-image: linear-gradient(to right, transparent, #000 8%, #000 92%, transparent);
+    }
+    .is-animated .marquee__viewport::-webkit-scrollbar {
+      display: none;
+    }
+    .is-animated.is-dragging .marquee__viewport {
+      cursor: grabbing;
+      user-select: none;
+    }
+    .is-animated .marquee__track {
+      display: flex;
+      width: max-content;
+      padding-block: 0.25rem;
+    }
+    .is-animated .marquee__list {
+      flex-wrap: nowrap;
+      gap: var(--gap);
+      /* Même espace après le dernier logo : chaque copie fait exactement une « boucle » de large */
+      padding-right: var(--gap);
+    }
+    .is-animated .marquee__list--clone {
+      display: flex;
+    }
+    /* Focus clavier : tracé sur le conteneur, car le masque des bords estomperait l'anneau */
+    .marquee__viewport:focus {
+      outline: none;
+    }
+    .marquee__frame:has(.marquee__viewport:focus-visible) {
+      outline: 3px solid var(--gold-500);
+      outline-offset: 4px;
+    }
+  }
+
+  /* ---------- Bouton Pause/Lecture : discret, sous le bord droit du bandeau ---------- */
+  .marquee__controls {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 0.75rem;
+  }
+  .marquee__toggle {
+    display: inline-grid;
+    place-items: center;
+    width: 2.25rem;
+    height: 2.25rem;
+    padding: 0;
+    border: 1px solid var(--line-strong);
+    border-radius: 50%;
+    background: #fff;
+    color: var(--navy-800);
+    cursor: pointer;
+    transition: border-color 0.15s ease, background-color 0.15s ease;
+  }
+  .marquee__toggle[hidden] {
+    display: none;
+  }
+  .marquee__toggle:hover {
+    border-color: var(--navy-700);
+    background: var(--navy-100);
+  }
+  .marquee__toggle :global(.marquee__icon) {
+    grid-area: 1 / 1;
+  }
+  .marquee__toggle :global(.marquee__icon--play),
+  .is-stopped .marquee__toggle :global(.marquee__icon--pause) {
+    display: none;
+  }
+  .is-stopped .marquee__toggle :global(.marquee__icon--play) {
+    display: block;
+  }
+  /* Sans script ou avec prefers-reduced-motion: reduce, le bouton reste masqué : pas d'espace vide */
+  .marquee__controls:has(> [hidden]) {
+    display: none;
+  }
+
+  .partners__pending {
+    margin-top: 1.25rem;
+    color: var(--muted);
+    font-size: var(--fs-xs);
+    text-align: center;
+  }
+</style>

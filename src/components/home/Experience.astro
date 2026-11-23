@@ -10,7 +10,7 @@ interface Props {
 }
 const t = useT(Astro.props.lang);
 const e = t.home.experience;
-const { showPartners, partnersApproved, showVenueBrands } = site.references;
+const { showVenueBrands } = site.references;
 const venueTags = [...(showVenueBrands ? e.venues.brands : e.venues.genericBrands), ...e.venues.others];
 ---
 
@@ -18,26 +18,8 @@ const venueTags = [...(showVenueBrands ? e.venues.brands : e.venues.genericBrand
   <div class="container">
     <SectionHeading id="experience-title" eyebrow={e.eyebrow} title={e.title} intro={e.intro} layout="split" />
 
-    <div class:list={['grid', { 'grid--single': !showPartners }]}>
-      {
-        showPartners && (
-          <article class="panel" data-reveal>
-            <span class="hex-badge">
-              <Icon name="userCheck" />
-            </span>
-            <p class="panel__label">{e.partners.label}</p>
-            <h3>{e.partners.title}</h3>
-            <p class="panel__text">{e.partners.text}</p>
-            <ul class="names" role="list">
-              {e.partners.names.map((name) => (
-                <li>{name}</li>
-              ))}
-            </ul>
-            {!partnersApproved && <p class="panel__fine">{e.partners.pending}</p>}
-          </article>
-        )
-      }
-
+    {/* Les collaborations sont présentées par le bandeau des logos (PartnerLogos.astro, lot 7). */}
+    <div class="grid">
       <article class="panel panel--dark" data-reveal>
         <span class="hex-badge hex-badge--gold">
           <Icon name="store" />
@@ -85,22 +67,6 @@ const venueTags = [...(showVenueBrands ? e.venues.brands : e.venues.genericBrand
     max-width: 30rem;
     color: var(--muted);
   }
-  .names {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-    margin: 1rem 0 0.5rem;
-  }
-  .names li {
-    padding: 0.75rem 1.25rem;
-    border: 1px solid var(--line-strong);
-    border-radius: var(--radius-sm);
-    background: var(--surface);
-    color: var(--navy-900);
-    font-size: 1.125rem;
-    font-weight: 800;
-    letter-spacing: -0.01em;
-  }
   .tags {
     display: flex;
     flex-wrap: wrap;
@@ -138,13 +104,5 @@ const venueTags = [...(showVenueBrands ? e.venues.brands : e.venues.genericBrand
   .panel--dark .panel__text,
   .panel--dark .panel__fine {
     color: #c9d6e4;
-  }
-  @media (min-width: 60em) {
-    .grid {
-      grid-template-columns: 1fr 1fr;
-    }
-    .grid--single {
-      grid-template-columns: 1fr;
-    }
   }
 </style>

@@ -204,13 +204,6 @@ export const fr = {
       eyebrow: 'Expérience terrain',
       title: ['Une expérience adaptée', 'aux environnements exigeants.'],
       intro: 'Le suivi de plusieurs sites commerciaux demande de la rigueur, de la constance et une communication efficace.',
-      partners: {
-        label: 'Collaborations mentionnées',
-        title: 'Un travail fondé sur la confiance.',
-        text: 'Dans le cadre de ses activités, SAV3GROUP mentionne des collaborations avec des acteurs du secteur du nettoyage.',
-        names: ['S&I Cleaning', 'United'],
-        pending: 'Les références et leur autorisation de publication sont à confirmer avant la mise en ligne définitive.',
-      },
       venues: {
         label: "Environnements d'intervention",
         title: 'Des opérations variées.',
@@ -220,6 +213,16 @@ export const fr = {
         others: ['Cliniques', 'Administrations', 'Autres commerces'],
         disclaimer: "Les enseignes sont citées comme lieux d'intervention ; cela n'implique pas de contrat direct, d'affiliation ou d'approbation de leur part.",
       },
+    },
+    /** Bandeau des logos (lot 7, D16/D17). Les noms des entreprises sont dans src/config/partner-logos.ts. */
+    partners: {
+      title: 'Ils nous font confiance',
+      /** Nom de la zone de défilement, lu par les lecteurs d'écran. */
+      scrollLabel: 'Logos de nos collaborateurs',
+      /** Bouton Pause/Lecture (WCAG 2.2.2, D18) : texte lu par les lecteurs d'écran et affiché au survol. */
+      pause: 'Mettre en pause le défilement des logos',
+      play: 'Reprendre le défilement des logos',
+      pending: 'Les références et leur autorisation de publication sont à confirmer avant la mise en ligne définitive.',
     },
     about: {
       eyebrow: 'À propos',

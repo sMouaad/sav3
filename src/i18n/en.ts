@@ -200,13 +200,6 @@ export const en: Dictionary = {
       eyebrow: 'Field experience',
       title: ['Experience suited to', 'demanding environments.'],
       intro: 'Looking after multiple commercial sites takes rigour, consistency and clear communication.',
-      partners: {
-        label: 'Collaborations',
-        title: 'Work built on trust.',
-        text: 'In the course of its activities, SAV3GROUP has collaborated with companies in the cleaning industry.',
-        names: ['S&I Cleaning', 'United'],
-        pending: 'References and permission to publish them are to be confirmed before the final launch.',
-      },
       venues: {
         label: 'Where we have worked',
         title: 'Varied operations.',
@@ -216,6 +209,14 @@ export const en: Dictionary = {
         others: ['Clinics', 'Administrative offices', 'Other retail'],
         disclaimer: 'Store names are listed as work locations; this does not imply a direct contract, affiliation or endorsement on their part.',
       },
+    },
+    /** Logo band (lot 7). To be reviewed in lot 5. */
+    partners: {
+      title: 'They trust us',
+      scrollLabel: 'Partner logos',
+      pause: 'Pause the logo scroll',
+      play: 'Resume the logo scroll',
+      pending: 'References and permission to publish them are to be confirmed before the final launch.',
     },
     about: {
       eyebrow: 'About',
