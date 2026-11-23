@@ -1,0 +1,82 @@
+# CLAUDE.md — Site Web SAV3GROUP (entretien ménager, Ottawa–Gatineau)
+
+Site vitrine statique, français par défaut, anglais sous `/en/`. Le README détaille la mise en ligne et les « interrupteurs de lancement ».
+
+## Stack
+
+- **Framework** : Astro 7 (sortie `static`, `trailingSlash: 'always'`, `build.format: 'directory'`), TypeScript.
+- **Styles** : CSS natif. Les variables de design sont en tête de `src/styles/global.css`, les styles des formulaires dans `src/styles/forms.css`, et chaque composant `.astro` a ses styles scopés. Pas de Tailwind ni de framework CSS.
+- **Police** : Plus Jakarta Sans (variable), auto-hébergée via `@fontsource-variable`.
+- **Images** : `astro:assets` (`<Picture>`) + `sharp`. Les photos de `src/assets/photos/` sont converties en AVIF/WebP au build.
+- **Icônes** : `src/components/Icon.astro` (tracés Lucide).
+- **Hébergement** : Netlify (`netlify.toml`). Netlify Forms gère les formulaires `soumission` et `candidature`, `public/_headers` fixe la CSP stricte et le cache, `public/_redirects` les redirections.
+- **Node** : ≥ 22.23.4 (`.nvmrc`). Sur ce poste, le Node par défaut est 20, qui est refusé par Astro : faire `nvm use` avant toute commande.
+
+## Commandes
+
+```bash
+nvm use            # Node 22.23.4
+npm install
+npm run dev        # http://localhost:4321
+npm run build      # → dist/ (définir SITE_URL=https://… pour un build de production local)
+npm run preview    # sert dist/
+npm run check      # vérification TypeScript / Astro
+```
+
+## Structure
+
+```
+src/
+  config/site.ts        coordonnées, interrupteurs de lancement (une valeur null n'est jamais affichée)
+  i18n/fr.ts, en.ts     TOUS les textes (en.ts doit garder exactement la structure de fr.ts)
+  i18n/routes.ts        URL FR/EN de chaque page
+  layouts/BaseLayout    <head> : SEO, hreflang, Open Graph, JSON-LD
+  components/           Header (navbar + menu mobile popover), Footer, Logo, Icon, PageHero, CtaBand…
+    home/               sections de l'accueil : Hero, TrustStrip, ServicesOverview, Sectors,
+                        Method, Experience, About, Faq
+    forms/              champs et formulaires Netlify
+  views/                une vue par type de page, partagée FR/EN
+  pages/                routes : FR à la racine, EN dans pages/en/
+  scripts/              nav.ts (menu), forms.ts (validation/envoi)
+  lib/seo.ts            JSON-LD (CleaningService, WebSite, FAQPage, BreadcrumbList)
+  assets/photos/        photos sources (passent par <Picture>)
+public/                 copié tel quel : logo SVG, favicons, images OG, _headers, _redirects
+legacy/                 ancienne version HTML, non publiée, pour référence seulement
+.claude/skills/         skills du projet (frontend-design, seo-images, seo-local, webapp-testing,
+                        web-performance-optimization, skill-creator)
+```
+
+Pages (FR / EN) : accueil, services, soumission/quote, carrières/careers, confidentialité/privacy, merci/thank-you, 404.
+
+## Règles du projet
+
+### Méthode de travail
+- Travailler **un lot à la fois**. Avant toute modification, **proposer un plan** (fichiers touchés, approche) et attendre la validation.
+- Pour toute interface (nouvelle section, refonte, composant), **toujours utiliser le skill `frontend-design`**.
+- Vérifier visuellement avec le skill `webapp-testing` (desktop 1440 px et mobile 390 px) après une modification d'interface.
+
+### Contenu
+- Le site est en **français**. La version **anglaise** n'est mise à jour ou publiée qu'une fois validée par le client.
+- Les textes sont **fournis par le client**. **Ne rien inventer** : aucun service, chiffre, certification, note, année d'expérience, délai, garantie, client ou témoignage non fourni. S'il manque un texte, laisser un emplacement clairement marqué et le signaler.
+- Les textes vont dans `src/i18n/fr.ts` (et `en.ts`), jamais en dur dans les composants. Les coordonnées vont dans `src/config/site.ts`.
+- Chaque texte alternatif (`imageAlt`) doit décrire la photo réellement affichée.
+
+### Services
+- Il y a trois services : **Commercial et institutionnel**, **Résidentiel** et **Industriel**.
+- Chaque carte de service affiche **une photo en fond**, avec **un dégradé par-dessus** pour que le texte reste lisible (contraste WCAG AA).
+- Actuellement, la 3ᵉ catégorie s'appelle encore « Nettoyage spécialisé » (clé `specialized`) et les cartes n'ont pas de photo. Le passage à « Industriel » se fait avec les textes et photos fournis par le client.
+
+### Images
+- **Hero** : AVIF + WebP avec `srcset`/`sizes`, `fetchpriority="high"`, **jamais de lazy-loading** (`loading="eager"`), `width`/`height` fixés, **moins de 200 Ko** pour chaque fichier servi (y compris le format de repli). Les `sizes` doivent refléter la taille réellement affichée, recadrage `object-fit: cover` compris.
+- **Toutes les autres images** : `loading="lazy"`, `decoding="async"`, `width`/`height` fixés.
+- Les photos passent par `src/assets/photos/` et `<Picture>`, pas par `public/`. Utiliser des sources JPEG, ou PNG uniquement si de la transparence est nécessaire.
+- Pour un audit d'images, utiliser le skill `seo-images`.
+
+### Vie privée et sécurité
+- Le site ne dépose actuellement **aucun témoin** et ne charge **aucune ressource externe** (CSP stricte dans `public/_headers`).
+- Si on ajoute un outil de **statistiques**, il faut un **bandeau de consentement aux témoins conforme à la Loi 25** : aucun traceur avant consentement, refus aussi simple que l'acceptation, choix modifiable. Il faut aussi mettre à jour la politique de confidentialité (`privacy` dans fr.ts/en.ts) et la CSP.
+- Pas de script ni de style en ligne (CSP `script-src 'self'; style-src 'self'`).
+
+### Qualité
+- Conserver le niveau actuel : accessibilité WCAG 2.2 AA, `prefers-reduced-motion` respecté, aucun débordement horizontal de 360 à 1440 px.
+- Lancer `npm run check` et `npm run build` sans erreur avant de présenter un lot comme terminé.

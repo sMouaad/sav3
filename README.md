@@ -1,4 +1,4 @@
-# SAV3 Corporation Ottawa Ltd — Site Web
+# SAV3GROUP Corporation Ottawa Ltd — Site Web
 
 Site vitrine bilingue (français par défaut, anglais sous `/en/`) construit avec **[Astro](https://astro.build) 7**.
 Il est généré en pages HTML statiques, presque sans JavaScript, et conçu pour **Netlify** (hébergement + Netlify Forms).
@@ -120,7 +120,7 @@ Ces points relèvent de la direction ; le code est prêt à les recevoir.
 3. **Lieux d'intervention** : faire approuver la mention de **Walmart** et **Metro** comme lieux d'intervention (jamais comme clients ni avec leurs logos), sinon `showVenueBrands: false`.
 4. **Services** : vérifier que tous les services listés sont réellement offerts (notamment résidentiel et après construction) et que les encadrés « Bon à savoir » décrivent correctement les limites de chaque catégorie.
 5. **Confidentialité (Loi 25)** : faire valider la politique (`src/i18n/fr.ts` et `en.ts`, section `privacy`), désigner la personne responsable (`privacy.officer`), les durées de conservation, puis `privacy.finalized: true`.
-6. **Photos** : les trois photos actuelles proviennent d'Unsplash (licence Unsplash, usage commercial permis) ; idéalement, les remplacer par des photos réelles des équipes SAV3 dans `src/assets/photos/` en gardant les mêmes noms de fichiers.
+6. **Photos** : les trois photos actuelles proviennent d'Unsplash (licence Unsplash, usage commercial permis) ; idéalement, les remplacer par des photos réelles des équipes SAV3GROUP dans `src/assets/photos/` en gardant les mêmes noms de fichiers.
 7. **Version anglaise** : faire relire les textes anglais avec le même soin que les textes français (même règle : aucune affirmation non vérifiée).
 8. **Logo** : le logo a été vectorisé (SVG) à partir de l'image d'origine ; si l'entreprise possède le fichier vectoriel original de son graphiste, le substituer dans `public/brand/`.
 

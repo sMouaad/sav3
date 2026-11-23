@@ -1,21 +1,33 @@
 ---
 /**
- * Logo SAV3 vectorisé (public/brand/*.svg).
+ * Logo SAV3GROUP : symbole + mot-symbole vectorisés (public/brand/*.svg).
+ * Les lettres GROUP du mot-symbole reprennent le dessin de « SAV ».
  * tone="color" sur fond clair ; tone="reversed" (marine → blanc) sur fond foncé.
  */
 interface Props {
-  tone?: 'color' | 'reversed';
+  tone?: "color" | "reversed";
   class?: string;
 }
-const { tone = 'color', class: className } = Astro.props;
-const suffix = tone === 'reversed' ? '-reversed' : '';
+const { tone = "color", class: className } = Astro.props;
+const suffix = tone === "reversed" ? "-reversed" : "";
 ---
 
-<span class:list={['logo', `logo--${tone}`, className]}>
-  <img class="logo__symbol" src={`/brand/symbol${suffix}.svg`} alt="" width="1636" height="1798" />
+<span class:list={["logo", `logo--${tone}`, className]}>
+  <img
+    class="logo__symbol"
+    src={`/brand/symbol${suffix}.svg`}
+    alt=""
+    width="1636"
+    height="1798"
+  />
   <span class="logo__text">
-    <img class="logo__wordmark" src={`/brand/wordmark${suffix}.svg`} alt="" width="2063" height="381" />
-    <span class="logo__sub" aria-hidden="true">Corporation Ottawa Ltd</span>
+    <img
+      class="logo__wordmark"
+      src={`/brand/wordmark${suffix}.svg`}
+      alt=""
+      width="4785"
+      height="381"
+    />
   </span>
 </span>
 
@@ -35,7 +47,7 @@ const suffix = tone === 'reversed' ? '-reversed' : '';
     gap: 0.35rem;
   }
   .logo__wordmark {
-    width: 5.9rem;
+    width: 12rem;
     height: auto;
   }
   .logo__sub {

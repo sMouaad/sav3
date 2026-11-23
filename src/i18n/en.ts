@@ -6,8 +6,8 @@ import type { Dictionary } from './fr';
  */
 export const en: Dictionary = {
   meta: {
-    siteName: 'SAV3 Corporation Ottawa Ltd',
-    ogImageAlt: 'SAV3 Corporation Ottawa Ltd — Power • Passion • Integrity',
+    siteName: 'SAV3GROUP Corporation Ottawa Ltd',
+    ogImageAlt: 'SAV3GROUP Corporation Ottawa Ltd — Power • Passion • Integrity',
   },
 
   common: {
@@ -22,7 +22,7 @@ export const en: Dictionary = {
     backHome: 'Back to home',
     home: 'Home',
     breadcrumb: 'Breadcrumb',
-    homeAria: 'SAV3 Corporation Ottawa Ltd, home',
+    homeAria: 'SAV3GROUP Corporation Ottawa Ltd, home',
     optional: 'optional',
   },
 
@@ -102,7 +102,7 @@ export const en: Dictionary = {
   ],
 
   home: {
-    title: 'SAV3 Corporation Ottawa Ltd | Commercial and Residential Cleaning in Ottawa–Gatineau',
+    title: 'SAV3GROUP Corporation Ottawa Ltd | Commercial and Residential Cleaning in Ottawa–Gatineau',
     description: 'Commercial and residential cleaning in Ottawa and Gatineau: offices, retail, clinics, buildings, post-construction cleaning and floor care. Request a free quote.',
     hero: {
       eyebrow: 'Cleaning services · Ottawa and Gatineau',
@@ -165,7 +165,7 @@ export const en: Dictionary = {
       partners: {
         label: 'Collaborations',
         title: 'Work built on trust.',
-        text: 'In the course of its activities, SAV3 has collaborated with companies in the cleaning industry.',
+        text: 'In the course of its activities, SAV3GROUP has collaborated with companies in the cleaning industry.',
         names: ['S&I Cleaning', 'United'],
         pending: 'References and permission to publish them are to be confirmed before the final launch.',
       },
@@ -181,7 +181,7 @@ export const en: Dictionary = {
     },
     about: {
       eyebrow: 'About',
-      title: ['SAV3 Corporation', 'Ottawa Ltd'],
+      title: ['SAV3GROUP Corporation', 'Ottawa Ltd'],
       lead: 'A cleaning services company that puts reliability, coordination and quality first in every job.',
       text: 'Whether you manage a store, offices, a building, a job site or a home, our goal is simple: to build a cleaning program that is clear, tailored and sustainable.',
       cta: 'Discuss your project',
@@ -220,7 +220,7 @@ export const en: Dictionary = {
   },
 
   services: {
-    title: 'Our Services | Commercial, Residential and Specialized Cleaning | SAV3',
+    title: 'Our Services | Commercial, Residential and Specialized Cleaning | SAV3GROUP',
     description: 'Office, retail, clinic and building cleaning, residential cleaning, post-construction cleaning, floors, carpets and windows in Ottawa and Gatineau.',
     eyebrow: 'Our services',
     heading: 'Complete cleaning solutions',
@@ -260,14 +260,14 @@ export const en: Dictionary = {
       email: 'name@example.com',
       phone: '613 555-0123',
     },
-    consent: 'I agree that SAV3 may use this information to respond to my request, in accordance with the',
+    consent: 'I agree that SAV3GROUP may use this information to respond to my request, in accordance with the',
     consentLink: 'privacy policy',
     newTab: '(opens in a new tab)',
     privacyNote: 'Your information is used only to process your request.',
   },
 
   quote: {
-    title: 'Request a Free Quote | SAV3 Corporation Ottawa Ltd',
+    title: 'Request a Free Quote | SAV3GROUP Corporation Ottawa Ltd',
     description: 'Request a no-obligation quote for cleaning your office, store, building or home in Ottawa and Gatineau.',
     eyebrow: 'Quote request',
     heading: 'Tell us about your project',
@@ -341,10 +341,10 @@ export const en: Dictionary = {
   },
 
   careers: {
-    title: 'Cleaning Jobs in Ottawa–Gatineau | Careers at SAV3',
-    description: 'Send a general application to SAV3 Corporation Ottawa Ltd for commercial and residential cleaning work in Ottawa and Gatineau.',
+    title: 'Cleaning Jobs in Ottawa–Gatineau | Careers at SAV3GROUP',
+    description: 'Send a general application to SAV3GROUP Corporation Ottawa Ltd for commercial and residential cleaning work in Ottawa and Gatineau.',
     eyebrow: 'Careers',
-    heading: 'Work with SAV3',
+    heading: 'Work with SAV3GROUP',
     lead: 'Take pride in a job well done? Send us a general application for our commercial and residential cleaning operations in the Ottawa–Gatineau region.',
     rolesTitle: 'Possible duties',
     rolesIntro: 'Depending on contract needs, duties may include:',
@@ -394,13 +394,13 @@ export const en: Dictionary = {
   },
 
   privacy: {
-    title: 'Privacy Policy | SAV3 Corporation Ottawa Ltd',
-    description: 'How SAV3 Corporation Ottawa Ltd collects, uses and protects the information submitted through this website’s forms.',
+    title: 'Privacy Policy | SAV3GROUP Corporation Ottawa Ltd',
+    description: 'How SAV3GROUP Corporation Ottawa Ltd collects, uses and protects the information submitted through this website’s forms.',
     eyebrow: 'Your information',
     heading: 'Privacy policy',
     lead: 'Information about the personal information submitted through the forms on this website.',
     updated: 'Last updated:',
-    draftNotice: 'Draft document: SAV3 must confirm the person responsible for the protection of personal information, their contact details, the service providers used, retention periods and the applicable policy. This text is a starting point, not finalized legal advice.',
+    draftNotice: 'Draft document: SAV3GROUP must confirm the person responsible for the protection of personal information, their contact details, the service providers used, retention periods and the applicable policy. This text is a starting point, not finalized legal advice.',
     sections: [
       { title: 'Information we collect', body: ['When you fill out a quote request or application form, we collect the information you choose to provide: name, phone number, email, city, building information, services needed, availability or work experience.'] },
       { title: 'How we use it', body: ['We use this information to process your request, prepare a quote, contact you or review an application. We do not add you to any marketing list.'] },
@@ -415,8 +415,8 @@ export const en: Dictionary = {
   },
 
   thanks: {
-    title: 'Thank You — Request Sent | SAV3 Corporation Ottawa Ltd',
-    description: 'Your request has been sent to SAV3 Corporation Ottawa Ltd.',
+    title: 'Thank You — Request Sent | SAV3GROUP Corporation Ottawa Ltd',
+    description: 'Your request has been sent to SAV3GROUP Corporation Ottawa Ltd.',
     eyebrow: 'Message sent',
     heading: 'Thank you, your request has been sent.',
     text: 'Our team will review your message and get back to you using the contact information you provided.',
@@ -424,7 +424,7 @@ export const en: Dictionary = {
   },
 
   notFound: {
-    title: 'Page Not Found | SAV3 Corporation Ottawa Ltd',
+    title: 'Page Not Found | SAV3GROUP Corporation Ottawa Ltd',
     description: 'The page you requested does not exist or has been moved.',
     eyebrow: 'Error 404',
     heading: 'Page not found.',

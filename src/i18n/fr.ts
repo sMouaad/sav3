@@ -5,8 +5,8 @@
  */
 export const fr = {
   meta: {
-    siteName: 'SAV3 Corporation Ottawa Ltd',
-    ogImageAlt: 'SAV3 Corporation Ottawa Ltd — Power • Passion • Integrity',
+    siteName: 'SAV3GROUP Corporation Ottawa Ltd',
+    ogImageAlt: 'SAV3GROUP Corporation Ottawa Ltd — Power • Passion • Integrity',
   },
 
   common: {
@@ -21,7 +21,7 @@ export const fr = {
     backHome: "Retour à l'accueil",
     home: 'Accueil',
     breadcrumb: "Fil d'Ariane",
-    homeAria: 'SAV3 Corporation Ottawa Ltd, accueil',
+    homeAria: 'SAV3GROUP Corporation Ottawa Ltd, accueil',
     optional: 'facultatif',
   },
 
@@ -101,7 +101,7 @@ export const fr = {
   ],
 
   home: {
-    title: 'SAV3 Corporation Ottawa Ltd | Entretien ménager commercial et résidentiel à Ottawa–Gatineau',
+    title: 'SAV3GROUP Corporation Ottawa Ltd | Entretien ménager commercial et résidentiel à Ottawa–Gatineau',
     description: "Entretien ménager commercial et résidentiel à Ottawa et Gatineau : bureaux, commerces, cliniques, immeubles, nettoyage après construction et entretien des planchers. Demandez une soumission gratuite.",
     hero: {
       eyebrow: 'Entretien ménager · Ottawa et Gatineau',
@@ -164,7 +164,7 @@ export const fr = {
       partners: {
         label: 'Collaborations mentionnées',
         title: 'Un travail fondé sur la confiance.',
-        text: 'Dans le cadre de ses activités, SAV3 mentionne des collaborations avec des acteurs du secteur du nettoyage.',
+        text: 'Dans le cadre de ses activités, SAV3GROUP mentionne des collaborations avec des acteurs du secteur du nettoyage.',
         names: ['S&I Cleaning', 'United'],
         pending: 'Les références et leur autorisation de publication sont à confirmer avant la mise en ligne définitive.',
       },
@@ -180,7 +180,7 @@ export const fr = {
     },
     about: {
       eyebrow: 'À propos',
-      title: ['SAV3 Corporation', 'Ottawa Ltd'],
+      title: ['SAV3GROUP Corporation', 'Ottawa Ltd'],
       lead: "Une entreprise de services d'entretien ménager qui privilégie la fiabilité, la coordination et la qualité de chaque intervention.",
       text: 'Que vous gériez un magasin, des bureaux, un immeuble, un chantier ou une résidence, notre objectif est simple : construire un programme de nettoyage clair, adapté et durable.',
       cta: 'Discuter de votre projet',
@@ -219,7 +219,7 @@ export const fr = {
   },
 
   services: {
-    title: 'Nos services | Entretien commercial, résidentiel et spécialisé | SAV3',
+    title: 'Nos services | Entretien commercial, résidentiel et spécialisé | SAV3GROUP',
     description: "Entretien de bureaux, commerces, cliniques et immeubles, ménage résidentiel, nettoyage après construction, planchers, tapis et vitres à Ottawa et Gatineau.",
     eyebrow: 'Nos services',
     heading: "Des solutions d'entretien complètes",
@@ -259,14 +259,14 @@ export const fr = {
       email: 'nom@exemple.ca',
       phone: '613 555-0123',
     },
-    consent: "J'accepte que SAV3 utilise ces renseignements pour répondre à ma demande, conformément à la",
+    consent: "J'accepte que SAV3GROUP utilise ces renseignements pour répondre à ma demande, conformément à la",
     consentLink: 'politique de confidentialité',
     newTab: '(s’ouvre dans un nouvel onglet)',
     privacyNote: 'Vos renseignements servent uniquement au traitement de votre demande.',
   },
 
   quote: {
-    title: 'Demande de soumission gratuite | SAV3 Corporation Ottawa Ltd',
+    title: 'Demande de soumission gratuite | SAV3GROUP Corporation Ottawa Ltd',
     description: "Demandez une soumission sans engagement pour l'entretien ménager de vos bureaux, commerce, immeuble ou résidence à Ottawa et Gatineau.",
     eyebrow: 'Demande de soumission',
     heading: 'Parlez-nous de votre projet',
@@ -341,10 +341,10 @@ export const fr = {
   },
 
   careers: {
-    title: 'Carrières en entretien ménager à Ottawa–Gatineau | SAV3',
-    description: "Envoyez votre candidature spontanée à SAV3 Corporation Ottawa Ltd pour l'entretien ménager commercial et résidentiel à Ottawa et Gatineau.",
+    title: 'Carrières en entretien ménager à Ottawa–Gatineau | SAV3GROUP',
+    description: "Envoyez votre candidature spontanée à SAV3GROUP Corporation Ottawa Ltd pour l'entretien ménager commercial et résidentiel à Ottawa et Gatineau.",
     eyebrow: 'Carrières',
-    heading: 'Travaillez avec SAV3',
+    heading: 'Travaillez avec SAV3GROUP',
     lead: "Vous avez le souci du travail bien fait ? Faites-nous parvenir votre candidature spontanée pour nos opérations d'entretien ménager commercial et résidentiel dans la région d'Ottawa–Gatineau.",
     rolesTitle: 'Les fonctions possibles',
     rolesIntro: 'Selon les besoins des contrats, les fonctions peuvent inclure :',
@@ -394,13 +394,13 @@ export const fr = {
   },
 
   privacy: {
-    title: 'Politique de confidentialité | SAV3 Corporation Ottawa Ltd',
-    description: 'Comment SAV3 Corporation Ottawa Ltd recueille, utilise et protège les renseignements transmis par les formulaires de ce site.',
+    title: 'Politique de confidentialité | SAV3GROUP Corporation Ottawa Ltd',
+    description: 'Comment SAV3GROUP Corporation Ottawa Ltd recueille, utilise et protège les renseignements transmis par les formulaires de ce site.',
     eyebrow: 'Vos renseignements',
     heading: 'Politique de confidentialité',
     lead: 'Informations sur les renseignements personnels transmis par les formulaires de ce site.',
     updated: 'Dernière mise à jour :',
-    draftNotice: "Document provisoire : SAV3 doit confirmer la personne responsable de la protection des renseignements personnels, ses coordonnées, les fournisseurs de services utilisés, les durées de conservation et la politique applicable. Ce texte est un point de départ et non un avis juridique finalisé.",
+    draftNotice: "Document provisoire : SAV3GROUP doit confirmer la personne responsable de la protection des renseignements personnels, ses coordonnées, les fournisseurs de services utilisés, les durées de conservation et la politique applicable. Ce texte est un point de départ et non un avis juridique finalisé.",
     sections: [
       { title: 'Renseignements recueillis', body: ['Lorsque vous remplissez un formulaire de soumission ou de candidature, nous recueillons les renseignements que vous choisissez de transmettre : nom, téléphone, courriel, ville, informations sur le bâtiment, services recherchés, disponibilités ou expérience professionnelle.'] },
       { title: 'Utilisation', body: ['Nous utilisons ces renseignements pour traiter votre demande, préparer une éventuelle soumission, vous recontacter ou évaluer une candidature. Nous ne vous inscrivons pas à une liste publicitaire.'] },
@@ -415,8 +415,8 @@ export const fr = {
   },
 
   thanks: {
-    title: 'Merci — demande transmise | SAV3 Corporation Ottawa Ltd',
-    description: 'Votre demande a bien été transmise à SAV3 Corporation Ottawa Ltd.',
+    title: 'Merci — demande transmise | SAV3GROUP Corporation Ottawa Ltd',
+    description: 'Votre demande a bien été transmise à SAV3GROUP Corporation Ottawa Ltd.',
     eyebrow: 'Message transmis',
     heading: 'Merci, votre demande a bien été envoyée.',
     text: 'Notre équipe prendra connaissance de votre message et communiquera avec vous à partir des coordonnées indiquées.',
@@ -424,7 +424,7 @@ export const fr = {
   },
 
   notFound: {
-    title: 'Page introuvable | SAV3 Corporation Ottawa Ltd',
+    title: 'Page introuvable | SAV3GROUP Corporation Ottawa Ltd',
     description: "La page demandée n'existe pas ou a été déplacée.",
     eyebrow: 'Erreur 404',
     heading: 'Page introuvable.',

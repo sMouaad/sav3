@@ -22,8 +22,8 @@ export interface PrivacyOfficer {
 }
 
 export const site = {
-  legalName: 'SAV3 Corporation Ottawa Ltd',
-  shortName: 'SAV3',
+  legalName: 'SAV3GROUP Corporation Ottawa Ltd',
+  shortName: 'SAV3GROUP',
   motto: ['Power', 'Passion', 'Integrity'] as const,
   areaServed: ['Ottawa', 'Gatineau'] as const,
 

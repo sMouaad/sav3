@@ -1,9 +1,9 @@
 ---
-import { Picture } from 'astro:assets';
-import Icon from '../Icon.astro';
-import heroImage from '../../assets/photos/nettoyage-fenetre.jpg';
-import { useT } from '../../i18n';
-import { path, type Lang } from '../../i18n/routes';
+import { Picture } from "astro:assets";
+import Icon from "../Icon.astro";
+import heroImage from "../../assets/photos/nettoyage-bureaux.png";
+import { useT } from "../../i18n";
+import { path, type Lang } from "../../i18n/routes";
 
 interface Props {
   lang: Lang;
@@ -14,36 +14,60 @@ const h = t.home.hero;
 ---
 
 <section class="hero" aria-labelledby="hero-title">
-  <svg class="hero__pattern" aria-hidden="true" viewBox="0 0 600 600" fill="none">
-    <path d="M300 20 542 160v280L300 580 58 440V160Z" stroke="currentColor" stroke-width="1.5"></path>
-    <path d="M300 90 482 195v210L300 510 118 405V195Z" stroke="currentColor" stroke-width="1.5"></path>
-    <path d="M300 160 422 230v140L300 440 178 370V230Z" stroke="currentColor" stroke-width="1.5"></path>
+  <svg
+    class="hero__pattern"
+    aria-hidden="true"
+    viewBox="0 0 600 600"
+    fill="none"
+  >
+    <path
+      d="M300 20 542 160v280L300 580 58 440V160Z"
+      stroke="currentColor"
+      stroke-width="1.5"
+    ></path>
+    <path
+      d="M300 90 482 195v210L300 510 118 405V195Z"
+      stroke="currentColor"
+      stroke-width="1.5"
+    ></path>
+    <path
+      d="M300 160 422 230v140L300 440 178 370V230Z"
+      stroke="currentColor"
+      stroke-width="1.5"
+    ></path>
   </svg>
 
   <div class="container hero__grid">
     <div class="hero__copy">
-      <p class="hero__eyebrow"><span class="pulse" aria-hidden="true"></span>{h.eyebrow}</p>
+      <p class="hero__eyebrow">
+        <span class="pulse" aria-hidden="true"></span>
+        {h.eyebrow}
+      </p>
       <h1 id="hero-title">
-        <span class="line">{h.title[0]} <span class="accent">{h.title[1]}</span></span>
-        <span class="line">{h.title[2]} <span class="underline">{h.title[3]}</span></span>
+        <span class="line">
+          {h.title[0]} <span class="accent">{h.title[1]}</span>
+        </span>
+        <span class="line">
+          {h.title[2]} <span class="underline">{h.title[3]}</span>
+        </span>
       </h1>
       <p class="hero__lead">{h.lead}</p>
       <div class="hero__actions">
-        <a class="btn btn--lg" href={path('quote', lang)}>
+        <a class="btn btn--lg" href={path("quote", lang)}>
           {t.common.requestQuote}
           <Icon name="arrowRight" />
         </a>
-        <a class="btn btn--ghost btn--lg" href={path('services', lang)}>{h.secondary}</a>
+        <a class="btn btn--ghost btn--lg" href={path("services", lang)}>
+          {h.secondary}
+        </a>
       </div>
       <ul class="hero__points" role="list">
-        {
-          h.points.map((point) => (
-            <li>
-              <Icon name="checkCircle" size={18} />
-              {point}
-            </li>
-          ))
-        }
+        {h.points.map((point) => (
+          <li>
+            <Icon name="checkCircle" size={18} />
+            {point}
+          </li>
+        ))}
       </ul>
     </div>
 
@@ -55,20 +79,27 @@ const h = t.home.hero;
           width={1280}
           widths={[480, 720, 960, 1280]}
           sizes="(min-width: 64em) 42vw, (min-width: 40em) 80vw, 100vw"
-          formats={['avif', 'webp']}
+          formats={["avif", "webp"]}
           loading="eager"
           fetchpriority="high"
           class="hero__img"
         />
       </div>
       <div class="hero__card">
-        <span class="hex-badge hex-badge--navy hex-badge--sm"><Icon name="shield" /></span>
+        <span class="hex-badge hex-badge--navy hex-badge--sm">
+          <Icon name="shield" />
+        </span>
         <div>
           <p class="hero__card-label">{h.cardLabel}</p>
-          <p class="hero__card-text">{h.cardText} <strong>{h.cardStrong}</strong></p>
+          <p class="hero__card-text">
+            {h.cardText} <strong>{h.cardStrong}</strong>
+          </p>
         </div>
       </div>
-      <p class="hero__chip"><Icon name="mapPin" size={16} />{h.chip}</p>
+      <p class="hero__chip">
+        <Icon name="mapPin" size={16} />
+        {h.chip}
+      </p>
     </div>
   </div>
 </section>
@@ -79,7 +110,11 @@ const h = t.home.hero;
     overflow: hidden;
     padding-block: clamp(2.5rem, 6vw, 5.5rem) clamp(3.5rem, 7vw, 6rem);
     background:
-      radial-gradient(55rem 35rem at 90% 0%, var(--blue-100) 0%, transparent 60%),
+      radial-gradient(
+        55rem 35rem at 90% 0%,
+        var(--blue-100) 0%,
+        transparent 60%
+      ),
       linear-gradient(180deg, var(--surface) 0%, var(--surface-2) 100%);
   }
   .hero__pattern {
@@ -121,7 +156,7 @@ const h = t.home.hero;
   }
   @media (prefers-reduced-motion: no-preference) {
     .pulse::after {
-      content: '';
+      content: "";
       position: absolute;
       inset: -4px;
       border-radius: 50%;
@@ -193,7 +228,7 @@ const h = t.home.hero;
     box-shadow: var(--shadow-lg);
   }
   .hero__frame::after {
-    content: '';
+    content: "";
     position: absolute;
     inset: 0;
     border-radius: inherit;
