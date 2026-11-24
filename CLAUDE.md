@@ -32,8 +32,8 @@ src/
   i18n/routes.ts        URL FR/EN de chaque page
   layouts/BaseLayout    <head> : SEO, hreflang, Open Graph, JSON-LD
   components/           Header (navbar + menu mobile popover), Footer, Logo, Icon, PageHero, CtaBand…
-    home/               sections de l'accueil : Hero, TrustStrip, ServicesOverview, Sectors,
-                        Method, Experience, About, Faq
+    home/               sections de l'accueil : Hero, ServicesOverview, Sectors,
+                        Method, WhyUs, PartnerLogos, Faq
     forms/              champs et formulaires Netlify
   views/                une vue par type de page, partagée FR/EN
   pages/                routes : FR à la racine, EN dans pages/en/

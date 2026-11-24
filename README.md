@@ -50,7 +50,6 @@ Rien n'est inventé sur le site : une valeur `null` n'est jamais affichée.
 
 - `contact.phone`, `contact.email`, `contact.address` — dès qu'ils sont renseignés, ils apparaissent dans l'en-tête, le pied de page, la page de soumission et les données structurées Google.
 - `references.partnersApproved` — passer à `true` après l'autorisation écrite de S&I Cleaning et United (retire la mention « à confirmer »). `showPartners: false` masque complètement le bloc.
-- `references.showVenueBrands` — `false` remplace « Walmart » et « Metro » par des catégories génériques si l'approbation n'est pas obtenue.
 - `privacy.finalized` — passer à `true` quand la politique est validée (retire l'avertissement, autorise l'indexation, ajoute la page au sitemap). Renseigner aussi `privacy.officer` et `privacy.lastUpdated`.
 
 ---
@@ -117,7 +116,7 @@ Ces points relèvent de la direction ; le code est prêt à les recevoir.
 
 1. **Coordonnées** : confirmer le nom commercial exact, le téléphone, le courriel et l'adresse, puis les saisir dans `src/config/site.ts`.
 2. **Références** : obtenir l'autorisation écrite de mentionner **S&I Cleaning** et **United**, puis `partnersApproved: true` (ou `showPartners: false`).
-3. **Lieux d'intervention** : faire approuver la mention de **Walmart** et **Metro** comme lieux d'intervention (jamais comme clients ni avec leurs logos), sinon `showVenueBrands: false`.
+3. **« Pourquoi choisir SAV3GROUP ? »** : la section « Expérience terrain » (Walmart, Metro) a été retirée (D20). Les 8 raisons affichées sont celles du client (D20). « Normes ISO » et « Proximité de notre bureau » pourront être ajoutées avec la certification réelle et l'adresse du bureau.
 4. **Services** : vérifier que tous les services listés sont réellement offerts (notamment résidentiel et après construction) et que les encadrés « Bon à savoir » décrivent correctement les limites de chaque catégorie.
 5. **Confidentialité (Loi 25)** : faire valider la politique (`src/i18n/fr.ts` et `en.ts`, section `privacy`), désigner la personne responsable (`privacy.officer`), les durées de conservation, puis `privacy.finalized: true`.
 6. **Photos** : les trois photos actuelles proviennent d'Unsplash (licence Unsplash, usage commercial permis) ; idéalement, les remplacer par des photos réelles des équipes SAV3GROUP dans `src/assets/photos/` en gardant les mêmes noms de fichiers.

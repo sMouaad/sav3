@@ -13,42 +13,31 @@ const t = useT(lang);
 const h = t.home.hero;
 
 /*
- * `sizes` = largeur réellement affichée de la photo (3:2) recadrée en object-fit: cover,
- * et non la largeur du cadre.
- * - ≥ 81em (1296 px) : conteneur plafonné à 76rem → cadre 1:1 de 506 × 506 px → photo 759 px.
- * - 64em à 81em : cadre = 0,46 × (100vw − 80px − 5vw) − 24px, photo = cadre × 1,5.
- * - < 64em : cadre 4:3 pleine largeur (≈ 92vw) → photo = cadre × 0,75 × 1,5 ≈ 104vw.
- * À modifier si le format du cadre (.hero__frame) change.
+ * Photo plein cadre (3:2) recadrée en object-fit: cover.
+ * - ≥ 64em : le hero est plus large que haut × 1,5 (hauteur plafonnée à 46rem),
+ *   la photo prend donc toute la largeur → 100vw.
+ * - < 64em : le hero est haut (38 à 44rem + en-tête), la photo est calée sur la hauteur
+ *   → environ 690 à 780 px × 1,5 ≈ 1030 à 1170 px de large, quelle que soit la largeur d'écran.
+ * À modifier si les hauteurs de .hero changent.
  */
-const heroSizes =
-  "(min-width: 81em) 759px, (min-width: 64em) calc(66vw - 91px), 104vw";
+const heroSizes = "(min-width: 64em) 100vw, 1100px";
 ---
 
 <section class="hero" aria-labelledby="hero-title">
-  <svg
-    class="hero__pattern"
-    aria-hidden="true"
-    viewBox="0 0 600 600"
-    fill="none"
-  >
-    <path
-      d="M300 20 542 160v280L300 580 58 440V160Z"
-      stroke="currentColor"
-      stroke-width="1.5"
-    ></path>
-    <path
-      d="M300 90 482 195v210L300 510 118 405V195Z"
-      stroke="currentColor"
-      stroke-width="1.5"
-    ></path>
-    <path
-      d="M300 160 422 230v140L300 440 178 370V230Z"
-      stroke="currentColor"
-      stroke-width="1.5"
-    ></path>
-  </svg>
+  <Picture
+    src={heroImage}
+    alt={h.imageAlt}
+    width={1536}
+    widths={[640, 960, 1280, 1536]}
+    sizes={heroSizes}
+    formats={["avif", "webp"]}
+    loading="eager"
+    decoding="auto"
+    fetchpriority="high"
+    class="hero__img"
+  />
 
-  <div class="container hero__grid">
+  <div class="container hero__inner">
     <div class="hero__copy">
       <p class="hero__eyebrow">
         <span class="pulse" aria-hidden="true"></span>
@@ -56,111 +45,93 @@ const heroSizes =
       </p>
       <h1 id="hero-title">
         <span class="line">
-          {h.title[0]} <span class="accent">{h.title[1]}</span>
+          {h.title[0]} <span class="hero__accent">{h.title[1]}</span>
         </span>
         <span class="line">
           {h.title[2]} <span class="underline">{h.title[3]}</span>
         </span>
       </h1>
-      <p class="hero__lead">{h.lead}</p>
       <div class="hero__actions">
-        <a class="btn btn--lg" href={path("quote", lang)}>
+        <a class="btn btn--accent btn--lg" href={path("quote", lang)}>
           {t.common.requestQuote}
           <Icon name="arrowRight" />
         </a>
-        <a class="btn btn--ghost btn--lg" href={path("services", lang)}>
+        <a class="btn btn--light btn--lg" href={path("services", lang)}>
           {h.secondary}
         </a>
       </div>
-      <ul class="hero__points" role="list">
-        {h.points.map((point) => (
-          <li>
-            <Icon name="checkCircle" size={18} />
-            {point}
-          </li>
-        ))}
-      </ul>
-    </div>
-
-    <div class="hero__media">
-      <div class="hero__frame">
-        <Picture
-          src={heroImage}
-          alt={h.imageAlt}
-          width={1280}
-          widths={[480, 640, 960, 1280, 1536]}
-          sizes={heroSizes}
-          formats={["avif", "webp"]}
-          loading="eager"
-          decoding="auto"
-          fetchpriority="high"
-          class="hero__img"
-        />
-      </div>
-      <div class="hero__card">
-        <span class="hex-badge hex-badge--navy hex-badge--sm">
-          <Icon name="shield" />
-        </span>
-        <div>
-          <p class="hero__card-label">{h.cardLabel}</p>
-          <p class="hero__card-text">
-            {h.cardText} <strong>{h.cardStrong}</strong>
-          </p>
-        </div>
-      </div>
-      <p class="hero__chip">
-        <Icon name="mapPin" size={16} />
-        {h.chip}
-      </p>
     </div>
   </div>
 </section>
 
 <style>
+  /*
+   * Photo en fond, voile marine pour la lisibilité du texte blanc.
+   * Mobile : texte en bas, voile du bas vers le haut, visage visible en haut.
+   * Bureau : texte à gauche, voile de gauche à droite, la préposée reste nette à droite.
+   */
+  /* Le hero remonte sous l'en-tête translucide (margin-top négative). */
   .hero {
     position: relative;
+    isolation: isolate;
+    display: flex;
+    align-items: flex-end;
+    /* + 1px : bordure basse de l'en-tête */
+    margin-top: calc(-1 * var(--header-h) - 1px);
+    min-height: clamp(calc(38rem + var(--header-h)), 100svh, calc(44rem + var(--header-h)));
+    padding-block: calc(6rem + var(--header-h)) clamp(2.5rem, 8vw, 3.5rem);
     overflow: hidden;
-    padding-block: clamp(2.5rem, 6vw, 5.5rem) clamp(3.5rem, 7vw, 6rem);
-    background:
-      radial-gradient(
-        55rem 35rem at 90% 0%,
-        var(--blue-100) 0%,
-        transparent 60%
-      ),
-      linear-gradient(180deg, var(--surface) 0%, var(--surface-2) 100%);
+    background: var(--navy-900);
+    color: #fff;
   }
-  .hero__pattern {
+  .hero :global(picture) {
     position: absolute;
-    top: -6rem;
-    right: -9rem;
-    width: 42rem;
-    color: var(--blue-500);
-    opacity: 0.18;
-    pointer-events: none;
+    inset: 0;
+    z-index: -2;
   }
-  .hero__grid {
+  .hero :global(.hero__img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 68% 20%;
+  }
+  .hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(
+      0deg,
+      rgb(6 18 43 / 0.94) 0%,
+      rgb(6 18 43 / 0.88) 48%,
+      rgb(6 18 43 / 0.4) 75%,
+      rgb(6 18 43 / 0.1) 100%
+    );
+  }
+  .hero__inner {
     position: relative;
-    display: grid;
-    gap: clamp(2.5rem, 5vw, 4rem);
-    align-items: center;
   }
+  .hero__copy {
+    max-width: 36rem;
+  }
+  /* Simple ligne de texte (pas de pastille) : la zone desservie est longue et passe à la ligne. */
   .hero__eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    margin-bottom: 1.5rem;
-    padding: 0.45rem 0.9rem;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    background: rgb(255 255 255 / 0.75);
-    color: var(--navy-800);
-    font-size: var(--fs-xs);
-    font-weight: 700;
-    letter-spacing: 0.06em;
-    box-shadow: var(--shadow-sm);
+    display: flex;
+    align-items: baseline;
+    gap: 0.7rem;
+    max-width: 32rem;
+    margin-bottom: 1.25rem;
+    color: rgb(255 255 255 / 0.92);
+    font-size: var(--fs-sm);
+    font-weight: 650;
+    line-height: 1.5;
+    text-wrap: pretty;
   }
   .pulse {
     position: relative;
+    flex: none;
+    align-self: flex-start;
+    margin-top: 0.45rem;
     width: 0.5rem;
     height: 0.5rem;
     border-radius: 50%;
@@ -186,8 +157,23 @@ const heroSizes =
       transform: scale(1.8);
     }
   }
-  h1 .line {
+  h1 {
+    color: #fff;
+    font-size: clamp(2.125rem, 1.45rem + 2.5vw, 3.75rem);
+    letter-spacing: -0.03em;
+    line-height: 1.18;
+  }
+  /* Une idée par ligne, à toutes les largeurs : 4 lignes. */
+  h1 .line,
+  h1 .hero__accent,
+  h1 .underline {
     display: block;
+  }
+  h1 .underline {
+    width: fit-content;
+  }
+  .hero__accent {
+    color: var(--blue-300);
   }
   .underline {
     text-decoration: underline;
@@ -196,131 +182,34 @@ const heroSizes =
     text-underline-offset: 0.12em;
     text-decoration-skip-ink: none;
   }
-  .hero__lead {
-    max-width: 34rem;
-    margin-top: 1.5rem;
-    color: var(--muted);
-    font-size: var(--fs-lead);
-    line-height: 1.7;
-  }
   .hero__actions {
     display: flex;
     flex-wrap: wrap;
     gap: 0.75rem;
     margin-top: 2rem;
   }
-  .hero__points {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem 1.5rem;
-    margin-top: 2.25rem;
-    color: var(--ink-2);
-    font-size: var(--fs-sm);
-    font-weight: 600;
-  }
-  .hero__points li {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-  }
-  .hero__points :global(svg) {
-    color: var(--blue-600);
-  }
-
-  /* La carte déborde sous le cadre sans masquer le geste (main et chiffon, bas de la photo). */
-  .hero__media {
-    position: relative;
-    padding: 0 0 4.5rem;
-  }
-  .hero__frame {
-    position: relative;
-    overflow: hidden;
-    aspect-ratio: 4 / 3;
-    border-radius: var(--radius-xl);
-    background: var(--surface-3);
-    box-shadow: var(--shadow-lg);
-  }
-  .hero__frame::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.25);
-    background: linear-gradient(180deg, transparent 55%, rgb(6 18 43 / 0.25));
-  }
-  .hero__frame :global(picture) {
-    width: 100%;
-    height: 100%;
-  }
-  .hero__frame :global(img) {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 38% 45%;
-  }
-  .hero__card {
-    position: absolute;
-    left: clamp(-1.5rem, -2vw, 0rem);
-    bottom: 0;
-    display: flex;
-    align-items: center;
-    gap: 0.9rem;
-    max-width: min(20rem, 85%);
-    padding: 1rem 1.15rem;
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    background: rgb(255 255 255 / 0.96);
-    box-shadow: var(--shadow-md);
-  }
-  .hero__card-label {
-    color: var(--blue-600);
-    font-size: 0.7rem;
-    font-weight: 750;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-  }
-  .hero__card-text {
-    color: var(--ink-2);
-    font-size: var(--fs-sm);
-    line-height: 1.45;
-  }
-  .hero__card-text strong {
-    color: var(--navy-900);
-  }
-  .hero__chip {
-    position: absolute;
-    top: 1rem;
-    right: 1rem;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    padding: 0.45rem 0.85rem;
-    border-radius: 999px;
-    background: rgb(11 30 66 / 0.78);
-    color: #fff;
-    font-size: var(--fs-xs);
-    font-weight: 700;
-    -webkit-backdrop-filter: blur(8px);
-    backdrop-filter: blur(8px);
-  }
-  .hero__chip :global(svg) {
-    color: var(--gold-500);
-  }
 
   @media (min-width: 64em) {
-    .hero__grid {
-      grid-template-columns: 1.08fr 0.92fr;
+    .hero {
+      align-items: center;
+      min-height: clamp(calc(34rem + var(--header-h)), 88svh, calc(46rem + var(--header-h)));
+      padding-block: calc(clamp(4rem, 8vw, 6rem) + var(--header-h)) clamp(4rem, 8vw, 6rem);
     }
-    /* Carré : la source 1536×1024 reste nette en 2x (D9). */
-    .hero__frame {
-      aspect-ratio: 1 / 1;
+    .hero :global(.hero__img) {
+      object-position: 75% 35%;
     }
-    .hero__media {
-      padding: 0 0 2.5rem 1.5rem;
+    .hero::before {
+      background: linear-gradient(
+        90deg,
+        rgb(6 18 43 / 0.92) 0%,
+        rgb(6 18 43 / 0.82) 34%,
+        rgb(6 18 43 / 0.45) 56%,
+        rgb(6 18 43 / 0.08) 78%,
+        rgb(6 18 43 / 0) 100%
+      );
     }
-    .hero__card {
-      left: -1rem;
-      bottom: 0;
+    .hero__copy {
+      max-width: min(36rem, 48vw);
     }
   }
   @media (max-width: 30em) {

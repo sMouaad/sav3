@@ -5,8 +5,8 @@
  * restent en grille statique. Sinon, la zone devient un défilement horizontal natif :
  * - avance automatique lente (SPEED px/s), en boucle sans saut grâce aux copies de la liste ;
  * - défilement à la main : doigt, pavé tactile, souris (cliquer-glisser), clavier (Tab puis ← →) ;
- * - l'avance automatique s'arrête au survol, au focus, pendant un geste, et reprend RESUME_DELAY ms après ;
- * - le bouton Pause/Lecture l'arrête durablement (WCAG 2.2.2, décision D18) ; le défilement à la main reste possible.
+ * - l'avance automatique s'arrête au survol, au focus, pendant un geste, et reprend RESUME_DELAY ms après.
+ *   Pas de bouton Pause/Lecture : retiré à la demande du client (D18), voir l'écart WCAG 2.2.2 noté dans docs/decisions.md.
  */
 const SPEED = 35;
 const RESUME_DELAY = 2000;
@@ -15,8 +15,6 @@ const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 document.querySelectorAll<HTMLElement>('[data-marquee]').forEach((marquee) => {
   const viewport = marquee.querySelector<HTMLElement>('[data-marquee-viewport]');
   const firstList = marquee.querySelector<HTMLElement>('.marquee__list');
-  const toggle = marquee.querySelector<HTMLButtonElement>('[data-marquee-toggle]');
-  const toggleLabel = toggle?.querySelector<HTMLElement>('[data-marquee-toggle-label]');
   if (!viewport || !firstList) return;
 
   let loop = 0; // largeur d'une copie de la liste (logos + espaces)
@@ -29,7 +27,6 @@ document.querySelectorAll<HTMLElement>('[data-marquee]').forEach((marquee) => {
   let touching = false;
   let dragging = false;
   let visible = false;
-  let stopped = false; // bouton Pause : arrêt jusqu'au clic sur Lecture
   let resumeAt = 0;
 
   const holdFor = (ms = RESUME_DELAY) => {
@@ -58,7 +55,7 @@ document.querySelectorAll<HTMLElement>('[data-marquee]').forEach((marquee) => {
   const tick = (time: number) => {
     const dt = Math.min((time - lastTime) / 1000, 0.1);
     lastTime = time;
-    const paused = stopped || hovering || focused || touching || dragging || time < resumeAt;
+    const paused = hovering || focused || touching || dragging || time < resumeAt;
     if (visible && !paused && loop) {
       write(pos + SPEED * dt);
       wrap();
@@ -121,20 +118,6 @@ document.querySelectorAll<HTMLElement>('[data-marquee]').forEach((marquee) => {
   viewport.addEventListener('pointercancel', endPointer);
   viewport.addEventListener('dragstart', (e) => e.preventDefault());
 
-  // Bouton Pause/Lecture
-  const setStopped = (value: boolean) => {
-    stopped = value;
-    marquee.classList.toggle('is-stopped', value);
-    if (!toggle) return;
-    const label = (value ? toggle.dataset.labelPlay : toggle.dataset.labelPause) ?? '';
-    toggle.title = label;
-    if (toggleLabel) toggleLabel.textContent = label;
-  };
-  toggle?.addEventListener('click', () => {
-    setStopped(!stopped);
-    if (!stopped) resumeAt = 0; // Lecture : reprise immédiate
-  });
-
   // Clavier : la zone reçoit le focus (Tab) et se fait défiler avec les flèches
   viewport.addEventListener('focusin', () => {
     // Seulement le focus clavier : un clic de souris donne aussi le focus, sans vouloir tout figer.
@@ -173,7 +156,6 @@ document.querySelectorAll<HTMLElement>('[data-marquee]').forEach((marquee) => {
     viewport.tabIndex = 0;
     viewport.setAttribute('role', 'group');
     viewport.setAttribute('aria-label', viewport.dataset.label ?? '');
-    if (toggle) toggle.hidden = false;
     loop = 0;
     measure();
     lastTime = performance.now();
@@ -187,7 +169,6 @@ document.querySelectorAll<HTMLElement>('[data-marquee]').forEach((marquee) => {
     viewport.removeAttribute('tabindex');
     viewport.removeAttribute('role');
     viewport.removeAttribute('aria-label');
-    if (toggle) toggle.hidden = true;
     viewport.scrollLeft = 0;
     loop = 0;
   };

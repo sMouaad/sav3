@@ -36,10 +36,7 @@ const methodSizes = '(min-width: 81em) 1065px, (min-width: 64em) calc(88vw - 75p
               <span class="step__num" aria-hidden="true">
                 0{i + 1}
               </span>
-              <div>
-                <h3>{step.title}</h3>
-                <p>{step.text}</p>
-              </div>
+              <h3>{step}</h3>
             </li>
           ))
         }
@@ -99,8 +96,9 @@ const methodSizes = '(min-width: 81em) 1065px, (min-width: 64em) calc(88vw - 75p
     position: relative;
     display: grid;
     grid-template-columns: 3.25rem 1fr;
+    align-items: center;
     gap: 1.25rem;
-    padding-bottom: 1.75rem;
+    padding-bottom: 1.5rem;
   }
   /* Ligne de liaison entre les étapes */
   .step:not(:last-child)::before {
@@ -124,13 +122,7 @@ const methodSizes = '(min-width: 81em) 1065px, (min-width: 64em) calc(88vw - 75p
     font-weight: 800;
   }
   .step h3 {
-    margin-top: 0.35rem;
     font-size: 1.125rem;
-  }
-  .step p {
-    margin-top: 0.35rem;
-    color: #b9c8da;
-    font-size: var(--fs-sm);
   }
   .method__cta {
     margin-top: 1rem;

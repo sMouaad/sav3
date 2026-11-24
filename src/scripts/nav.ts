@@ -19,7 +19,7 @@ if (menu) {
     if ((event.target as Element).closest('a')) close();
   });
 
-  window.matchMedia('(min-width: 64em)').addEventListener('change', (event) => {
+  window.matchMedia('(min-width: 75em)').addEventListener('change', (event) => {
     if (event.matches) close();
   });
 

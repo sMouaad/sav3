@@ -55,7 +55,7 @@ const widthsFor = (photo: ImageMetadata) => [480, 700, 1000, 1400, 1900].filter(
                   formats={['avif', 'webp']}
                   loading="lazy"
                   decoding="async"
-                  class="svc__img"
+                  class={`svc__img svc__img--${key}`}
                 />
               ) : (
                 <div class="svc__img svc__img--todo" data-todo="D6">
@@ -128,6 +128,15 @@ const widthsFor = (photo: ImageMetadata) => [480, 700, 1000, 1400, 1900].filter(
     width: 100%;
     height: 100%;
     object-fit: cover;
+  }
+  /* Points de cadrage : la personne et l'appareil sont à droite sur les trois photos.
+     Sur mobile (carte presque carrée), un cadrage centré les couperait. */
+  .svc :global(.svc__img--commercial) {
+    object-position: 70% 40%;
+  }
+  .svc :global(.svc__img--residential),
+  .svc :global(.svc__img--industrial) {
+    object-position: 80% 50%;
   }
   @media (prefers-reduced-motion: no-preference) {
     .svc :global(img) {

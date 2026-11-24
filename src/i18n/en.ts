@@ -29,7 +29,6 @@ export const en: Dictionary = {
   anchors: {
     sectors: 'sectors',
     method: 'approach',
-    about: 'about',
     faq: 'faq',
     commercial: 'commercial',
     residential: 'residential',
@@ -40,13 +39,12 @@ export const en: Dictionary = {
     services: 'Services',
     sectors: 'Sectors',
     method: 'Our approach',
-    about: 'About',
     careers: 'Careers',
   },
 
   /**
    * The three service categories. Translation of the client's French text (docs/contenu/services-fr.md),
-   * to be reviewed with the client in lot 5. `imageAlt`: TO REPLACE once the photos are supplied (D6).
+   * to be reviewed with the client in lot 5. `imageAlt`: describes the card photo (D6).
    */
   categories: [
     {
@@ -54,7 +52,7 @@ export const en: Dictionary = {
       icon: 'building',
       name: 'Commercial and institutional',
       short: 'Commercial',
-      imageAlt: '',
+      imageAlt: 'Cleaner in a SAV3GROUP polo running a floor machine over the terrazzo floor of a glass-walled office lobby',
       cardPoints: ['Floor care and restoration', 'Regular commercial cleaning', 'Specialized cleaning'],
       heading: 'Our commercial cleaning services',
       intro:
@@ -63,28 +61,28 @@ export const en: Dictionary = {
         {
           title: 'Floor care and restoration',
           items: [
-            { title: 'Stripping and waxing', text: 'Removal of old finish layers and application of a new protective finish on compatible flooring, such as vinyl composition tile (VCT).' },
-            { title: 'Polishing and buffing', text: 'Restoring the shine of floors and reducing scuff marks.' },
-            { title: 'Machine floor scrubbing', text: 'Auto-scrubber cleaning of large areas, retail aisles and high-traffic zones.' },
-            { title: 'Deep floor cleaning', text: 'Cleaning of edges, corners and hard-to-reach areas where dirt builds up.' },
-            { title: 'Carpet and rug cleaning', text: 'Vacuuming, spot treatment and deep extraction cleaning, depending on the type of carpet.' },
+            { photo: 'decapage-cirage', imageAlt: 'Two cleaners in a shopping mall concourse: one runs a floor machine, the other spreads finish with a flat mop next to a bucket', title: 'Stripping and waxing', text: 'Removal of old finish layers and application of a new protective finish on compatible flooring, such as vinyl composition tile (VCT).' },
+            { photo: 'polissage-lustrage', imageAlt: 'Cleaner pushing a floor burnisher across the glossy floor of a glass-walled lobby', title: 'Polishing and buffing', text: 'Restoring the shine of floors and reducing scuff marks.' },
+            { photo: 'lavage-mecanique', imageAlt: 'Cleaner in blue gloves operating a walk-behind floor scrubber in a shopping mall aisle', title: 'Machine floor scrubbing', text: 'Auto-scrubber cleaning of large areas, retail aisles and high-traffic zones.' },
+            { photo: 'nettoyage-profondeur-sols', imageAlt: 'Cleaner kneeling to scrub the joint between the tile floor and the baseboard with a compact power brush', title: 'Deep floor cleaning', text: 'Cleaning of edges, corners and hard-to-reach areas where dirt builds up.' },
+            { photo: 'tapis-carpettes', imageAlt: 'Cleaner cleaning office carpet with the wand of an extraction machine', title: 'Carpet and rug cleaning', text: 'Vacuuming, spot treatment and deep extraction cleaning, depending on the type of carpet.' },
           ],
         },
         {
           title: 'Regular commercial cleaning',
           items: [
-            { title: 'Stores and offices', text: 'Dusting, vacuuming, floor washing and emptying garbage bins.' },
-            { title: 'Washrooms and break rooms', text: 'Cleaning of sinks, toilets, counters, tables, microwaves and floors, with restocking of hygiene supplies.' },
-            { title: 'Entrances and common areas', text: 'Cleaning of glass doors, entrance mats, hallways and reception areas.' },
-            { title: 'Disinfection of touchpoints', text: 'Targeted cleaning of handles, switches, handrails and other frequently touched surfaces.' },
-            { title: 'Day porter service', text: 'Checks during business hours, washroom and entrance upkeep, emptying garbage bins and spill response.' },
+            { photo: 'commerces-bureaux', imageAlt: 'Cleaner wiping a desk with a blue microfibre cloth, a vacuum cleaner behind her', title: 'Stores and offices', text: 'Dusting, vacuuming, floor washing and emptying garbage bins.' },
+            { photo: 'toilettes-salles-pause', imageAlt: 'Cleaner wiping the sink counter of a washroom with a microfibre cloth', title: 'Washrooms and break rooms', text: 'Cleaning of sinks, toilets, counters, tables, microwaves and floors, with restocking of hygiene supplies.' },
+            { photo: 'entrees-espaces-communs', imageAlt: 'Cleaner squeegeeing a glass entrance door above the entrance mat', title: 'Entrances and common areas', text: 'Cleaning of glass doors, entrance mats, hallways and reception areas.' },
+            { photo: 'desinfection-points-contact', imageAlt: 'Cleaner disinfecting the handle of a glass door with a spray bottle and a blue cloth', title: 'Disinfection of touchpoints', text: 'Targeted cleaning of handles, switches, handrails and other frequently touched surfaces.' },
+            { photo: 'prepose-de-jour', imageAlt: 'Cleaner mopping a reception lobby next to a wet floor sign and a janitorial cart', title: 'Day porter service', text: 'Checks during business hours, washroom and entrance upkeep, emptying garbage bins and spill response.' },
           ],
         },
         {
           title: 'Specialized cleaning',
           items: [
-            { title: 'Post-construction or renovation cleaning', text: 'Dusting of surfaces, cleaning of accessible windows and floor washing before the premises open or are reoccupied.' },
-            { title: 'One-time deep cleaning', text: 'Restoring spaces that need more thorough care, especially after work, a move or a period of heavy traffic.' },
+            { photo: 'apres-construction', imageAlt: 'Masked cleaner vacuuming dust along a wall in an empty space where renovation materials remain', title: 'Post-construction or renovation cleaning', text: 'Dusting of surfaces, cleaning of accessible windows and floor washing before the premises open or are reoccupied.' },
+            { photo: 'profondeur-ponctuel', imageAlt: 'Cleaner crouching to scrub the base of a reception counter with a power brush, next to a cart', title: 'One-time deep cleaning', text: 'Restoring spaces that need more thorough care, especially after work, a move or a period of heavy traffic.' },
           ],
         },
       ],
@@ -94,7 +92,7 @@ export const en: Dictionary = {
       icon: 'house',
       name: 'Residential',
       short: 'Residential',
-      imageAlt: '',
+      imageAlt: 'Cleaner in a SAV3GROUP polo and blue gloves wiping a kitchen countertop with a microfibre cloth',
       cardPoints: ['Regular home cleaning', 'Airbnb and short-term rental cleaning', 'Move-in or move-out cleaning'],
       heading: 'Our residential cleaning services',
       intro:
@@ -103,12 +101,12 @@ export const en: Dictionary = {
         {
           title: '',
           items: [
-            { title: 'Airbnb and short-term rental cleaning', text: 'Turnover cleaning between stays, kitchen and bathroom cleaning, changing the supplied bedding and preparing the unit for the next guests.' },
-            { title: 'Pre-rental cleaning', text: "Preparing apartments and condos before showings or a new tenant's arrival. The service can include cleaning cabinets, appliances and baseboards." },
-            { title: 'Move-in or move-out cleaning', text: 'Cleaning of rooms, closets, bathrooms and floors before moving in or after handing over the keys.' },
-            { title: 'Regular home cleaning', text: 'Dusting, vacuuming, floor washing and kitchen and bathroom upkeep, at the frequency you choose.' },
-            { title: 'One-time deep cleaning', text: 'Thorough cleaning of surfaces, baseboards and hard-to-reach areas.' },
-            { title: 'Residential window cleaning', text: 'Cleaning of accessible interior and exterior windows, glass doors and frames.' },
+            { photo: 'airbnb-courte-duree', imageAlt: 'Cleaner smoothing a white sheet over a bed with folded towels on it', title: 'Airbnb and short-term rental cleaning', text: 'Turnover cleaning between stays, kitchen and bathroom cleaning, changing the supplied bedding and preparing the unit for the next guests.' },
+            { photo: 'avant-location', imageAlt: 'Cleaner wiping the shelves of a cabinet in an empty apartment', title: 'Pre-rental cleaning', text: "Preparing apartments and condos before showings or a new tenant's arrival. The service can include cleaning cabinets, appliances and baseboards." },
+            { photo: 'demenagement', imageAlt: 'Cleaner running a flat mop over the floor of an empty room, in front of moving boxes', title: 'Move-in or move-out cleaning', text: 'Cleaning of rooms, closets, bathrooms and floors before moving in or after handing over the keys.' },
+            { photo: 'menage-regulier', imageAlt: 'Cleaner vacuuming the rug in a living room', title: 'Regular home cleaning', text: 'Dusting, vacuuming, floor washing and kitchen and bathroom upkeep, at the frequency you choose.' },
+            { photo: 'grand-menage', imageAlt: 'Cleaner crouching to clean a baseboard with a brush and a microfibre cloth', title: 'One-time deep cleaning', text: 'Thorough cleaning of surfaces, baseboards and hard-to-reach areas.' },
+            { photo: 'lavage-vitres', imageAlt: 'Cleaner washing a large window with a squeegee, a blue bucket at her feet and a garden outside', title: 'Residential window cleaning', text: 'Cleaning of accessible interior and exterior windows, glass doors and frames.' },
           ],
         },
       ],
@@ -118,7 +116,7 @@ export const en: Dictionary = {
       icon: 'warehouse',
       name: 'Industrial',
       short: 'Industrial',
-      imageAlt: '',
+      imageAlt: 'Cleaner in a high-visibility vest operating a floor scrubber in a warehouse',
       cardPoints: ['Machine floor scrubbing', 'Floor degreasing', 'Loading dock cleaning'],
       heading: 'Our industrial cleaning services',
       intro:
@@ -143,23 +141,11 @@ export const en: Dictionary = {
     title: 'SAV3GROUP | Commercial and Residential Cleaning in Ottawa–Gatineau',
     description: 'Commercial and residential cleaning in Ottawa and Gatineau: offices, retail, clinics, buildings, post-construction cleaning and floor care. Request a free quote.',
     hero: {
-      eyebrow: 'Cleaning services · Ottawa and Gatineau',
+      eyebrow: 'Cleaning services · Ottawa, Gatineau and their surrounding areas, Quebec and Ontario',
       title: ['Spotless', 'spaces.', 'Lasting', 'trust.'],
-      lead: 'Commercial and residential cleaning tailored to every space. Coordinated teams, rigorous methods and a service that lives up to your standards.',
       secondary: 'Explore our services',
-      points: ['Tailored plans', 'Quality follow-up', 'Commercial and residential'],
       imageAlt: 'Cleaner in a black company polo shirt wiping down a desk with a blue microfibre cloth',
-      cardLabel: 'Our commitment',
-      cardText: 'Quality isn’t just promised.',
-      cardStrong: 'It’s verified.',
-      chip: 'Ottawa · Gatineau',
     },
-    strip: [
-      { icon: 'building', title: 'Commercial and institutional', text: 'Small and large spaces' },
-      { icon: 'house', title: 'Residential', text: 'Houses, condos and buildings' },
-      { icon: 'calendar', title: 'Flexible scheduling', text: 'Regular or one-time' },
-      { icon: 'shield', title: 'Quality follow-up', text: 'Checks and adjustments' },
-    ],
     services: {
       title: ['One partner.', 'Complete solutions.'],
       intro: 'From day-to-day upkeep to specialized cleaning, we adapt the work to your space, your schedule and your priorities.',
@@ -172,14 +158,13 @@ export const en: Dictionary = {
       eyebrow: 'Sectors',
       title: ['Every environment has', 'its own requirements.'],
       intro: 'We plan our work around the realities of your building and the rhythm of your operations.',
-      imageAlt: 'Bright glass-walled corridor in an office building',
       items: [
-        { icon: 'briefcase', label: 'Professional', title: 'Offices and administration', text: 'Welcoming workspaces and discreet cleaning, during or outside your business hours.' },
-        { icon: 'store', label: 'Retail', title: 'Stores and big-box retail', text: 'Floors, entrances, checkouts, washrooms and back rooms.' },
-        { icon: 'stethoscope', label: 'Healthcare', title: 'Clinics and services', text: 'Clean reception areas and non-critical surfaces.' },
-        { icon: 'house', label: 'Housing', title: 'Homes and condominiums', text: 'Houses, apartments and building common areas.' },
-        { icon: 'hardHat', label: 'Construction', title: 'Construction and renovation', text: 'End-of-project cleaning and restoration.' },
-        { icon: 'warehouse', label: 'Operations', title: 'Warehouses and multi-use sites', text: 'Scheduled cleaning adapted to operations and safety.' },
+        { icon: 'store', label: 'Retail', title: 'Stores and big-box retail', text: 'Floors, entrances, checkouts, washrooms and back rooms.', imageAlt: 'Supermarket with polished concrete floors, checkouts, product aisles and fresh produce displays' },
+        { icon: 'briefcase', label: 'Professional', title: 'Offices and administration', text: 'Welcoming workspaces and discreet cleaning, during or outside your business hours.', imageAlt: 'Bright glass-walled corridor in an office building' },
+        { icon: 'stethoscope', label: 'Healthcare', title: 'Clinics and services', text: 'Clean reception areas and non-critical surfaces.', imageAlt: 'Clinic reception area with a light wood counter, seating area and large windows' },
+        { icon: 'house', label: 'Housing', title: 'Homes and condominiums', text: 'Houses, apartments and building common areas.', imageAlt: 'Residential building lobby with a bench, elevators and a glass wall overlooking greenery' },
+        { icon: 'hardHat', label: 'Construction', title: 'Construction and renovation', text: 'End-of-project cleaning and restoration.', imageAlt: 'Empty unit with polished concrete floors after renovation work, with rolls of flooring along the wall' },
+        { icon: 'warehouse', label: 'Operations', title: 'Warehouses and multi-use sites', text: 'Scheduled cleaning adapted to operations and safety.', imageAlt: 'Warehouse with loading dock doors and racks stacked with pallets' },
       ],
     },
     method: {
@@ -187,49 +172,34 @@ export const en: Dictionary = {
       title: ['Great cleaning', 'starts with great planning.'],
       lead: 'Our approach is built on clear instructions, well-coordinated staff and checks adapted to each site.',
       steps: [
-        { title: 'Site visit and needs assessment', text: 'We assess the surfaces, priority areas, frequency and access constraints.' },
-        { title: 'Custom cleaning plan', text: 'We define the agreed tasks, schedules, products and equipment.' },
-        { title: 'Execution and supervision', text: 'We coordinate the teams and follow up on each site’s requirements.' },
-        { title: 'Inspection and continuous improvement', text: 'Feedback and correction requests are acted on to keep quality consistent.' },
+        'Site visit and needs assessment',
+        'Custom cleaning plan',
+        'Execution and supervision',
+        'Inspection and continuous improvement',
       ],
       cta: 'Book an assessment visit',
       imageAlt: 'Bright, tidy meeting room',
       seal: 'Quality, every day',
     },
-    experience: {
-      eyebrow: 'Field experience',
-      title: ['Experience suited to', 'demanding environments.'],
-      intro: 'Looking after multiple commercial sites takes rigour, consistency and clear communication.',
-      venues: {
-        label: 'Where we have worked',
-        title: 'Varied operations.',
-        text: 'Reported operational experience in stores and other buildings open to the public.',
-        brands: ['Walmart', 'Metro'],
-        genericBrands: ['Big-box stores', 'Grocery stores'],
-        others: ['Clinics', 'Administrative offices', 'Other retail'],
-        disclaimer: 'Store names are listed as work locations; this does not imply a direct contract, affiliation or endorsement on their part.',
-      },
+    /** "Why choose SAV3GROUP?" (D20). To be reviewed in lot 5. */
+    whyUs: {
+      title: ['Why choose', 'SAV3GROUP?'],
+      items: [
+        { icon: 'sliders', title: 'Personalized service' },
+        { icon: 'userCheck', title: 'Direct access to management' },
+        { icon: 'heart', title: 'Kindness and care' },
+        { icon: 'briefcase', title: 'Expertise and professionalism' },
+        { icon: 'clock', title: 'Responsiveness and ongoing support' },
+        { icon: 'sprayCan', title: 'Modern equipment' },
+        { icon: 'calendar', title: 'Flexibility and adaptability' },
+        { icon: 'award', title: 'Established reputation' },
+      ],
     },
     /** Logo band (lot 7). To be reviewed in lot 5. */
     partners: {
       title: 'They trust us',
       scrollLabel: 'Partner logos',
-      pause: 'Pause the logo scroll',
-      play: 'Resume the logo scroll',
       pending: 'References and permission to publish them are to be confirmed before the final launch.',
-    },
-    about: {
-      eyebrow: 'About',
-      title: ['SAV3GROUP'],
-      lead: 'A cleaning services company that puts reliability, coordination and quality first in every job.',
-      text: 'Whether you manage a store, offices, a building, a job site or a home, our goal is simple: to build a cleaning program that is clear, tailored and sustainable.',
-      cta: 'Discuss your project',
-      valuesLabel: 'Our motto',
-      values: [
-        { name: 'Power', text: 'The drive to act' },
-        { name: 'Passion', text: 'Attention to detail' },
-        { name: 'Integrity', text: 'Keeping our commitments' },
-      ],
     },
     faq: {
       eyebrow: 'Frequently asked questions',

@@ -45,14 +45,12 @@ export const site = {
     address: null as PostalAddress | null,
   },
 
-  /** Références d'expérience (README, points 2 et 3). */
+  /** Références d'expérience (README, point 2). */
   references: {
     /** Afficher le bandeau des logos collaborateurs (lot 7, src/config/partner-logos.ts). */
     showPartners: true,
     /** Autorisation confirmée par le client pour les 5 logos (D4, D16). false = mention « à confirmer » sous le bandeau. */
     partnersApproved: true,
-    /** false = remplace « Walmart » et « Metro » par des catégories génériques si l'approbation n'est pas obtenue. */
-    showVenueBrands: true,
   },
 
   /** Politique de confidentialité (README, point 5). */

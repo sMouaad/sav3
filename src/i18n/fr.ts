@@ -28,7 +28,6 @@ export const fr = {
   anchors: {
     sectors: 'secteurs',
     method: 'methode',
-    about: 'a-propos',
     faq: 'faq',
     commercial: 'commercial',
     residential: 'residentiel',
@@ -39,7 +38,6 @@ export const fr = {
     services: 'Services',
     sectors: 'Secteurs',
     method: 'Notre méthode',
-    about: 'À propos',
     careers: 'Carrières',
   },
 
@@ -47,9 +45,10 @@ export const fr = {
    * Les trois catégories de services.
    * Textes fournis par le client : docs/contenu/services-fr.md (ne pas réécrire le fond).
    * `cardPoints` : intitulés repris mot pour mot du texte client, affichés sur les cartes de l'accueil.
-   * `imageAlt` : À REMPLACER avec la photo de la catégorie (décision D6). Les photos se branchent dans
-   * src/config/service-photos.ts ; tant qu'elles valent null, la carte affiche un emplacement neutre.
+   * `imageAlt` : décrit la photo de la carte (src/config/service-photos.ts, décision D6). À mettre à jour si la photo change.
    * `groups[].title` vide : liste sans sous-titre.
+   * `items[].photo` : photo de fond de la prestation (clé de `serviceItemPhotos`, src/config/service-photos.ts) ;
+   *   `items[].imageAlt` la décrit. Sans `photo`, seul le titre s'affiche. `text` n'est plus affiché sur /services/ (D21).
    */
   categories: [
     {
@@ -57,7 +56,7 @@ export const fr = {
       icon: 'building',
       name: 'Commercial et institutionnel',
       short: 'Commercial',
-      imageAlt: '',
+      imageAlt: "Agent d'entretien en polo SAV3GROUP passant une monobrosse sur le sol en terrazzo d'un hall de bureaux vitré",
       cardPoints: ['Entretien et remise en état des planchers', 'Nettoyage commercial régulier', 'Nettoyage spécialisé'],
       heading: "Nos services d'entretien ménager commercial",
       intro:
@@ -66,28 +65,28 @@ export const fr = {
         {
           title: 'Entretien et remise en état des planchers',
           items: [
-            { title: 'Décapage et cirage', text: "Retrait des anciennes couches de fini et application d'un nouveau fini protecteur sur les revêtements compatibles, comme les carreaux de vinyle de composition (VCT)." },
-            { title: 'Polissage et lustrage', text: 'Restauration de la brillance des planchers et atténuation des marques de passage.' },
-            { title: 'Lavage mécanique des planchers', text: "Nettoyage à l'autolaveuse des grandes surfaces, des allées commerciales et des zones à fort achalandage." },
-            { title: 'Nettoyage en profondeur des sols', text: "Nettoyage des bordures, des coins et des zones difficiles d'accès où la saleté s'accumule." },
-            { title: 'Nettoyage des tapis et carpettes', text: 'Aspiration, traitement des taches et nettoyage en profondeur par extraction, selon le type de tapis.' },
+            { photo: 'decapage-cirage', imageAlt: "Deux agents d'entretien dans une galerie commerciale : l'un passe une monobrosse sur le sol, l'autre étend le fini avec une vadrouille plate à côté d'un seau", title: 'Décapage et cirage', text: "Retrait des anciennes couches de fini et application d'un nouveau fini protecteur sur les revêtements compatibles, comme les carreaux de vinyle de composition (VCT)." },
+            { photo: 'polissage-lustrage', imageAlt: "Agent d'entretien poussant une polisseuse sur le sol brillant d'un hall vitré", title: 'Polissage et lustrage', text: 'Restauration de la brillance des planchers et atténuation des marques de passage.' },
+            { photo: 'lavage-mecanique', imageAlt: "Agent d'entretien ganté de bleu conduisant une autolaveuse dans l'allée d'un centre commercial", title: 'Lavage mécanique des planchers', text: "Nettoyage à l'autolaveuse des grandes surfaces, des allées commerciales et des zones à fort achalandage." },
+            { photo: 'nettoyage-profondeur-sols', imageAlt: "Agent d'entretien à genoux frottant la jonction entre le carrelage et la plinthe avec une brosse électrique compacte", title: 'Nettoyage en profondeur des sols', text: "Nettoyage des bordures, des coins et des zones difficiles d'accès où la saleté s'accumule." },
+            { photo: 'tapis-carpettes', imageAlt: "Agent d'entretien nettoyant la moquette d'un bureau avec la buse d'une extracteuse", title: 'Nettoyage des tapis et carpettes', text: 'Aspiration, traitement des taches et nettoyage en profondeur par extraction, selon le type de tapis.' },
           ],
         },
         {
           title: 'Nettoyage commercial régulier',
           items: [
-            { title: 'Commerces et bureaux', text: 'Dépoussiérage, aspiration, lavage des sols et vidage des poubelles.' },
-            { title: 'Toilettes et salles de pause', text: "Nettoyage des lavabos, cuvettes, comptoirs, tables, micro-ondes et planchers, avec réapprovisionnement des produits d'hygiène." },
-            { title: 'Entrées et espaces communs', text: "Nettoyage des portes vitrées, des tapis d'entrée, des couloirs et des aires d'accueil." },
-            { title: 'Désinfection des points de contact', text: 'Entretien ciblé des poignées, interrupteurs, rampes et autres surfaces fréquemment touchées.' },
-            { title: 'Service de préposé de jour (day porter)', text: "Vérifications pendant les heures d'ouverture, entretien des toilettes et des entrées, vidage des poubelles et intervention en cas de déversement." },
+            { photo: 'commerces-bureaux', imageAlt: "Agente d'entretien essuyant un bureau avec un chiffon en microfibre bleu, un aspirateur posé derrière elle", title: 'Commerces et bureaux', text: 'Dépoussiérage, aspiration, lavage des sols et vidage des poubelles.' },
+            { photo: 'toilettes-salles-pause', imageAlt: "Agent d'entretien essuyant le comptoir des lavabos d'une salle de toilettes avec un chiffon en microfibre", title: 'Toilettes et salles de pause', text: "Nettoyage des lavabos, cuvettes, comptoirs, tables, micro-ondes et planchers, avec réapprovisionnement des produits d'hygiène." },
+            { photo: 'entrees-espaces-communs', imageAlt: "Agente d'entretien passant une raclette sur la porte vitrée d'une entrée, au-dessus du tapis d'entrée", title: 'Entrées et espaces communs', text: "Nettoyage des portes vitrées, des tapis d'entrée, des couloirs et des aires d'accueil." },
+            { photo: 'desinfection-points-contact', imageAlt: "Agente d'entretien désinfectant la poignée d'une porte vitrée avec un vaporisateur et un chiffon bleu", title: 'Désinfection des points de contact', text: 'Entretien ciblé des poignées, interrupteurs, rampes et autres surfaces fréquemment touchées.' },
+            { photo: 'prepose-de-jour', imageAlt: "Agent d'entretien passant la vadrouille dans un hall d'accueil, à côté d'un panneau « sol glissant » et d'un chariot d'entretien", title: 'Service de préposé de jour (day porter)', text: "Vérifications pendant les heures d'ouverture, entretien des toilettes et des entrées, vidage des poubelles et intervention en cas de déversement." },
           ],
         },
         {
           title: 'Nettoyage spécialisé',
           items: [
-            { title: 'Nettoyage après construction ou rénovation', text: "Dépoussiérage des surfaces, nettoyage des vitres accessibles et lavage des planchers avant l'ouverture ou la réoccupation des locaux." },
-            { title: 'Nettoyage en profondeur ponctuel', text: 'Remise en état des espaces qui nécessitent un entretien plus poussé, notamment après des travaux, un déménagement ou une période de fort achalandage.' },
+            { photo: 'apres-construction', imageAlt: "Agent d'entretien masqué aspirant la poussière le long d'un mur, dans un local vide où restent des matériaux de rénovation", title: 'Nettoyage après construction ou rénovation', text: "Dépoussiérage des surfaces, nettoyage des vitres accessibles et lavage des planchers avant l'ouverture ou la réoccupation des locaux." },
+            { photo: 'profondeur-ponctuel', imageAlt: "Agent d'entretien accroupi frottant le pied d'un comptoir d'accueil avec une brosse électrique, à côté de son chariot", title: 'Nettoyage en profondeur ponctuel', text: 'Remise en état des espaces qui nécessitent un entretien plus poussé, notamment après des travaux, un déménagement ou une période de fort achalandage.' },
           ],
         },
       ],
@@ -97,7 +96,7 @@ export const fr = {
       icon: 'house',
       name: 'Résidentiel',
       short: 'Résidentiel',
-      imageAlt: '',
+      imageAlt: 'Employée en polo SAV3GROUP et gants bleus essuyant un comptoir de cuisine avec un chiffon en microfibre',
       cardPoints: ['Ménage résidentiel régulier', 'Nettoyage Airbnb et locations de courte durée', 'Nettoyage avant ou après un déménagement'],
       heading: "Nos services d'entretien ménager résidentiel",
       intro:
@@ -106,12 +105,12 @@ export const fr = {
         {
           title: '',
           items: [
-            { title: 'Nettoyage Airbnb et locations de courte durée', text: 'Ménage entre deux séjours, nettoyage de la cuisine et des salles de bain, changement de la literie fournie et préparation du logement pour les prochains voyageurs.' },
-            { title: 'Nettoyage avant la mise en location', text: "Préparation des appartements et des condos avant les visites ou l'arrivée d'un nouveau locataire. Le service peut inclure le nettoyage des armoires, des électroménagers et des plinthes." },
-            { title: 'Nettoyage avant ou après un déménagement', text: "Nettoyage des pièces, des placards, des salles de bain et des planchers avant l'emménagement ou après la remise des clés." },
-            { title: 'Ménage résidentiel régulier', text: 'Dépoussiérage, aspiration, lavage des sols et entretien de la cuisine et des salles de bain, selon la fréquence souhaitée.' },
-            { title: 'Grand ménage ponctuel', text: "Nettoyage approfondi des surfaces, des plinthes et des zones difficiles d'accès." },
-            { title: 'Lavage de vitres résidentielles', text: 'Nettoyage des vitres intérieures et extérieures accessibles, des portes vitrées et des cadres.' },
+            { photo: 'airbnb-courte-duree', imageAlt: "Agente d'entretien tendant un drap blanc sur un lit où sont posées des serviettes pliées", title: 'Nettoyage Airbnb et locations de courte durée', text: 'Ménage entre deux séjours, nettoyage de la cuisine et des salles de bain, changement de la literie fournie et préparation du logement pour les prochains voyageurs.' },
+            { photo: 'avant-location', imageAlt: "Agente d'entretien essuyant les tablettes d'une armoire dans un appartement vide", title: 'Nettoyage avant la mise en location', text: "Préparation des appartements et des condos avant les visites ou l'arrivée d'un nouveau locataire. Le service peut inclure le nettoyage des armoires, des électroménagers et des plinthes." },
+            { photo: 'demenagement', imageAlt: "Agente d'entretien passant une vadrouille plate sur le plancher d'une pièce vide, devant des boîtes de déménagement", title: 'Nettoyage avant ou après un déménagement', text: "Nettoyage des pièces, des placards, des salles de bain et des planchers avant l'emménagement ou après la remise des clés." },
+            { photo: 'menage-regulier', imageAlt: "Agente d'entretien passant l'aspirateur sur le tapis d'un salon", title: 'Ménage résidentiel régulier', text: 'Dépoussiérage, aspiration, lavage des sols et entretien de la cuisine et des salles de bain, selon la fréquence souhaitée.' },
+            { photo: 'grand-menage', imageAlt: "Agente d'entretien accroupie nettoyant une plinthe avec une brosse et un chiffon en microfibre", title: 'Grand ménage ponctuel', text: "Nettoyage approfondi des surfaces, des plinthes et des zones difficiles d'accès." },
+            { photo: 'lavage-vitres', imageAlt: "Agente d'entretien lavant une grande fenêtre avec une raclette, un seau bleu à ses pieds et un jardin à l'extérieur", title: 'Lavage de vitres résidentielles', text: 'Nettoyage des vitres intérieures et extérieures accessibles, des portes vitrées et des cadres.' },
           ],
         },
       ],
@@ -121,7 +120,7 @@ export const fr = {
       icon: 'warehouse',
       name: 'Industriel',
       short: 'Industriel',
-      imageAlt: '',
+      imageAlt: "Agent d'entretien en gilet haute visibilité utilisant une autolaveuse dans un entrepôt",
       cardPoints: ['Lavage mécanique des planchers', 'Dégraissage des sols', 'Nettoyage des quais de chargement'],
       heading: "Nos services d'entretien ménager industriel",
       intro:
@@ -146,23 +145,11 @@ export const fr = {
     title: 'SAV3GROUP | Entretien ménager commercial et résidentiel à Ottawa–Gatineau',
     description: "Entretien ménager commercial et résidentiel à Ottawa et Gatineau : bureaux, commerces, cliniques, immeubles, nettoyage après construction et entretien des planchers. Demandez une soumission gratuite.",
     hero: {
-      eyebrow: 'Entretien ménager · Ottawa et Gatineau',
+      eyebrow: 'Entretien ménager · Ottawa, Gatineau et leurs régions environnantes, Québec et Ontario',
       title: ['Des espaces', 'impeccables.', 'Une confiance', 'durable.'],
-      lead: 'Nettoyage commercial et résidentiel adapté à chaque espace. Des équipes coordonnées, des méthodes rigoureuses et un service qui reflète vos exigences.',
       secondary: 'Découvrir nos services',
-      points: ['Plans sur mesure', 'Suivi de la qualité', 'Commercial et résidentiel'],
       imageAlt: "Préposée à l'entretien en polo noir aux couleurs de l'entreprise, qui essuie un bureau avec un chiffon en microfibre bleu",
-      cardLabel: 'Notre engagement',
-      cardText: 'La qualité ne se promet pas seulement.',
-      cardStrong: 'Elle se vérifie.',
-      chip: 'Ottawa · Gatineau',
     },
-    strip: [
-      { icon: 'building', title: 'Commercial et institutionnel', text: 'Petites et grandes superficies' },
-      { icon: 'house', title: 'Résidentiel', text: 'Maisons, condos et immeubles' },
-      { icon: 'calendar', title: 'Entretien flexible', text: 'Régulier ou ponctuel' },
-      { icon: 'shield', title: 'Qualité suivie', text: 'Vérifications et ajustements' },
-    ],
     services: {
       title: ['Un seul partenaire.', 'Des solutions complètes.'],
       intro: "De l'entretien quotidien au nettoyage spécialisé, nous adaptons le travail à vos lieux, à vos horaires et à vos priorités.",
@@ -176,14 +163,13 @@ export const fr = {
       eyebrow: "Secteurs d'activité",
       title: ['Chaque environnement\u00A0a', 'ses propres exigences.'],
       intro: 'Nous organisons les interventions selon les réalités de votre bâtiment et le rythme de vos activités.',
-      imageAlt: 'Corridor vitré et lumineux dans un immeuble de bureaux',
       items: [
-        { icon: 'briefcase', label: 'Professionnel', title: 'Bureaux et administration', text: 'Des espaces de travail accueillants et un entretien discret, en dehors ou pendant vos heures d’activité.' },
-        { icon: 'store', label: 'Commerce', title: 'Magasins et grandes surfaces', text: 'Planchers, entrées, caisses, sanitaires et arrière-boutiques.' },
-        { icon: 'stethoscope', label: 'Santé', title: 'Cliniques et services', text: "Propreté des zones d'accueil et des surfaces non critiques." },
-        { icon: 'house', label: 'Habitation', title: 'Résidences et copropriétés', text: "Maisons, appartements et espaces communs d'immeubles." },
-        { icon: 'hardHat', label: 'Chantier', title: 'Construction et rénovation', text: 'Nettoyage de fin de travaux et remise en état.' },
-        { icon: 'warehouse', label: 'Opérations', title: 'Entrepôts et sites multiservices', text: 'Nettoyage planifié, adapté aux opérations et à la sécurité.' },
+        { icon: 'store', label: 'Commerce', title: 'Magasins et grandes surfaces', text: 'Planchers, entrées, caisses, sanitaires et arrière-boutiques.', imageAlt: 'Supermarché aux planchers de béton poli, avec caisses, allées de produits et étals de fruits et légumes' },
+        { icon: 'briefcase', label: 'Professionnel', title: 'Bureaux et administration', text: 'Des espaces de travail accueillants et un entretien discret, en dehors ou pendant vos heures d’activité.', imageAlt: 'Corridor vitré et lumineux dans un immeuble de bureaux' },
+        { icon: 'stethoscope', label: 'Santé', title: 'Cliniques et services', text: "Propreté des zones d'accueil et des surfaces non critiques.", imageAlt: 'Hall d’accueil d’une clinique avec comptoir en bois clair, coin salon et grandes fenêtres' },
+        { icon: 'house', label: 'Habitation', title: 'Résidences et copropriétés', text: "Maisons, appartements et espaces communs d'immeubles.", imageAlt: 'Hall d’entrée d’un immeuble résidentiel avec banquette, ascenseurs et baie vitrée donnant sur la verdure' },
+        { icon: 'hardHat', label: 'Chantier', title: 'Construction et rénovation', text: 'Nettoyage de fin de travaux et remise en état.', imageAlt: 'Local vide aux planchers de béton poli après des travaux, avec des rouleaux de revêtement le long du mur' },
+        { icon: 'warehouse', label: 'Opérations', title: 'Entrepôts et sites multiservices', text: 'Nettoyage planifié, adapté aux opérations et à la sécurité.', imageAlt: 'Entrepôt avec portes de quai de chargement et rayonnages chargés de palettes' },
       ],
     },
     method: {
@@ -191,51 +177,39 @@ export const fr = {
       title: ['Bien nettoyer,', "c'est bien organiser."],
       lead: 'Notre approche repose sur des consignes claires, une bonne coordination du personnel et des contrôles adaptés aux lieux.',
       steps: [
-        { title: 'Visite et compréhension des besoins', text: "Nous évaluons les surfaces, les zones prioritaires, la fréquence et les contraintes d'accès." },
-        { title: 'Plan de nettoyage personnalisé', text: 'Nous définissons les tâches, les horaires, les produits et les équipements convenus.' },
-        { title: 'Exécution et supervision', text: 'Nous coordonnons les équipes et assurons le suivi des exigences de chaque site.' },
-        { title: 'Inspection et amélioration continue', text: 'Les observations et demandes de correction sont prises en compte pour maintenir la qualité.' },
+        'Visite et compréhension des besoins',
+        'Plan de nettoyage personnalisé',
+        'Exécution et supervision',
+        'Inspection et amélioration continue',
       ],
       cta: "Organiser une visite d'évaluation",
       imageAlt: 'Salle de réunion lumineuse et ordonnée',
       seal: 'La qualité au quotidien',
     },
-    experience: {
-      eyebrow: 'Expérience terrain',
-      title: ['Une expérience adaptée', 'aux environnements exigeants.'],
-      intro: 'Le suivi de plusieurs sites commerciaux demande de la rigueur, de la constance et une communication efficace.',
-      venues: {
-        label: "Environnements d'intervention",
-        title: 'Des opérations variées.',
-        text: "Expérience opérationnelle déclarée dans des magasins et d'autres bâtiments recevant du public.",
-        brands: ['Walmart', 'Metro'],
-        genericBrands: ['Grandes surfaces', 'Épiceries'],
-        others: ['Cliniques', 'Administrations', 'Autres commerces'],
-        disclaimer: "Les enseignes sont citées comme lieux d'intervention ; cela n'implique pas de contrat direct, d'affiliation ou d'approbation de leur part.",
-      },
+    /**
+     * « Pourquoi choisir SAV3GROUP ? » (D20) : remplace « Expérience terrain ».
+     * Raisons fournies par le client (24/11/2026), titres seuls. Retirées faute de confirmation :
+     * « Normes ISO » (aucune certification fournie) et « Proximité de notre bureau » (adresse non fournie, D5).
+     */
+    whyUs: {
+      title: ['Pourquoi choisir', 'SAV3GROUP ?'],
+      items: [
+        { icon: 'sliders', title: 'Service personnalisé' },
+        { icon: 'userCheck', title: 'Accès direct aux dirigeants' },
+        { icon: 'heart', title: 'Gentillesse et bienveillance' },
+        { icon: 'briefcase', title: 'Expertise et professionnalisme' },
+        { icon: 'clock', title: 'Réactivité et support continu' },
+        { icon: 'sprayCan', title: 'Équipement moderne' },
+        { icon: 'calendar', title: 'Flexibilité et adaptabilité' },
+        { icon: 'award', title: 'Réputation établie' },
+      ],
     },
     /** Bandeau des logos (lot 7, D16/D17). Les noms des entreprises sont dans src/config/partner-logos.ts. */
     partners: {
       title: 'Ils nous font confiance',
       /** Nom de la zone de défilement, lu par les lecteurs d'écran. */
       scrollLabel: 'Logos de nos collaborateurs',
-      /** Bouton Pause/Lecture (WCAG 2.2.2, D18) : texte lu par les lecteurs d'écran et affiché au survol. */
-      pause: 'Mettre en pause le défilement des logos',
-      play: 'Reprendre le défilement des logos',
       pending: 'Les références et leur autorisation de publication sont à confirmer avant la mise en ligne définitive.',
-    },
-    about: {
-      eyebrow: 'À propos',
-      title: ['SAV3GROUP'],
-      lead: "Une entreprise de services d'entretien ménager qui privilégie la fiabilité, la coordination et la qualité de chaque intervention.",
-      text: 'Que vous gériez un magasin, des bureaux, un immeuble, un chantier ou une résidence, notre objectif est simple : construire un programme de nettoyage clair, adapté et durable.',
-      cta: 'Discuter de votre projet',
-      valuesLabel: 'Notre devise',
-      values: [
-        { name: 'Power', text: "La force d'agir" },
-        { name: 'Passion', text: 'Le souci du détail' },
-        { name: 'Integrity', text: 'Le respect des engagements' },
-      ],
     },
     faq: {
       eyebrow: 'Questions fréquentes',

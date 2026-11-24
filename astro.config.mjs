@@ -19,7 +19,7 @@ export default defineConfig({
   server: {
     // Domaines de tunnel autorisés pour partager un aperçu local (npm run dev / npm run preview).
     // N'a aucun effet sur le site publié sur Netlify.
-    allowedHosts: ['.trycloudflare.com', '.ngrok-free.app', '.ngrok.app'],
+    allowedHosts: ['.trycloudflare.com', '.ngrok-free.app', '.ngrok.app', '.devtunnels.ms'],
   },
   build: {
     format: 'directory',
@@ -29,7 +29,7 @@ export default defineConfig({
   vite: {
     // `npm run preview` utilise le serveur d'aperçu de Vite, qui a sa propre liste d'hôtes autorisés.
     preview: {
-      allowedHosts: ['.trycloudflare.com', '.ngrok-free.app', '.ngrok.app'],
+      allowedHosts: ['.trycloudflare.com', '.ngrok-free.app', '.ngrok.app', '.devtunnels.ms'],
     },
     build: {
       // Aucun fichier intégré en data: URI ; tout est servi depuis le domaine du site.

@@ -27,17 +27,24 @@ Dépend de : rien · Décisions liées : D2, D3, D9, D10, D11
 - [!] Supprimer `nettoyage-fenetre.jpg` : bloqué tant que D3 n'est pas tranchée (le fichier n'est plus référencé)
 - [x] Vérifier : `check` et `build` OK, LCP = image du hero (version bureau FR/EN, mobile EN), 0 erreur console, 0 débordement, captures avant/après. En mobile FR, le LCP est le paragraphe d'introduction : l'image n'apparaît qu'en bas du 1er écran (D11)
 
-## Lot 2 — Section services  `[x]`  → `/lot-2` (reste en attente du client : D6, D12, D13, D14)
+## Lot 2 — Section services  `[x]`  → `/lot-2` (reste en attente du client : D12, D13, D14)
 Dépend de : Lot 1 · Décisions liées : D6, D7, D12, D13, D14
 - [x] Renommer les 3 catégories : Commercial et institutionnel / Résidentiel / Industriel (clé `specialized` → `industrial`, ancre `#specialise` → `#industriel`, icône entrepôt)
 - [x] Cartes en mosaïque (commercial en grand à gauche, résidentiel et industriel empilés à droite), photo en fond via `<Picture>` + dégradé marine porté par le bloc de texte (opaque à ≥ 82 % sous le texte, quelle que soit la photo). Toute la carte est cliquable, focus or à l'extérieur
-- [!] Photos des cartes : bloqué par D6. Emplacements neutres marqués « Photo à remplacer » ; à brancher dans `src/config/service-photos.ts`. `sizes` calculé avec le recadrage `object-fit: cover` (largeur = max(largeur de la carte, hauteur × ratio))
+- [x] Photos des cartes (D6, fournies par le client le 23/11/2026) : `service-commercial.jpg` (hall de bureaux), `service-residentiel.jpg` (cuisine),
+      `service-industriel.jpg` (entrepôt), converties de PNG en JPEG qualité 88, branchées dans `src/config/service-photos.ts`.
+      Les fichiers « commercial » et « industriel » reçus étaient inversés : chaque photo est remise à sa place. Point de cadrage par carte
+      (`.svc__img--<clé>`, personne à droite). `sizes` calculé avec le recadrage `object-fit: cover` (largeur = max(largeur de la carte, hauteur × ratio))
 - [x] Retirer la numérotation 01/02/03 (cartes de l'accueil et sur-titre « 0N / … » de /services/)
 - [x] Intégrer les textes de `docs/contenu/services-fr.md` dans `fr.ts` (fond inchangé). Retirés car non fournis par le client : résumés, points et étiquettes des anciennes cartes, 18 anciennes prestations, encadrés « Bon à savoir » (D13)
 - [x] D7 décidée : une seule page /services/ avec ancres
 - [x] Sur-titre en majuscules retiré de la section services de l'accueil (`eyebrow` devenu facultatif dans `SectionHeading`)
 - [x] Vérifier : `check` et `build` OK, 0 erreur console, captures 1440/390 px, contraste mesuré au pixel ≥ 8,5:1 (photos de test) et ≥ 8,8:1 (emplacements neutres), `loading="lazy"` + `decoding="async"` + `width`/`height` sur les photos (testé avec des photos temporaires, retirées ensuite). Seul débordement : l'en-tête, antérieur (voir lot 6)
-- [ ] Quand D6 est tranchée : brancher les 3 photos, remplir `imageAlt` FR/EN, refaire les captures et la mesure du contraste
+- [x] `imageAlt` FR/EN décrivant chaque photo ; captures 1440/390 px ; contraste mesuré sur les vraies photos : 8,8:1 au minimum ;
+      AVIF servi : 10 à 41 Ko (bureau), 24 à 72 Ko (mobile 2x) ; repli JPEG ≤ 308 Ko (navigateurs sans AVIF ni WebP seulement)
+
+- [ ] Photos des 6 prestations Industriel (lavage mécanique, dégraissage, quais de chargement, dépoussiérage, espaces du personnel, après travaux) : à fournir par le client (D21)
+- [ ] Supprimer les dossiers PNG d'origine dans `src/assets/photos/` (Commercial et institutionnel, industriel, nettoyage spécialisé, Résidentiel), remplacés par `src/assets/photos/services/` (D21)
 
 ## Lot 3 — Contenu et référencement local  `[!]`  → `/lot-3`
 Dépend de : Lot 2 · Bloqué par : D1 (nom), D5 (coordonnées)

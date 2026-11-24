@@ -2,7 +2,9 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import CtaBand from '../components/CtaBand.astro';
+import { Picture } from 'astro:assets';
 import Icon from '../components/Icon.astro';
+import { serviceItemPhotos, type ServiceItemPhoto } from '../config/service-photos';
 import { useT } from '../i18n';
 import { path, type Lang } from '../i18n/routes';
 
@@ -14,6 +16,28 @@ const t = useT(lang);
 const s = t.services;
 const anchorFor = (key: string) => t.anchors[key as 'commercial' | 'residential' | 'industrial'];
 const badgeTone = ['hex-badge--navy', '', 'hex-badge--gold'];
+
+/** Prestation : `photo` et `imageAlt` sont absents pour les prestations sans photo (Industriel). */
+type ServiceItem = { title: string; text: string; photo?: string; imageAlt?: string };
+const itemsOf = (group: { items: readonly ServiceItem[] }): readonly ServiceItem[] => group.items;
+
+/** Une clé `photo` inconnue fait échouer le build plutôt que d'afficher une tuile vide. */
+const photoFor = (key: string | undefined) => {
+  if (!key) return null;
+  const photo = serviceItemPhotos[key as ServiceItemPhoto];
+  if (!photo) throw new Error(`Photo de prestation inconnue : « ${key} » (voir src/config/service-photos.ts)`);
+  return photo;
+};
+
+/*
+ * Tuiles photo : photo + titre seulement (demande client du 24/11/2026 : pas d'explication sur les tuiles ;
+ * étendu à toutes les prestations, Industriel compris ; les textes `text` restent dans fr.ts/en.ts).
+ * La tuile est en 4:3 et la photo en 16:9, recadrée en `object-fit: cover` : elle est donc affichée
+ * à « largeur de tuile × 4/3 ». Largeur de tuile : ~92vw (mobile, 1 colonne), ~45vw (40–64em, 2 colonnes),
+ * ~24vw (64–76em, 2 colonnes dans la colonne droite), 323 px au-delà (conteneur plafonné).
+ */
+const itemSizes = '(min-width: 76em) 440px, (min-width: 64em) 34vw, (min-width: 40em) 60vw, 125vw';
+const itemWidths = [480, 760, 1100, 1520];
 ---
 
 <BaseLayout
@@ -61,13 +85,30 @@ const badgeTone = ['hex-badge--navy', '', 'hex-badge--gold'];
             {cat.groups.map((group) => (
               <div class="group">
                 {group.title && <h3 class="group__title">{group.title}</h3>}
-                <ul class="items" role="list">
-                  {group.items.map((item) => (
-                    <li class="item">
-                      <p class="item__title">{item.title}</p>
-                      <p class="item__text">{item.text}</p>
-                    </li>
-                  ))}
+                <ul class:list={['items', { 'items--photo': itemsOf(group).some((item) => item.photo) }]} role="list">
+                  {itemsOf(group).map((item) => {
+                    const photo = photoFor(item.photo);
+                    return (
+                      <li class:list={['item', { 'item--photo': photo }]}>
+                        {photo && (
+                          <Picture
+                            src={photo}
+                            alt={item.imageAlt ?? ''}
+                            width={1100}
+                            widths={itemWidths.filter((w) => w <= photo.width)}
+                            sizes={itemSizes}
+                            formats={['avif', 'webp']}
+                            loading="lazy"
+                            decoding="async"
+                            class={`item__img item__img--${item.photo}`}
+                          />
+                        )}
+                        <div class="item__body">
+                          <p class="item__title">{item.title}</p>
+                        </div>
+                      </li>
+                    );
+                  })}
                 </ul>
               </div>
             ))}
@@ -167,11 +208,64 @@ const badgeTone = ['hex-badge--navy', '', 'hex-badge--gold'];
     font-weight: 750;
     line-height: 1.35;
   }
-  .item__text {
-    margin-top: 0.35rem;
-    color: var(--muted);
-    font-size: var(--fs-sm);
+
+  /* ---------- Prestation avec photo en fond ---------- */
+  .items--photo {
+    gap: 1rem;
   }
+  .item--photo {
+    position: relative;
+    isolation: isolate;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    overflow: hidden;
+    padding: 0;
+    border-top: 0;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius);
+    background: var(--navy-900);
+  }
+  .item--photo :global(picture) {
+    display: contents;
+  }
+  .item--photo :global(.item__img) {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* Sur la plupart des photos, la personne est dans le tiers droit */
+    object-position: 72% 50%;
+  }
+  /* Photos où le geste est au centre ou à gauche */
+  .item--photo :global(.item__img--decapage-cirage),
+  .item--photo :global(.item__img--airbnb-courte-duree) {
+    object-position: 45% 50%;
+  }
+  .item--photo :global(.item__img--avant-location),
+  .item--photo :global(.item__img--lavage-vitres),
+  .item--photo :global(.item__img--menage-regulier) {
+    object-position: 58% 50%;
+  }
+  /* Le voile est porté par le bloc du titre, il suit donc sa hauteur (titre sur 1 à 3 lignes).
+     Sous le titre, le marine est opaque à ≥ 84 % : sur le pire fond (blanc), le titre blanc
+     est à ≈ 10:1. Le contraste AA ne dépend pas de la photo. */
+  .item--photo .item__body {
+    padding: 3.5rem 1.25rem 1.15rem;
+    background: linear-gradient(
+      to top,
+      rgb(11 30 66 / 0.94) 0%,
+      rgb(11 30 66 / 0.84) calc(100% - 3.5rem),
+      rgb(11 30 66 / 0) 100%
+    );
+  }
+  .item--photo .item__title {
+    color: #fff;
+    font-size: var(--fs-h4);
+  }
+
   @media (min-width: 40em) {
     .items {
       grid-template-columns: repeat(2, minmax(0, 1fr));
