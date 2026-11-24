@@ -184,6 +184,13 @@ export const en: Dictionary = {
     /** "Why choose SAV3GROUP?" (D20). To be reviewed in lot 5. */
     whyUs: {
       title: ['Why choose', 'SAV3GROUP?'],
+      /** Figure provided by the client (D23): the team's experience. `label` is the full sentence read by screen readers. */
+      experience: {
+        value: '20+',
+        unit: 'years of experience',
+        detail: 'within our team',
+        label: 'Over 20 years of experience within our team',
+      },
       items: [
         { icon: 'sliders', title: 'Personalized service' },
         { icon: 'userCheck', title: 'Direct access to management' },

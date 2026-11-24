@@ -193,6 +193,13 @@ export const fr = {
      */
     whyUs: {
       title: ['Pourquoi choisir', 'SAV3GROUP ?'],
+      /** Chiffre fourni par le client (D23) : expérience de l'équipe. `label` est la phrase complète lue par les lecteurs d'écran. */
+      experience: {
+        value: '+20',
+        unit: "ans d'expérience",
+        detail: 'au sein de notre équipe',
+        label: "Plus de 20 ans d'expérience au sein de notre équipe",
+      },
       items: [
         { icon: 'sliders', title: 'Service personnalisé' },
         { icon: 'userCheck', title: 'Accès direct aux dirigeants' },

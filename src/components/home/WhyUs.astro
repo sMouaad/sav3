@@ -16,6 +16,16 @@ const w = t.home.whyUs;
   <div class="container why__grid">
     <h2 id="why-title" class="why__title">{w.title[0]}<br /><span class="accent">{w.title[1]}</span></h2>
 
+    {/* Chiffre fourni par le client (D23). Lu comme une phrase complète ; la version visuelle est masquée aux lecteurs d'écran. */}
+    <p class="why__xp">
+      <span class="visually-hidden">{w.experience.label}</span>
+      <span class="why__xp-value" aria-hidden="true">{w.experience.value}</span>
+      <span class="why__xp-text" aria-hidden="true">
+        <strong>{w.experience.unit}</strong>
+        <span>{w.experience.detail}</span>
+      </span>
+    </p>
+
     <ul class="reasons" role="list" data-reveal>
       {
         w.items.map((item) => (
@@ -45,6 +55,33 @@ const w = t.home.whyUs;
   .why__title {
     text-align: center;
     max-width: 22ch;
+  }
+  .why__xp {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    margin: calc(-1 * clamp(0.5rem, 1.5vw, 1rem)) 0 0;
+  }
+  .why__xp-value {
+    font-size: clamp(3rem, 2.2rem + 3.4vw, 4.5rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.045em;
+    color: var(--blue-600);
+  }
+  .why__xp-text {
+    display: grid;
+    line-height: 1.25;
+    text-align: start;
+  }
+  .why__xp-text strong {
+    font-size: var(--fs-h3);
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .why__xp-text span {
+    font-size: var(--fs-base);
+    color: var(--ink-2);
   }
   .why__cta {
     margin-top: clamp(0.5rem, 1.5vw, 1rem);
