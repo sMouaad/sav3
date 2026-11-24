@@ -38,6 +38,7 @@ export const fr = {
     services: 'Services',
     sectors: 'Secteurs',
     method: 'Notre méthode',
+    about: 'À propos',
     careers: 'Carrières',
   },
 
@@ -364,6 +365,36 @@ export const fr = {
       { value: 'Téléphone', label: 'Par téléphone' },
     ],
     submit: 'Envoyer ma demande',
+  },
+
+  /**
+   * Page À propos (/a-propos/, décision D24).
+   * `lead` et `goal.text` : textes de l'ancienne section « À propos » de l'accueil (retirée en D22), repris ici sans la devise.
+   * Le chiffre d'expérience vient de home.whyUs.experience (D23) et la tuile Carrières de home.careers : pas de doublon.
+   * `team.members` : ordre d'affichage de la grille. `photo` = clé de src/config/team.ts ; `imageAlt` décrit la photo affichée.
+   *   Noms fournis par le client le 24/11/2026 (D25). `role` vide = poste non fourni (À COMPLÉTER) : seul le nom s'affiche.
+   */
+  about: {
+    title: 'À propos de SAV3GROUP | Entretien ménager à Ottawa–Gatineau',
+    description: "SAV3GROUP, entreprise d'entretien ménager commercial, résidentiel et industriel à Ottawa, Gatineau et leurs régions environnantes : notre objectif et notre équipe.",
+    eyebrow: 'À propos',
+    heading: 'Qui sommes-nous ?',
+    lead: "Une entreprise de services d'entretien ménager qui privilégie la fiabilité, la coordination et la qualité de chaque intervention.",
+    goal: {
+      title: 'Notre objectif',
+      text: 'Que vous gériez un magasin, des bureaux, un immeuble, un chantier ou une résidence, notre objectif est simple : construire un programme de nettoyage clair, adapté et durable.',
+    },
+    team: {
+      title: 'Notre équipe',
+      members: [
+        { photo: 'director', name: 'Sadi Mohamed Akram', role: 'Directeur des opérations', imageAlt: 'Portrait de Sadi Mohamed Akram, souriant, en complet sombre, chemise blanche et cravate noire, une épinglette SAV3 au revers' },
+        { photo: 'louineMarckRolens', name: 'Louiné Marck Rolens', role: '', imageAlt: "Louiné Marck Rolens, souriant, en polo noir SAV3GROUP et gants jetables, derrière un chariot d'entretien avec vadrouille, vaporisateurs et essuie-tout" },
+        { photo: 'saidZouak', name: 'Said Zouak', role: '', imageAlt: 'Said Zouak, barbu et à lunettes, en polo noir SAV3GROUP, les mains jointes devant lui' },
+        { photo: 'abigailBercy', name: 'Abigail Bercy', role: '', imageAlt: "Abigail Bercy, souriante, à lunettes, en polo noir SAV3GROUP, la main posée sur un chariot d'entretien garni de chiffons bleus et jaunes et de vaporisateurs" },
+        { photo: 'birameNdiaye', name: "Birame N'diaye", role: '', imageAlt: "Birame N'diaye, en polo noir et casquette bleue SAV3, gants jetables aux mains, derrière une machine de nettoyage turquoise" },
+        { photo: 'akramAmezile', name: 'Akram Amezile', role: '', imageAlt: "Akram Amezile, en polo noir SAV3GROUP, pantalon gris et gants jetables, debout face à l'objectif" },
+      ],
+    },
   },
 
   careers: {

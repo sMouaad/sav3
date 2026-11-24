@@ -37,13 +37,21 @@ export const site = {
     { type: 'State', name: 'Québec' },
   ] as const,
 
-  /** Coordonnées publiques — À CONFIRMER (README, point 1). */
+  /** Coordonnées publiques. Téléphone et courriel fournis par le client (D5, 24/11/2026) ; adresse encore à fournir. */
   contact: {
-    /** Format affiché tel quel, ex. '613 555-0123'. */
-    phone: null as string | null,
-    email: null as string | null,
+    /** Format affiché tel quel, ex. '613 555-0123'. Le lien tel: est calculé par `telHref`. */
+    phone: '+1 (647) 914-0426' as string | null,
+    email: 'info@sav3group.com' as string | null,
     address: null as PostalAddress | null,
   },
+
+  /**
+   * Coordonnées directes de membres de l'équipe, affichées sous leur portrait (page À propos).
+   * Clé = clé de la photo dans src/config/team.ts. Fournies par le client le 24/11/2026.
+   */
+  teamContacts: {
+    director: { phone: '+1 (514) 466-5997', email: 'smohamed@sav3group.com' },
+  } as Record<string, { phone: string | null; email: string | null }>,
 
   /** Références d'expérience (README, point 2). */
   references: {

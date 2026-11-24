@@ -39,6 +39,7 @@ export const en: Dictionary = {
     services: 'Services',
     sectors: 'Sectors',
     method: 'Our approach',
+    about: 'About',
     careers: 'Careers',
   },
 
@@ -353,6 +354,30 @@ export const en: Dictionary = {
       { value: 'Téléphone', label: 'By phone' },
     ],
     submit: 'Send my request',
+  },
+
+  /** About page (/en/about/, D24). Draft translation, to be reviewed in lot 5. Empty `role`: not provided yet. */
+  about: {
+    title: 'About SAV3GROUP | Cleaning Services in Ottawa–Gatineau',
+    description: 'SAV3GROUP, a commercial, residential and industrial cleaning company serving Ottawa, Gatineau and their surrounding areas: our goal and our team.',
+    eyebrow: 'About',
+    heading: 'Who we are',
+    lead: 'A cleaning services company that puts reliability, coordination and quality first in every job.',
+    goal: {
+      title: 'Our goal',
+      text: 'Whether you manage a store, offices, a building, a job site or a home, our goal is simple: to build a cleaning program that is clear, tailored and sustainable.',
+    },
+    team: {
+      title: 'Our team',
+      members: [
+        { photo: 'director', name: 'Sadi Mohamed Akram', role: 'Director of Operations', imageAlt: 'Portrait of Sadi Mohamed Akram, smiling, in a dark suit, white shirt and black tie, with a SAV3 pin on the lapel' },
+        { photo: 'louineMarckRolens', name: 'Louiné Marck Rolens', role: '', imageAlt: 'Louiné Marck Rolens, smiling, in a black SAV3GROUP polo and disposable gloves, behind a cleaning cart with a mop, spray bottles and paper towels' },
+        { photo: 'saidZouak', name: 'Said Zouak', role: '', imageAlt: 'Said Zouak, bearded and wearing glasses, in a black SAV3GROUP polo, hands clasped in front' },
+        { photo: 'abigailBercy', name: 'Abigail Bercy', role: '', imageAlt: 'Abigail Bercy, smiling, wearing glasses and a black SAV3GROUP polo, one hand on a cleaning cart stocked with blue and yellow cloths and spray bottles' },
+        { photo: 'birameNdiaye', name: "Birame N'diaye", role: '', imageAlt: "Birame N'diaye in a black polo and blue SAV3 cap, wearing disposable gloves, behind a turquoise cleaning machine" },
+        { photo: 'akramAmezile', name: 'Akram Amezile', role: '', imageAlt: 'Akram Amezile in a black SAV3GROUP polo, grey pants and disposable gloves, standing facing the camera' },
+      ],
+    },
   },
 
   careers: {

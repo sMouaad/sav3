@@ -48,7 +48,8 @@ Dépend de : Lot 1 · Décisions liées : D6, D7, D12, D13, D14
 
 ## Lot 3 — Contenu et référencement local  `[!]`  → `/lot-3`
 Dépend de : Lot 2 · Bloqué par : D1 (nom), D5 (coordonnées)
-- [ ] Remplir téléphone, courriel, adresse dans `site.ts`
+- [x] Téléphone (+1 (647) 914-0426) et courriel (info@sav3group.com) dans `site.ts` (D5, 24/11/2026) : en-tête dès 1440 px, menu mobile, bandeau d'appel à l'action, page Soumission, pied de page, JSON-LD. Aucun débordement de 360 à 1440 px
+- [ ] Adresse dans `site.ts` : à fournir par le client (D5)
 - [x] Harmoniser le nom de l'entreprise partout (D1 : SAV3GROUP, fait le 23/11/2026)
 - [x] Zone desservie « Ottawa, Gatineau et leurs régions environnantes · Québec et Ontario » (D15) : pied de page, FAQ, manifeste, `areaServed` du JSON-LD
 - [x] Images Open Graph FR/EN refaites (1200×630, 74 et 61 Ko) : logo SAV3GROUP, « commercial, résidentiel et industriel », nouvelle zone desservie. Texte alternatif `ogImageAlt` mis à jour
@@ -95,6 +96,20 @@ Titre : « Ils nous font confiance » (EN : « They trust us », à relire au lo
       (événements tactiles réels), boucle dans les deux sens, survol, 0 erreur console,
       bandeau sans débordement de 360 à 1440 px (le seul débordement restant est celui de l'en-tête, antérieur, voir lot 6).
       Poids servi (AVIF) : 2,2 à 6,6 Ko par logo ; WebP ≤ 13,3 Ko ; repli PNG 2x jusqu'à 33 Ko (navigateurs sans AVIF ni WebP seulement)
+
+## Lot 8 — Page À propos  `[x]`  (reste en attente du client : D25)
+Dépend de : rien · Décisions liées : D22, D23, D24, D25
+- [x] Route `about` : `/a-propos/` et `/en/about/` (`routes.ts`, `pages/a-propos.astro`, `pages/en/about.astro`, vue `views/AboutPage.astro`). Sitemap, hreflang et fil d'Ariane JSON-LD automatiques
+- [x] Lien « À propos » dans le menu (entre « Notre méthode » et « Carrières ») et dans le pied de page (colonne Entreprise). Menu en ligne toujours sans débordement à 1200 px
+- [x] Sections : en-tête (« Qui sommes-nous ? »), « Notre objectif » + chiffre « +20 ans d'expérience » (D23, repris de `home.whyUs.experience`), grille « Notre équipe », bandeau d'appel à l'action
+- [x] Grille de l'équipe en mosaïque sur fond marine : directeur en 2 × 2 avec nom et poste, 5 portraits avec leur nom, tuile or « Vous aimez le travail bien fait ? » vers /carrieres/ (3 colonnes en version bureau). 4 colonnes dès 48em, 2 en mobile, grille pleine dans les deux cas. Photo de terrain (préposée qui essuie un bureau) retirée à la demande du client (24/11/2026)
+- [x] Photos : 6 PNG de `src/assets/photos/Employes/` convertis en JPEG qualité 88 (68 à 123 Ko) dans `src/assets/photos/equipe/`, reliés dans `src/config/team.ts`. `<Picture>` AVIF/WebP, `loading="lazy"`, `decoding="async"`, `width`/`height`, `sizes` calculés. `imageAlt` FR/EN pour chaque photo
+- [x] Textes dans `about` (fr.ts/en.ts, même structure). EN à relire au lot 5
+- [x] Coordonnées du directeur des opérations (téléphone, courriel) sous son portrait, dans `site.teamContacts` (24/11/2026)
+- [x] Vérifier : `check` et `build` OK, captures 1440/390 px FR et EN, 0 débordement de 360 à 1440 px, 0 erreur console, focus clavier visible sur la tuile Carrières
+- [x] Noms des 5 autres membres (fournis par le client dans les noms des PNG, 24/11/2026) : Louiné Marck Rolens, Said Zouak, Abigail Bercy, Birame N'diaye, Akram Amezile. JPEG renommés d'après chaque personne, nom affiché sous chaque portrait, `imageAlt` FR/EN mis à jour
+- [ ] Postes des 5 autres membres (`role` vide dans `about.team.members`) et orthographe exacte des noms à confirmer (D25)
+- [ ] Supprimer `src/assets/photos/Employes/` (PNG d'origine non publiés, remplacés par `src/assets/photos/equipe/`)
 
 ## Lot 6 — Vérification finale et mise en ligne  `[ ]`  → `/lot-6`
 Dépend de : tous les lots

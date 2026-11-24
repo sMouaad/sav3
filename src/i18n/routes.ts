@@ -10,6 +10,7 @@ export const routes = {
   home: { fr: '/', en: '/en/' },
   services: { fr: '/services/', en: '/en/services/' },
   quote: { fr: '/soumission/', en: '/en/quote/' },
+  about: { fr: '/a-propos/', en: '/en/about/' },
   careers: { fr: '/carrieres/', en: '/en/careers/' },
   privacy: { fr: '/confidentialite/', en: '/en/privacy/' },
   thanks: { fr: '/merci/', en: '/en/thank-you/' },
