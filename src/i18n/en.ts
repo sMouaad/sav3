@@ -198,8 +198,8 @@ export const en: Dictionary = {
       experience: {
         value: '20+',
         unit: 'years of experience',
-        detail: 'within our team',
-        label: 'Over 20 years of experience within our team',
+        detail: 'for some members of our team',
+        label: 'Over 20 years of experience for some members of our team',
       },
       items: [
         { icon: 'sliders', title: 'Personalized service' },
@@ -210,6 +210,7 @@ export const en: Dictionary = {
         { icon: 'sprayCan', title: 'Modern equipment' },
         { icon: 'calendar', title: 'Flexibility and adaptability' },
         { icon: 'award', title: 'Established reputation' },
+        { icon: 'clipboard', title: 'Staff trained in professional cleaning methods' },
       ],
     },
     /** Logo band (lot 7). To be reviewed in lot 5. */

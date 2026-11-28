@@ -207,12 +207,12 @@ export const fr = {
      */
     whyUs: {
       title: ['Pourquoi choisir', 'SAV3GROUP ?'],
-      /** Chiffre fourni par le client (D23) : expérience de l'équipe. `label` est la phrase complète lue par les lecteurs d'écran. */
+      /** Chiffre fourni par le client (D23), précisé le 28/11/2026 : l'expérience de certains membres de l'équipe. `label` est la phrase complète lue par les lecteurs d'écran. */
       experience: {
         value: '+20',
         unit: "ans d'expérience",
-        detail: 'au sein de notre équipe',
-        label: "Plus de 20 ans d'expérience au sein de notre équipe",
+        detail: 'pour certains membres de notre équipe',
+        label: "Plus de 20 ans d'expérience pour certains membres de notre équipe",
       },
       items: [
         { icon: 'sliders', title: 'Service personnalisé' },
@@ -223,6 +223,8 @@ export const fr = {
         { icon: 'sprayCan', title: 'Équipement moderne' },
         { icon: 'calendar', title: 'Flexibilité et adaptabilité' },
         { icon: 'award', title: 'Réputation établie' },
+        /** Ajouté à la demande du client le 28/11/2026 (D34). */
+        { icon: 'clipboard', title: "Des préposés formés aux méthodes d'entretien professionnel" },
       ],
     },
     /** Bandeau des logos (lot 7, D16/D17). Les noms des entreprises sont dans src/config/partner-logos.ts. */

@@ -111,5 +111,9 @@ const w = t.home.whyUs;
       grid-template-columns: 1fr 1fr;
       column-gap: clamp(1.5rem, 3vw, 2.5rem);
     }
+    /* Nombre impair de raisons : la dernière occupe toute la ligne (pas de case vide). */
+    .reason:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
   }
 </style>
