@@ -5,6 +5,7 @@ import CtaBand from '../components/CtaBand.astro';
 import { Picture } from 'astro:assets';
 import Icon from '../components/Icon.astro';
 import { serviceItemPhotos, type ServiceItemPhoto } from '../config/service-photos';
+import heroImage from '../assets/photos/services/commercial/commerces-bureaux.jpg';
 import { useT } from '../i18n';
 import { path, type Lang } from '../i18n/routes';
 
@@ -47,7 +48,14 @@ const itemWidths = [480, 760, 1100, 1520];
   description={s.description}
   breadcrumbs={[{ name: t.nav.services, href: path('services', lang) }]}
 >
-  <PageHero lang={lang} eyebrow={s.eyebrow} title={s.heading} lead={s.lead} crumb={t.nav.services}>
+  <PageHero
+    lang={lang}
+    eyebrow={s.eyebrow}
+    title={s.heading}
+    lead={s.lead}
+    crumb={t.nav.services}
+    image={{ src: heroImage, alt: s.imageAlt, side: 'start', class: 'hero-services__img' }}
+  >
     <nav class="jump" aria-label={s.jumpLabel}>
       <ul role="list">
         {
@@ -151,6 +159,10 @@ const itemWidths = [480, 760, 1100, 1520];
   }
   .jump :global(svg) {
     color: var(--blue-600);
+  }
+  /* Photo du hero : la préposée est dans le tiers droit, le texte à gauche (bureau) ou en bas (mobile). */
+  :global(.hero-services__img) {
+    object-position: 78% 30%;
   }
   .category__grid {
     display: grid;

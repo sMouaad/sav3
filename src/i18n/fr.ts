@@ -35,7 +35,8 @@ export const fr = {
   },
 
   nav: {
-    services: 'Services',
+    /** « Entretien ménager » : page /entretien-menager/ (anciennement « Services », 28/11/2026). */
+    services: 'Entretien ménager',
     sectors: 'Secteurs',
     method: 'Notre méthode',
     about: 'À propos',
@@ -247,12 +248,14 @@ export const fr = {
   },
 
   services: {
-    title: 'Nos services | Entretien commercial, résidentiel et industriel | SAV3GROUP',
+    title: 'Entretien ménager commercial, résidentiel et industriel | SAV3GROUP',
     description: "Entretien ménager commercial, résidentiel et industriel à Ottawa et Gatineau : planchers, bureaux et commerces, nettoyage après construction, locations de courte durée, déménagements, entrepôts et quais de chargement.",
-    eyebrow: 'Nos services',
+    eyebrow: 'Entretien ménager',
     heading: "Des solutions d'entretien complètes",
+    /** Photo de fond du hero (services/commercial/commerces-bureaux.jpg, aussi utilisée pour la tuile « Commerces et bureaux »). */
+    imageAlt: "Agente d'entretien essuyant un bureau avec un chiffon en microfibre bleu, un aspirateur posé derrière elle, dans des bureaux à aire ouverte",
     lead: "Commercial, résidentiel ou industriel : chaque prestation est adaptée à vos lieux, à vos horaires et à vos priorités. L'étendue exacte des tâches est confirmée lors de l'évaluation.",
-    jumpLabel: 'Catégories de services',
+    jumpLabel: "Catégories d'entretien ménager",
     quoteFor: 'Demander une soumission',
   },
 
@@ -477,7 +480,7 @@ export const fr = {
     eyebrow: 'Message transmis',
     heading: 'Merci, votre demande a bien été envoyée.',
     text: 'Notre équipe prendra connaissance de votre message et communiquera avec vous à partir des coordonnées indiquées.',
-    secondary: 'Découvrir nos services',
+    secondary: "Découvrir l'entretien ménager",
   },
 
   notFound: {

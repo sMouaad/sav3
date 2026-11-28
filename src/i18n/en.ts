@@ -36,7 +36,7 @@ export const en: Dictionary = {
   },
 
   nav: {
-    services: 'Services',
+    services: 'Cleaning',
     sectors: 'Sectors',
     method: 'Our approach',
     about: 'About',
@@ -237,12 +237,13 @@ export const en: Dictionary = {
   },
 
   services: {
-    title: 'Our Services | Commercial, Residential and Industrial Cleaning | SAV3GROUP',
+    title: 'Commercial, Residential and Industrial Cleaning | SAV3GROUP',
     description: 'Commercial, residential and industrial cleaning in Ottawa and Gatineau: floor care, offices and stores, post-construction cleaning, short-term rentals, moves, warehouses and loading docks.',
-    eyebrow: 'Our services',
+    eyebrow: 'Cleaning',
     heading: 'Complete cleaning solutions',
+    imageAlt: 'Cleaner wiping a desk with a blue microfibre cloth, a vacuum cleaner behind her, in an open-plan office',
     lead: 'Commercial, residential or industrial: every service is adapted to your space, your schedule and your priorities. The exact scope of work is confirmed during the assessment.',
-    jumpLabel: 'Service categories',
+    jumpLabel: 'Cleaning categories',
     quoteFor: 'Request a quote',
   },
 
@@ -460,7 +461,7 @@ export const en: Dictionary = {
     eyebrow: 'Message sent',
     heading: 'Thank you, your request has been sent.',
     text: 'Our team will review your message and get back to you using the contact information you provided.',
-    secondary: 'Explore our services',
+    secondary: 'Explore our cleaning services',
   },
 
   notFound: {
