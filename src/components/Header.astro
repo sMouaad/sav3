@@ -14,8 +14,8 @@ const t = useT(lang);
 const alt = otherLang(lang);
 const switchHref = routes[routeKey][alt];
 
+// Entretien ménager et Peinture retirés du menu le 28/11/2026 (D34) : on y accède par les cartes du hero et le pied de page.
 const links = [
-  { label: t.nav.services, href: path('services', lang), current: routeKey === 'services' },
   { label: t.nav.sectors, href: path('home', lang, t.anchors.sectors) },
   { label: t.nav.method, href: path('method', lang), current: routeKey === 'method' },
   { label: t.nav.about, href: path('about', lang), current: routeKey === 'about' },
@@ -304,7 +304,7 @@ const phone = site.contact.phone;
     }
   }
 
-  /* ----- Bureau : navigation en ligne (6 liens dont « Entretien ménager » : elle ne tient pas sur une ligne sous 1280 px) ----- */
+  /* ----- Bureau : navigation en ligne dès 1280 px (seuil fixé au lot 10 pour 6 liens ; 4 liens depuis D34) ----- */
   @media (min-width: 80em) {
     .menu-toggle,
     .site-nav__top,
