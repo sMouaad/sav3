@@ -8,7 +8,7 @@ import akramAmezile from '../assets/photos/equipe/akram-amezile.jpg';
 
 /**
  * Photos de l'équipe (page À propos, décision D24). Fournies par le client le 24/11/2026
- * (PNG d'origine dans src/assets/photos/Employes/, convertis en JPEG qualité 88).
+ * (PNG d'origine fournis par le client, convertis en JPEG qualité 88 ; originaux supprimés le 28/11/2026).
  * Noms des personnes fournis par le client le 24/11/2026 (noms des fichiers PNG).
  *
  * Les noms, postes et textes alternatifs sont dans `about.team.members` (src/i18n/fr.ts et en.ts),

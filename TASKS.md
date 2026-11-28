@@ -44,7 +44,7 @@ Dépend de : Lot 1 · Décisions liées : D6, D7, D12, D13, D14
       AVIF servi : 10 à 41 Ko (bureau), 24 à 72 Ko (mobile 2x) ; repli JPEG ≤ 308 Ko (navigateurs sans AVIF ni WebP seulement)
 
 - [ ] Photos des 6 prestations Industriel (lavage mécanique, dégraissage, quais de chargement, dépoussiérage, espaces du personnel, après travaux) : à fournir par le client (D21)
-- [ ] Supprimer les dossiers PNG d'origine dans `src/assets/photos/` (Commercial et institutionnel, industriel, nettoyage spécialisé, Résidentiel), remplacés par `src/assets/photos/services/` (D21)
+- [x] Supprimer les dossiers PNG d'origine dans `src/assets/photos/` (Commercial et institutionnel, industriel, nettoyage spécialisé, Résidentiel), remplacés par `src/assets/photos/services/` (D21)
 
 ## Lot 3 — Contenu et référencement local  `[!]`  → `/lot-3`
 Dépend de : Lot 2 · Bloqué par : D1 (nom), D5 (coordonnées)
@@ -109,7 +109,7 @@ Dépend de : rien · Décisions liées : D22, D23, D24, D25
 - [x] Vérifier : `check` et `build` OK, captures 1440/390 px FR et EN, 0 débordement de 360 à 1440 px, 0 erreur console, focus clavier visible sur la tuile Carrières
 - [x] Noms des 5 autres membres (fournis par le client dans les noms des PNG, 24/11/2026) : Louiné Marck Rolens, Said Zouak, Abigail Bercy, Birame N'diaye, Akram Amezile. JPEG renommés d'après chaque personne, nom affiché sous chaque portrait, `imageAlt` FR/EN mis à jour
 - [ ] Postes des 5 autres membres (`role` vide dans `about.team.members`) et orthographe exacte des noms à confirmer (D25)
-- [ ] Supprimer `src/assets/photos/Employes/` (PNG d'origine non publiés, remplacés par `src/assets/photos/equipe/`)
+- [x] Supprimer `src/assets/photos/Employes/` (PNG d'origine non publiés, remplacés par `src/assets/photos/equipe/`)
 
 ## Lot 9 — Service de peinture  `[x]`  (reste en attente du client : D26, D27 ; bloquant avant mise en ligne : D29)
 Décisions liées : D26, D27, D28, D29
@@ -139,7 +139,7 @@ Décisions liées : D30, D31
 - [x] En-tête : 6 liens avec « Entretien ménager » → menu en ligne dès 1280 px (burger en dessous), liens resserrés, en-tête élargi à 90rem dès 1440 px pour garder le téléphone (D5)
 - [x] Vérifier : `check` et `build` OK, 0 erreur console, aucun débordement de 360 à 1920 px (10 pages, 12 largeurs), slogan sans coupure de ligne de 360 à 1440 px, captures 1440/768/390/360 px
 - [ ] Photo de peinture : accord du client sur le logo et le texte peints sur le mur (D30)
-- [ ] Supprimer `src/assets/photos/pienture.png` (source PNG, remplacée par `peinture/hero-peinture.jpg`)
+- [x] Supprimer `src/assets/photos/pienture.png` (source PNG, remplacée par `peinture/hero-peinture.jpg`)
 
 ## Lot 11 — Hero de l'accueil « peinture + entretien », page « Notre méthode », menu  `[x]`  (reste en attente du client : D32)
 Décisions liées : D10, D19, D32
@@ -161,7 +161,7 @@ Décisions liées : D33, D34, D35 (remplacent en partie D32 et le lot 11)
 - [x] Nouvelle photo du peintre (D35) : source 2560 px, servie jusqu'à 1600 px ; fichiers servis ≤ 148 Ko
 - [x] Vérifier : `check` et `build` OK, aucun débordement de 360 à 1920 px, captures 1440/1024/768/390/360 px et survol
 - [ ] Accord du client sur la photo du peintre (aspect généré, « SAV3group » sur la salopette, D35) ; EN du hero à relire au lot 5
-- [ ] Supprimer les sources non publiées : `piture+entrien.jpg` (montage du lot 11, plus utilisé) et `pienture.png`
+- [x] Supprimer les sources non publiées : `piture+entrien.jpg` (montage du lot 11, plus utilisé) et `pienture.png`
 
 ## Lot 6 — Vérification finale et mise en ligne  `[ ]`  → `/lot-6`
 Dépend de : tous les lots
