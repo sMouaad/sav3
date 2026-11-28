@@ -1,0 +1,13 @@
+// Configuration Cloudflare Workers (Workers Builds) — site statique Astro.
+// - Production (branche main) : `npx wrangler deploy`.
+// - Aperçus (autres branches, ex. dev) : `npx wrangler preview`, qui exige le bloc `previews`.
+// `name` doit rester identique au nom du Worker dans le tableau de bord Cloudflare.
+{
+  "name": "sav3",
+  "compatibility_date": "2026-11-28",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  },
+  "previews": {}
+}
