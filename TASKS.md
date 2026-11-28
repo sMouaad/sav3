@@ -111,6 +111,58 @@ Dépend de : rien · Décisions liées : D22, D23, D24, D25
 - [ ] Postes des 5 autres membres (`role` vide dans `about.team.members`) et orthographe exacte des noms à confirmer (D25)
 - [ ] Supprimer `src/assets/photos/Employes/` (PNG d'origine non publiés, remplacés par `src/assets/photos/equipe/`)
 
+## Lot 9 — Service de peinture  `[x]`  (reste en attente du client : D26, D27 ; bloquant avant mise en ligne : D29)
+Décisions liées : D26, D27, D28, D29
+- [x] Page unique `/peinture/` (EN `/en/painting/`) : vue `src/views/PaintingPage.astro` + 2 routes. Hero (H1 « Peinture résidentielle et commerciale à Ottawa–Gatineau »,
+      bandeau « Peinture + Nettoyage final inclus · Un seul intervenant »), « Ce que nous peignons » (6 lieux), préparation et protection,
+      méthode (composant `Method` rendu paramétrable), galerie « Réalisations » (6 emplacements « Photo à venir », `src/config/painting-gallery.ts`),
+      FAQ peinture (5 questions, composant `Faq` rendu paramétrable), bandeau d'appel à l'action
+- [x] SEO : title, description, canonical, hreflang, Open Graph (image du site), JSON-LD `Service` (fournisseur `#organization`), `FAQPage`, `BreadcrumbList` ; page ajoutée au sitemap
+- [x] Menu (bureau et mobile) et pied de page : lien « Peinture » / « Painting ». Les 6 liens tiennent sur une ligne dès 1200 px
+- [x] Accueil : carte « Peinture » en bandeau pleine largeur sous la mosaïque (sans photo pour l'instant, D27) ; question « Faites-vous aussi la peinture ? » avec lien vers /peinture/ (JSON-LD FAQPage à jour)
+- [x] JSON-LD de l'organisation : `@type` [`CleaningService`, `HousePainter`] et `hasOfferCatalog` (Commercial et institutionnel, Résidentiel, Industriel, Peinture), sans prix
+- [x] Formulaire de soumission : service « Peinture » ; si choisi, groupe « Votre projet de peinture » à l'étape 2 (intérieur/extérieur, type de lieu, surface ou nombre de pièces, invitation à envoyer les photos par courriel). Facultatif ; masqué et désactivé sinon ; visible avec consigne sans JavaScript
+- [x] Vérifier : `check` et `build` OK, 0 erreur console, aucun débordement de 360 à 1440 px (9 pages, 8 largeurs, groupe peinture ouvert compris), captures 1440/390 px
+- [x] Documentation : hébergement Cloudflare Workers (CLAUDE.md, README, astro.config.mjs)
+- [ ] Textes peinture à valider par le client (D26) ; EN à relire au lot 5
+- [ ] Photos : carte de l'accueil (`paintingPhoto`) et réalisations (D27)
+- [ ] Rebrancher les formulaires sur un service compatible avec Cloudflare (D29), puis mettre à jour la CSP et la politique de confidentialité
+
+## Lot 10 — Heros photo, slogan peinture, « Entretien ménager »  `[x]`  (reste en attente du client : D30)
+Décisions liées : D30, D31
+- [x] `PageHero` : option photo de fond (`<Picture>` AVIF/WebP, `fetchpriority="high"`, `loading="eager"`, voile marine, texte d'un côté en version bureau). Sans photo, rendu inchangé ; sur-titre devenu facultatif ; titre possible en plusieurs lignes
+- [x] Page Peinture : photo `peinture/hero-peinture.jpg` (convertie du PNG fourni, 146 Ko ; fichiers servis 22 à 100 Ko), texte à droite sur le mur ; sur-titre et ancien H1 retirés ;
+      H1 = slogan « On peint. On nettoie. Vous profitez. » (EN « We paint. We clean. You enjoy. ») ; sceau hexagonal or « Peinture + nettoyage final inclus · Un seul intervenant » posé comme un tampon (animation unique, coupée avec `prefers-reduced-motion`). Mots-clés gardés dans le title, la description et le JSON-LD (`serviceName`)
+- [x] Page Entretien ménager : photo `services/commercial/commerces-bureaux.jpg` en fond du hero, texte à gauche
+- [x] « Services » → « Entretien ménager » (EN « Cleaning ») : menu, fil d'Ariane, sur-titre et title de la page, boutons « Découvrir l'entretien ménager » (accueil, page Merci). Colonne du pied de page : « Services » gardé (D31)
+- [x] Adresse `/services/` → `/entretien-menager/` (EN `/en/services/` → `/en/cleaning/`), redirections 301 dans `public/_redirects`
+- [x] En-tête : 6 liens avec « Entretien ménager » → menu en ligne dès 1280 px (burger en dessous), liens resserrés, en-tête élargi à 90rem dès 1440 px pour garder le téléphone (D5)
+- [x] Vérifier : `check` et `build` OK, 0 erreur console, aucun débordement de 360 à 1920 px (10 pages, 12 largeurs), slogan sans coupure de ligne de 360 à 1440 px, captures 1440/768/390/360 px
+- [ ] Photo de peinture : accord du client sur le logo et le texte peints sur le mur (D30)
+- [ ] Supprimer `src/assets/photos/pienture.png` (source PNG, remplacée par `peinture/hero-peinture.jpg`)
+
+## Lot 11 — Hero de l'accueil « peinture + entretien », page « Notre méthode », menu  `[x]`  (reste en attente du client : D32)
+Décisions liées : D10, D19, D32
+- [x] Hero de l'accueil : photo `piture+entrien.jpg` (montage peintre / préposée, 1376 × 768), **sans voile bleu** sur la photo. Texte dans un encadré marine (bureau : en bas à gauche, flou d'arrière-plan ; mobile et tablette : sous la photo, sur fond marine). Fichiers servis : 18 à 131 Ko
+- [x] Deux boutons « Peinture » et « Entretien ménager », chacun posé sur sa moitié de la photo (pastille hexagonale or / bleue, flèche). Survol ou focus : le bouton passe en marine, et l'autre moitié de la photo s'assombrit. Animations coupées avec `prefers-reduced-motion`. Bouton « Découvrir l'entretien ménager » retiré du hero (doublon)
+- [x] Titre du hero sur 2 lignes en version bureau (4 lignes en mobile)
+- [x] Section « Notre méthode » retirée de l'accueil et de la page Peinture (brouillon `painting.method` supprimé). Nouvelle page `/notre-methode/` (EN `/en/our-approach/`) avec la méthode générale (`home.method`), liée depuis le menu et le pied de page
+- [x] Menu : « Entretien ménager » et « Peinture » en boutons bleu foncé, texte blanc (bureau et menu mobile), liseré or sur la page en cours. Boutons « Soumission gratuite » / « Demander une soumission » de l'en-tête et du menu mobile passés en or
+- [x] Vérifier : `check` et `build` OK, 0 erreur console, aucun débordement de 360 à 1920 px (10 pages, 10 largeurs), menu sur une ligne dès 1280 px, captures 1440/1024/768/390/360 px et survol
+- [ ] Photo du hero : version plus grande (≥ 2560 px) pour la netteté en plein écran Retina ; accord du client sur l'image (D32)
+
+## Lot 12 — Hero de l'accueil d'après la maquette, menu allégé  `[x]`  (reste en attente du client : D35)
+Décisions liées : D33, D34, D35 (remplacent en partie D32 et le lot 11)
+- [x] Hero refait d'après la maquette « navigation + hero » (D33) : deux photos séparées par une diagonale blanche (peintre `peinture/hero-accueil-peinture.jpg` à gauche, préposée `nettoyage-bureaux.jpg` à droite), texte centré sur un dégradé marine, deux cartes métiers avec sous-titre. Le hero ne passe plus sous l'en-tête
+- [x] Textes de la maquette validés par le client : sur-titre, titre « Des espaces impeccables, du plancher aux murs. », phrase d'accroche, bouton « Appeler l'équipe »
+- [x] Voile marine allégé (75 % sous le texte, D34) ; contraste AA vérifié sur le pire cas (mur blanc)
+- [x] « Entretien ménager » et « Peinture » retirés du menu (D34) ; carte « Peinture » sous la mosaïque retirée (D34)
+- [x] « Pourquoi choisir SAV3GROUP ? » : 9ᵉ raison « Des préposés formés aux méthodes d'entretien professionnel » ; +20 ans « pour certains membres de notre équipe »
+- [x] Nouvelle photo du peintre (D35) : source 2560 px, servie jusqu'à 1600 px ; fichiers servis ≤ 148 Ko
+- [x] Vérifier : `check` et `build` OK, aucun débordement de 360 à 1920 px, captures 1440/1024/768/390/360 px et survol
+- [ ] Accord du client sur la photo du peintre (aspect généré, « SAV3group » sur la salopette, D35) ; EN du hero à relire au lot 5
+- [ ] Supprimer les sources non publiées : `piture+entrien.jpg` (montage du lot 11, plus utilisé) et `pienture.png`
+
 ## Lot 6 — Vérification finale et mise en ligne  `[ ]`  → `/lot-6`
 Dépend de : tous les lots
 - [ ] Corriger le débordement horizontal de l'en-tête (`.site-header__actions`) : +13 px à 360 px, +20 px à 1024 px. Constaté au lot 1, antérieur au lot 1 (en-tête non modifié)

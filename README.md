@@ -7,7 +7,7 @@ Il est généré en pages HTML statiques, presque sans JavaScript, et hébergé 
 
 | | |
 |---|---|
-| Pages | Accueil, Services, Demande de soumission (formulaire en 3 étapes), Carrières, Confidentialité, Merci, 404 — en FR et en EN |
+| Pages | Accueil, Entretien ménager, Peinture, Demande de soumission (formulaire en 3 étapes), À propos, Carrières, Confidentialité, Merci, 404 — en FR et en EN |
 | Performance (Lighthouse mobile) | 99 · Accessibilité 100 · Bonnes pratiques 100 · SEO 100 |
 | Accessibilité | WCAG 2.2 AA : 0 violation axe-core sur toutes les pages, 6 largeurs d'écran testées (360 → 1440 px) |
 | Vie privée | Aucun service tiers : polices, images et scripts servis par le site lui-même ; aucun témoin (cookie) |
@@ -40,6 +40,7 @@ En local, les formulaires valident les champs mais **n'envoient rien** (un messa
 | Textes en anglais | `src/i18n/en.ts` (doit avoir exactement la même structure que `fr.ts` — vérifié par TypeScript) |
 | Adresses des pages (FR/EN) | `src/i18n/routes.ts` |
 | Photos | `src/assets/photos/` (optimisées automatiquement en AVIF/WebP au build) |
+| Photos « Réalisations » de la page Peinture | `src/config/painting-gallery.ts` (mode d'emploi en tête du fichier) |
 | Logo vectoriel, favicon, image de partage | `public/brand/`, `public/favicon.svg`, `public/og-image-fr.jpg`, `public/og-image-en.jpg` |
 | Couleurs, typographie, espacements | `src/styles/global.css` (variables CSS en tête de fichier) |
 | En-têtes de sécurité, redirections | `public/_headers`, `public/_redirects` |
@@ -84,11 +85,12 @@ Deux formulaires, **partagés par les versions française et anglaise** :
 
 | Nom Netlify | Page FR | Page EN | Champs |
 |---|---|---|---|
-| `soumission` | `/soumission/` | `/en/quote/` | type_batiment, service, ville, superficie, frequence, visite, details, nom, entreprise, courriel, telephone, contact_prefere, consentement, langue |
+| `soumission` | `/soumission/` | `/en/quote/` | type_batiment, service, peinture_zone[], peinture_lieu, peinture_surface, ville, superficie, frequence, visite, details, nom, entreprise, courriel, telephone, contact_prefere, consentement, langue |
 | `candidature` | `/carrieres/` | `/en/careers/` | nom, telephone, courriel, ville, experience, disponibilite[], message, consentement, langue |
 
 - Les **valeurs transmises sont toujours en français**, quelle que soit la langue du visiteur ; le champ `langue` (`fr`/`en`) indique dans quelle langue répondre.
 - Protection anti-pourriel : champ piège (honeypot) `bot-field`.
+- Champs `peinture_*` : affichés seulement si le service « Peinture » est choisi (sinon désactivés, donc non envoyés). Sans JavaScript, ils restent visibles avec une consigne. Pas d'envoi de fichier : le formulaire invite à envoyer les photos par courriel (D28).
 - Avec JavaScript : validation avec messages dans la langue de la page, formulaire en étapes, envoi en arrière-plan, puis redirection vers `/merci/` ou `/en/thank-you/`.
 - Sans JavaScript : le formulaire reste complet et fonctionne avec la validation native du navigateur.
 

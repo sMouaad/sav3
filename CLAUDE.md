@@ -34,12 +34,13 @@ src/
   layouts/BaseLayout    <head> : SEO, hreflang, Open Graph, JSON-LD
   components/           Header (navbar + menu mobile popover), Footer, Logo, Icon, PageHero, CtaBand…
     home/               sections de l'accueil : Hero, ServicesOverview, Sectors,
-                        Method, WhyUs, PartnerLogos, Faq
-    forms/              champs et formulaires Netlify
+                        WhyUs, PartnerLogos, Faq ; Method (utilisé seulement par la page « Notre méthode »)
+    forms/              champs et formulaires (codés pour Netlify Forms, voir D29)
+  config/painting-gallery.ts  photos de la galerie « Réalisations » de /peinture/ (null = emplacement « Photo à venir »)
   views/                une vue par type de page, partagée FR/EN
   pages/                routes : FR à la racine, EN dans pages/en/
   scripts/              nav.ts (menu), forms.ts (validation/envoi)
-  lib/seo.ts            JSON-LD (CleaningService, WebSite, FAQPage, BreadcrumbList)
+  lib/seo.ts            JSON-LD (CleaningService + HousePainter avec catalogue, Service, WebSite, FAQPage, BreadcrumbList)
   assets/photos/        photos sources (passent par <Picture>)
 public/                 copié tel quel : logo SVG, favicons, images OG, _headers, _redirects
 legacy/                 ancienne version HTML, non publiée, pour référence seulement
@@ -47,7 +48,7 @@ legacy/                 ancienne version HTML, non publiée, pour référence se
                         web-performance-optimization, skill-creator)
 ```
 
-Pages (FR / EN) : accueil, services, soumission/quote, carrières/careers, confidentialité/privacy, merci/thank-you, 404.
+Pages (FR / EN) : accueil, entretien-menager/cleaning (ancienne adresse /services/, redirigée en 301), peinture/painting, notre-methode/our-approach, soumission/quote, à propos/about, carrières/careers, confidentialité/privacy, merci/thank-you, 404.
 
 ## Règles du projet
 
@@ -63,9 +64,11 @@ Pages (FR / EN) : accueil, services, soumission/quote, carrières/careers, confi
 - Chaque texte alternatif (`imageAlt`) doit décrire la photo réellement affichée.
 
 ### Services
-- Il y a trois services : **Commercial et institutionnel**, **Résidentiel** et **Industriel**.
+- Le libellé de la page est **« Entretien ménager »** (EN « Cleaning »), plus « Services » (28/11/2026). La clé de route reste `services`. Seule la colonne du pied de page garde le titre « Services » (elle contient aussi la peinture).
+- **Entretien ménager** et **Peinture** ne sont **pas** dans le menu de l'en-tête (retirés le 28/11/2026, D34) : on y accède par les deux cartes métiers du hero de l'accueil et par le pied de page.
+- Il y a trois catégories d'entretien : **Commercial et institutionnel**, **Résidentiel** et **Industriel**.
 - Chaque carte de service affiche **une photo en fond**, avec **un dégradé par-dessus** pour que le texte reste lisible (contraste WCAG AA).
-- Actuellement, la 3ᵉ catégorie s'appelle encore « Nettoyage spécialisé » (clé `specialized`) et les cartes n'ont pas de photo. Le passage à « Industriel » se fait avec les textes et photos fournis par le client.
+- La **peinture** (lot 9) n'est pas une 4ᵉ catégorie d'entretien : elle a sa propre page `/peinture/` (`painting` dans fr.ts/en.ts), une carte métier dans le hero de l'accueil et un lien dans le pied de page (la carte en bandeau sous la mosaïque a été retirée le 28/11/2026, D34). Ne pas l'ajouter à `categories`.
 
 ### Images
 - **Hero** : AVIF + WebP avec `srcset`/`sizes`, `fetchpriority="high"`, **jamais de lazy-loading** (`loading="eager"`), `width`/`height` fixés, **moins de 200 Ko** pour chaque fichier servi (y compris le format de repli). Les `sizes` doivent refléter la taille réellement affichée, recadrage `object-fit: cover` compris.
