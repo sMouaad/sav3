@@ -58,7 +58,7 @@ const phone = site.contact.phone;
             </a>
           )
         }
-        <a class="btn btn--block btn--lg" href={path('quote', lang)}>
+        <a class="btn btn--accent btn--block btn--lg" href={path('quote', lang)}>
           {t.common.requestQuote}
           <Icon name="arrowRight" />
         </a>
@@ -79,7 +79,7 @@ const phone = site.contact.phone;
         <span>{t.common.lang.short}</span>
         <span class="visually-hidden"> – {t.common.lang.aria}</span>
       </a>
-      <a class="btn site-header__cta" href={path('quote', lang)} aria-current={routeKey === 'quote' ? 'page' : undefined}>
+      <a class="btn btn--accent site-header__cta" href={path('quote', lang)} aria-current={routeKey === 'quote' ? 'page' : undefined}>
         {t.common.quoteCta}
         <Icon name="arrowRight" />
       </a>
@@ -219,7 +219,7 @@ const phone = site.contact.phone;
     transform: none;
   }
   /* Repli sans API Popover (voir scripts/nav.ts) */
-  @media (max-width: 74.99em) {
+  @media (max-width: 79.99em) {
     .site-nav:not([popover]):not(.is-open) {
       display: none;
     }
@@ -304,8 +304,8 @@ const phone = site.contact.phone;
     }
   }
 
-  /* ----- Bureau : navigation en ligne (elle ne tient pas sur une ligne sous 1200 px) ----- */
-  @media (min-width: 75em) {
+  /* ----- Bureau : navigation en ligne (6 liens dont « Entretien ménager » : elle ne tient pas sur une ligne sous 1280 px) ----- */
+  @media (min-width: 80em) {
     .menu-toggle,
     .site-nav__top,
     .site-nav__extra {
@@ -326,11 +326,11 @@ const phone = site.contact.phone;
     }
     .site-nav__list {
       display: flex;
-      gap: 0.25rem;
+      gap: 0.125rem;
     }
     .site-nav__list a {
       position: relative;
-      padding: 0.55rem 0.8rem;
+      padding: 0.55rem 0.65rem;
       border: 0;
       border-radius: 999px;
       color: var(--navy-900);
@@ -354,7 +354,12 @@ const phone = site.contact.phone;
       margin-left: 0.5rem;
     }
   }
-  @media (min-width: 88em) {
+  /* Téléphone dans l'en-tête dès 1440 px (D5). Pour lui faire de la place, l'en-tête s'élargit
+     au-delà du conteneur des pages (76rem) : jusqu'à 90rem, toujours avec les marges latérales. */
+  @media (min-width: 90em) {
+    .site-header__inner {
+      width: min(90rem, 100% - 2 * var(--gutter));
+    }
     .site-header__phone {
       display: inline-flex;
     }
