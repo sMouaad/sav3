@@ -39,6 +39,7 @@ export const en: Dictionary = {
     services: 'Cleaning',
     sectors: 'Sectors',
     method: 'Our approach',
+    painting: 'Painting',
     about: 'About',
     careers: 'Careers',
   },
@@ -215,6 +216,12 @@ export const en: Dictionary = {
       intro: 'Here are answers to the questions we hear most often before a quote request.',
       items: [
         { q: 'Do you offer both commercial and residential services?', a: 'Yes. We look at the needs of businesses, property managers and homeowners across the Ottawa–Gatineau region.' },
+        /** DRAFT (lot 9, D26), to be reviewed in lot 5. */
+        {
+          q: 'Do you also offer painting?',
+          a: 'Yes. We paint houses, apartments, condo common areas, offices and stores, and final cleaning is included.',
+          link: { label: 'Discover our painting service', route: 'painting' },
+        },
         { q: 'Which areas do you serve?', a: 'Ottawa, Gatineau and their surrounding areas, in Quebec and Ontario. Let us know your city in the quote request.' },
         { q: 'Can I book regular or one-time cleaning?', a: 'Yes. Cleaning can be daily, weekly, monthly or one-time, depending on your needs and confirmed availability.' },
         { q: 'Do you do post-construction cleaning?', a: 'We assess post-construction cleaning projects, including dust, surfaces, accessible glass and floors. The quote sets out the scope of work.' },
@@ -251,6 +258,69 @@ export const en: Dictionary = {
   methodPage: {
     title: 'Our Approach | Cleaning Services in Ottawa–Gatineau | SAV3GROUP',
     description: 'Our approach: site visit and needs assessment, custom cleaning plan, execution and supervision, inspection and continuous improvement. Ottawa, Gatineau and their surrounding areas.',
+  },
+
+  /** Painting page (/en/painting/, lot 9). DRAFT based on the brief, to be approved by the client (D26) and reviewed in lot 5. */
+  painting: {
+    title: 'Residential and Commercial Painting in Ottawa–Gatineau | SAV3GROUP',
+    description: 'Painting for houses, apartments, condo common areas, offices and stores in Ottawa and Gatineau, with final cleaning included. Request a free quote.',
+    serviceName: 'Residential and commercial painting in Ottawa–Gatineau',
+    serviceType: 'Residential and commercial painting',
+    slogan: ['We paint.', 'We clean.', 'You enjoy.'],
+    imageAlt: 'Painter in white SAV3GROUP overalls rolling blue paint onto a wall, next to a stepladder, a paint tray and a paint can',
+    lead: 'We paint your rooms, units and premises, then clean up the space. You deal with one company from start to finish.',
+    seal: {
+      lines: ['Painting', '+ final cleaning included'],
+      result: 'One single contractor',
+    },
+    places: {
+      title: ['What we paint'],
+      intro: 'For homeowners, landlords, property managers and businesses.',
+      items: [
+        { icon: 'house', title: 'Houses' },
+        { icon: 'key', title: 'Apartments and units' },
+        { icon: 'buildings', title: 'Condo common areas' },
+        { icon: 'store', title: 'Offices and stores' },
+        { icon: 'clipboard', title: 'Turnovers between tenants' },
+        { icon: 'truck', title: 'After a renovation or a move' },
+      ],
+    },
+    prep: {
+      title: ['Protected while we work,', 'clean when we leave.'],
+      text: 'Before painting, we protect what needs protecting. Once the painting is done, the same team handles the final cleaning, so you don’t need to hire anyone else.',
+      points: [
+        'Floors and furniture protected',
+        'Surfaces not being painted masked off',
+        'Surface preparation based on their condition, confirmed during the assessment',
+        'Final cleaning of the space, included',
+      ],
+    },
+    gallery: {
+      title: ['Our work'],
+      intro: 'A few of our painting projects.',
+      introEmpty: 'Photos of our painting projects will be posted here soon.',
+      placeholder: 'Photo coming soon',
+      items: [
+        { photo: 'realisation-1', imageAlt: '' },
+        { photo: 'realisation-2', imageAlt: '' },
+        { photo: 'realisation-3', imageAlt: '' },
+        { photo: 'realisation-4', imageAlt: '' },
+        { photo: 'realisation-5', imageAlt: '' },
+        { photo: 'realisation-6', imageAlt: '' },
+      ],
+    },
+    faq: {
+      eyebrow: 'Frequently asked questions',
+      title: ['Questions', 'about painting'],
+      intro: 'Answers to the most common questions before requesting a painting quote.',
+      items: [
+        { q: 'Is cleaning included after the painting work?', a: 'Yes. Final cleaning is part of our painting work: the same team paints, then cleans the space.' },
+        { q: 'What types of spaces do you paint?', a: 'Houses, apartments and units, condo common areas, offices and stores.' },
+        { q: 'Do you work between tenants or after a move?', a: 'Yes. We handle unit turnovers between tenants, as well as painting after a renovation or a move. Let us know about any constraints in your quote request.' },
+        { q: 'How do you protect the space during the work?', a: 'Floors and furniture are protected and surfaces that are not being painted are masked off before the work begins. The preparation needed is confirmed during the assessment.' },
+        { q: 'How do I get a painting quote?', a: 'Choose “Painting” in the quote form and tell us the type of space, whether it is interior or exterior, and the approximate area or number of rooms. You can then send us photos by email.' },
+      ],
+    },
   },
 
   forms: {

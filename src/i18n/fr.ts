@@ -39,6 +39,7 @@ export const fr = {
     services: 'Entretien ménager',
     sectors: 'Secteurs',
     method: 'Notre méthode',
+    painting: 'Peinture',
     about: 'À propos',
     careers: 'Carrières',
   },
@@ -226,6 +227,12 @@ export const fr = {
       intro: 'Voici les réponses aux questions les plus courantes avant de demander une soumission.',
       items: [
         { q: 'Offrez-vous des services commerciaux et résidentiels ?', a: "Oui. Nous étudions les besoins des entreprises, des gestionnaires d'immeubles et des particuliers dans la région d'Ottawa–Gatineau." },
+        /** BROUILLON (lot 9, D26) : à valider par le client. */
+        {
+          q: 'Faites-vous aussi la peinture ?',
+          a: "Oui. Nous peignons maisons, logements, espaces communs de copropriétés, bureaux et commerces, et le nettoyage final est inclus.",
+          link: { label: 'Découvrir notre service de peinture', route: 'painting' },
+        },
         { q: 'Quelles régions desservez-vous ?', a: 'Ottawa, Gatineau et leurs régions environnantes, au Québec et en Ontario. Indiquez votre ville dans la demande de soumission.' },
         { q: 'Peut-on réserver des nettoyages réguliers ou ponctuels ?', a: 'Oui. La fréquence peut être quotidienne, hebdomadaire, mensuelle ou ponctuelle selon vos besoins et les disponibilités confirmées.' },
         { q: 'Faites-vous le nettoyage après construction ?', a: "Nous évaluons les projets de nettoyage après travaux, y compris la poussière, les surfaces, les vitrages accessibles et les planchers. La soumission précise l'étendue des tâches." },
@@ -263,6 +270,79 @@ export const fr = {
   methodPage: {
     title: 'Notre méthode | Entretien ménager à Ottawa–Gatineau | SAV3GROUP',
     description: "Notre méthode : visite et compréhension des besoins, plan de nettoyage personnalisé, exécution et supervision, inspection et amélioration continue. Ottawa, Gatineau et leurs régions environnantes.",
+  },
+
+  /**
+   * Page Peinture (/peinture/, lot 9).
+   * BROUILLON rédigé à partir du brief, à valider par le client (D26) : aucun prix, délai, licence,
+   * année d'expérience ni produit n'est mentionné. L'extérieur n'est pas annoncé (seul le formulaire le propose).
+   * `gallery.items[].photo` : clé de src/config/painting-gallery.ts ; `imageAlt` décrit la photo (D27).
+   */
+  painting: {
+    title: 'Peinture résidentielle et commerciale à Ottawa–Gatineau | SAV3GROUP',
+    description: 'Peinture de maisons, logements, espaces communs de copropriétés, bureaux et commerces à Ottawa et Gatineau, avec le nettoyage final inclus. Demandez une soumission gratuite.',
+    /** Données structurées (Service) : nom et type du service, avec les mots-clés (le H1 est un slogan). */
+    serviceName: 'Peinture résidentielle et commerciale à Ottawa–Gatineau',
+    serviceType: 'Peinture résidentielle et commerciale',
+    /** H1 : slogan choisi le 28/11/2026, une phrase par ligne. */
+    slogan: ['On peint.', 'On nettoie.', 'Vous profitez.'],
+    /** Photo de fond du hero (src/assets/photos/peinture/hero-peinture.jpg, fournie par le client le 28/11/2026). */
+    imageAlt: "Peintre en salopette blanche SAV3GROUP qui peint un mur en bleu au rouleau, à côté d'un escabeau, d'un bac et d'un pot de peinture",
+    lead: "Nous peignons vos pièces, vos logements et vos locaux, puis nous nettoyons les lieux. Vous traitez avec une seule entreprise, du début à la fin des travaux.",
+    /** Sceau hexagonal posé sur la photo du hero : l'argument principal. */
+    seal: {
+      lines: ['Peinture', '+ nettoyage final inclus'],
+      result: 'Un seul intervenant',
+    },
+    places: {
+      title: ['Ce que nous peignons'],
+      intro: "Pour les particuliers, les propriétaires, les gestionnaires d'immeubles et les entreprises.",
+      items: [
+        { icon: 'house', title: 'Maisons' },
+        { icon: 'key', title: 'Logements et appartements' },
+        { icon: 'buildings', title: 'Espaces communs de copropriétés' },
+        { icon: 'store', title: 'Bureaux et commerces' },
+        { icon: 'clipboard', title: 'Remise en état entre locataires' },
+        { icon: 'truck', title: 'Après une rénovation ou un déménagement' },
+      ],
+    },
+    prep: {
+      title: ['Des lieux protégés,', 'puis remis au propre.'],
+      text: "Avant de peindre, nous protégeons ce qui doit l'être. Une fois la peinture terminée, la même équipe fait le nettoyage final : vous n'avez pas à faire appel à une autre entreprise.",
+      points: [
+        'Protection des planchers et du mobilier',
+        'Masquage des surfaces qui ne sont pas à peindre',
+        "Préparation des surfaces selon leur état, confirmée lors de l'évaluation",
+        'Nettoyage final des lieux, inclus',
+      ],
+    },
+    gallery: {
+      title: ['Réalisations'],
+      intro: 'Quelques-uns de nos projets de peinture.',
+      /** Affiché tant qu'aucune photo n'est fournie (D27). */
+      introEmpty: 'Les photos de nos projets de peinture seront publiées ici prochainement.',
+      placeholder: 'Photo à venir',
+      items: [
+        { photo: 'realisation-1', imageAlt: '' },
+        { photo: 'realisation-2', imageAlt: '' },
+        { photo: 'realisation-3', imageAlt: '' },
+        { photo: 'realisation-4', imageAlt: '' },
+        { photo: 'realisation-5', imageAlt: '' },
+        { photo: 'realisation-6', imageAlt: '' },
+      ],
+    },
+    faq: {
+      eyebrow: 'Questions fréquentes',
+      title: ['Vos questions', 'sur la peinture'],
+      intro: 'Les réponses aux questions les plus courantes avant de demander une soumission de peinture.',
+      items: [
+        { q: 'Le nettoyage est-il inclus après les travaux de peinture ?', a: "Oui. Le nettoyage final fait partie de nos travaux de peinture : la même équipe peint, puis nettoie les lieux." },
+        { q: 'Quels types de lieux peignez-vous ?', a: "Des maisons, des logements et appartements, des espaces communs de copropriétés, des bureaux et des commerces." },
+        { q: 'Intervenez-vous entre deux locataires ou après un déménagement ?', a: "Oui. Nous faisons la remise en état des logements entre deux locataires, ainsi que la peinture après une rénovation ou un déménagement. Précisez vos contraintes dans la demande de soumission." },
+        { q: 'Comment protégez-vous les lieux pendant les travaux ?', a: "Les planchers et le mobilier sont protégés et les surfaces qui ne sont pas à peindre sont masquées avant les travaux. La préparation nécessaire est confirmée lors de l'évaluation." },
+        { q: 'Comment obtenir une soumission de peinture ?', a: "Choisissez « Peinture » dans le formulaire de soumission et indiquez le type de lieu, s'il s'agit de l'intérieur ou de l'extérieur, et la surface ou le nombre de pièces. Vous pourrez ensuite nous envoyer des photos par courriel." },
+      ],
+    },
   },
 
   forms: {

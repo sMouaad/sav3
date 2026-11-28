@@ -9,8 +9,8 @@ import Faq from '../components/home/Faq.astro';
 import CtaBand from '../components/CtaBand.astro';
 import CareersTeaser from '../components/CareersTeaser.astro';
 import { useT } from '../i18n';
-import type { Lang } from '../i18n/routes';
-import { faqLd, organizationLd, websiteLd } from '../lib/seo';
+import { path, type Lang } from '../i18n/routes';
+import { faqLd, organizationLd, websiteLd, type CatalogService } from '../lib/seo';
 
 interface Props {
   lang: Lang;
@@ -18,7 +18,16 @@ interface Props {
 const { lang } = Astro.props;
 const t = useT(lang);
 const origin = (Astro.site ?? new URL('http://localhost:4321')).origin;
-const jsonLd = [organizationLd(lang, origin, t.home.description), websiteLd(lang, origin), faqLd(t.home.faq.items)];
+/** Catalogue des services (hasOfferCatalog) : les 3 catégories d'entretien, puis la peinture (lot 9). */
+const catalog: CatalogService[] = [
+  ...t.categories.map((cat) => ({ name: cat.name, href: path('services', lang, t.anchors[cat.key as 'commercial' | 'residential' | 'industrial']) })),
+  { name: t.nav.painting, href: path('painting', lang) },
+];
+const jsonLd = [
+  organizationLd(lang, origin, t.home.description, { name: t.footer.servicesTitle, services: catalog }),
+  websiteLd(lang, origin),
+  faqLd(t.home.faq.items),
+];
 ---
 
 <BaseLayout lang={lang} routeKey="home" title={t.home.title} description={t.home.description} jsonLd={jsonLd}>

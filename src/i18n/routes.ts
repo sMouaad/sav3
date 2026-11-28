@@ -10,6 +10,7 @@ export const routes = {
   home: { fr: '/', en: '/en/' },
   /** Entretien ménager (ancienne adresse /services/, redirigée en 301 dans public/_redirects). */
   services: { fr: '/entretien-menager/', en: '/en/cleaning/' },
+  painting: { fr: '/peinture/', en: '/en/painting/' },
   method: { fr: '/notre-methode/', en: '/en/our-approach/' },
   quote: { fr: '/soumission/', en: '/en/quote/' },
   about: { fr: '/a-propos/', en: '/en/about/' },

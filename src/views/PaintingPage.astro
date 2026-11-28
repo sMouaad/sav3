@@ -1,0 +1,382 @@
+---
+import { Picture } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import Faq from '../components/home/Faq.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import { paintingGallery } from '../config/painting-gallery';
+import heroImage from '../assets/photos/peinture/hero-peinture.jpg';
+import { useT } from '../i18n';
+import { path, type Lang } from '../i18n/routes';
+import { faqLd, serviceLd } from '../lib/seo';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+const p = t.painting;
+const origin = (Astro.site ?? new URL('http://localhost:4321')).origin;
+const pageHref = path('painting', lang);
+
+const jsonLd = [
+  serviceLd(origin, { name: p.serviceName, serviceType: p.serviceType, description: p.description, href: pageHref, lang }),
+  faqLd(p.faq.items),
+];
+
+/*
+ * Galerie (D27) : tant qu'aucune photo n'est fournie, tous les emplacements « Photo à venir » s'affichent.
+ * Dès qu'une photo est ajoutée, seuls les emplacements qui ont une photo restent affichés.
+ * Une clé inconnue ou une photo sans `imageAlt` font échouer le build.
+ */
+const slots = p.gallery.items.map((item) => {
+  if (!(item.photo in paintingGallery)) throw new Error(`Photo de réalisation inconnue : « ${item.photo} » (voir src/config/painting-gallery.ts)`);
+  const photo = paintingGallery[item.photo];
+  if (photo && !item.imageAlt.trim()) throw new Error(`Texte alternatif manquant pour « ${item.photo} » (painting.gallery.items, fr.ts/en.ts)`);
+  return { ...item, image: photo };
+});
+const hasPhotos = slots.some((slot) => slot.image);
+const shownSlots = hasPhotos ? slots.filter((slot) => slot.image) : slots;
+
+/*
+ * Tuiles 4:3, photo recadrée en object-fit: cover. Pour une photo 3:2, la largeur affichée vaut
+ * environ 1,125 × la largeur de la tuile. Tuile : ~46vw (2 colonnes, < 60em),
+ * ~30vw (3 colonnes, 60–76em), ~395 px au-delà (conteneur plafonné à 1216 px).
+ */
+const gallerySizes = '(min-width: 76em) 450px, (min-width: 60em) 34vw, 52vw';
+const galleryWidths = [400, 600, 900, 1200];
+---
+
+<BaseLayout lang={lang} routeKey="painting" title={p.title} description={p.description} breadcrumbs={[{ name: t.nav.painting, href: pageHref }]} jsonLd={jsonLd}>
+  <PageHero
+    lang={lang}
+    title={p.slogan}
+    lead={p.lead}
+    crumb={t.nav.painting}
+    image={{ src: heroImage, alt: p.imageAlt, side: 'end', class: 'hero-painting__img' }}
+    class="hero-painting"
+  >
+    {/* Sceau hexagonal (forme du logo) : l'argument principal, posé comme un tampon à côté du slogan. */}
+    <p class="stamp" slot="title-aside">
+      <span class="stamp__icons" aria-hidden="true">
+        <Icon name="paintRoller" size={20} />
+        <Icon name="sparkles" size={20} />
+      </span>
+      {p.seal.lines.map((line) => <span class="stamp__line">{line}</span>)}
+      <strong class="stamp__result">{p.seal.result}</strong>
+    </p>
+    <a class="btn btn--accent btn--lg hero-cta" href={path('quote', lang)}>
+      {t.common.requestQuote}
+      <Icon name="arrowRight" />
+    </a>
+  </PageHero>
+
+  <section class="section" aria-labelledby="places-title">
+    <div class="container">
+      <SectionHeading id="places-title" title={p.places.title} intro={p.places.intro} layout="split" />
+      <ul class="places" role="list">
+        {
+          p.places.items.map((place) => (
+            <li class="place">
+              <span class="hex-badge hex-badge--sm">
+                <Icon name={place.icon} />
+              </span>
+              <h3 class="place__title">{place.title}</h3>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--tint" aria-labelledby="prep-title">
+    <div class="container prep">
+      <div class="prep__copy">
+        <h2 id="prep-title">{p.prep.title[0]}<br /><span class="accent">{p.prep.title[1]}</span></h2>
+        <p>{p.prep.text}</p>
+      </div>
+      <ul class="prep__points" role="list">
+        {
+          p.prep.points.map((point) => (
+            <li>
+              <Icon name="checkCircle" size={22} />
+              <span>{point}</span>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="gallery-title">
+    <div class="container">
+      <SectionHeading id="gallery-title" title={p.gallery.title} intro={hasPhotos ? p.gallery.intro : p.gallery.introEmpty} layout="split" />
+      <ul class="gallery" role="list">
+        {
+          shownSlots.map((slot) => (
+            <li class="gallery__item">
+              {slot.image ? (
+                <Picture
+                  src={slot.image}
+                  alt={slot.imageAlt}
+                  width={Math.min(slot.image.width, 1200)}
+                  widths={galleryWidths.filter((w) => w <= slot.image!.width)}
+                  sizes={gallerySizes}
+                  formats={['avif', 'webp']}
+                  loading="lazy"
+                  decoding="async"
+                  class="gallery__img"
+                />
+              ) : (
+                <div class="gallery__todo" data-todo="D27">
+                  <span class="gallery__todo-label">
+                    <Icon name="image" size={16} />
+                    {p.gallery.placeholder}
+                  </span>
+                </div>
+              )}
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <Faq lang={lang} content={p.faq} id="faq-peinture" />
+
+  <CtaBand lang={lang} />
+</BaseLayout>
+
+<style>
+  /* ---------- Hero ----------
+   * Photo : le peintre est à gauche, le logo peint sur le mur à droite. En version bureau,
+   * le texte se place à droite (sur le mur) ; en mobile, le cadrage garde le peintre au centre.
+   */
+  :global(.hero-painting__img) {
+    object-position: 32% 30%;
+  }
+  .hero-cta {
+    margin-top: 1.75rem;
+  }
+
+  /* ---------- Sceau hexagonal ----------
+   * Hexagone or, liseré marine intérieur (deux hexagones superposés), légèrement incliné comme un tampon.
+   * Mobile : posé en haut à droite de la photo, au-dessus du texte. Dès 48em : à côté du slogan.
+   * Texte marine sur or : contraste ≈ 9:1.
+   */
+  .stamp {
+    position: absolute;
+    top: 1.5rem;
+    right: var(--gutter);
+    z-index: 1;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 0.15rem;
+    flex: none;
+    width: 9rem;
+    height: 10rem;
+    padding: 0 1.15rem;
+    color: var(--navy-950);
+    font-size: 0.75rem;
+    font-weight: 700;
+    line-height: 1.2;
+    text-align: center;
+    rotate: -8deg;
+    filter: drop-shadow(0 14px 22px rgb(0 0 0 / 0.35));
+  }
+  .stamp::before,
+  .stamp::after {
+    content: '';
+    position: absolute;
+    z-index: -1;
+    clip-path: var(--hex);
+  }
+  .stamp::before {
+    inset: 0;
+    background: var(--navy-950);
+  }
+  .stamp::after {
+    inset: 0.3rem;
+    background:
+      radial-gradient(circle at 50% 0%, #f8ca72, transparent 70%),
+      var(--gold-500);
+  }
+  .stamp__icons {
+    display: flex;
+    gap: 0.3rem;
+    margin-bottom: 0.2rem;
+  }
+  .stamp__line {
+    display: block;
+  }
+  .stamp__line:first-of-type {
+    font-size: 1rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+  }
+  .stamp__result {
+    display: block;
+    margin-top: 0.35rem;
+    padding-top: 0.35rem;
+    border-top: 1.5px solid rgb(6 18 43 / 0.45);
+    font-size: 0.8rem;
+    font-weight: 800;
+  }
+  /* Un seul mouvement sur la page : le tampon se pose au chargement. */
+  @media (prefers-reduced-motion: no-preference) {
+    .stamp {
+      animation: stamp 0.55s 0.25s var(--ease) both;
+    }
+  }
+  @keyframes stamp {
+    from {
+      opacity: 0;
+      scale: 1.35;
+      rotate: -18deg;
+    }
+  }
+  @media (min-width: 48em) {
+    .stamp {
+      position: relative;
+      top: auto;
+      right: auto;
+      width: 11rem;
+      height: 12.2rem;
+      padding: 0 1.5rem;
+      font-size: 0.85rem;
+    }
+    .stamp__line:first-of-type {
+      font-size: 1.2rem;
+    }
+    .stamp__result {
+      font-size: 0.92rem;
+    }
+  }
+
+  /* ---------- Ce que nous peignons ---------- */
+  .places {
+    display: grid;
+    column-gap: 2rem;
+  }
+  .place {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.1rem 0;
+    border-top: 1px solid var(--line-strong);
+  }
+  .place__title {
+    font-size: var(--fs-h4);
+    font-weight: 750;
+    line-height: 1.35;
+  }
+  @media (min-width: 36em) {
+    .places {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+  @media (min-width: 60em) {
+    .places {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  /* ---------- Préparation et protection ---------- */
+  .prep {
+    display: grid;
+    gap: 2.5rem;
+  }
+  .prep__copy h2 {
+    font-size: var(--fs-h2);
+  }
+  .prep__copy p {
+    max-width: 34rem;
+    margin-top: 1.25rem;
+    color: var(--muted);
+    font-size: var(--fs-lead);
+  }
+  .prep__points {
+    display: grid;
+    align-content: start;
+  }
+  .prep__points li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.85rem;
+    padding: 1.1rem 0;
+    border-top: 1px solid var(--line-strong);
+    color: var(--ink);
+    font-weight: 650;
+    line-height: 1.45;
+  }
+  .prep__points li:last-child {
+    border-bottom: 1px solid var(--line-strong);
+  }
+  .prep__points :global(svg) {
+    flex: none;
+    margin-top: 0.05rem;
+    color: var(--blue-600);
+  }
+  @media (min-width: 64em) {
+    .prep {
+      grid-template-columns: 1fr 1fr;
+      gap: 5rem;
+      align-items: center;
+    }
+  }
+
+  /* ---------- Réalisations ---------- */
+  .gallery {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.75rem;
+  }
+  .gallery__item {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius);
+    background: var(--surface-3);
+  }
+  .gallery__item :global(picture) {
+    display: contents;
+  }
+  .gallery__item :global(.gallery__img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  /* Emplacement neutre tant que la photo n'est pas fournie (D27), même motif que les cartes de l'accueil */
+  .gallery__todo {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 0.75rem;
+    border: 1.5px dashed var(--line-strong);
+    border-radius: inherit;
+    background: repeating-linear-gradient(135deg, #dfe6ee 0 14px, #e9eef4 14px 28px);
+  }
+  .gallery__todo-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.35rem 0.75rem;
+    border: 1.5px dashed var(--navy-700);
+    border-radius: 999px;
+    background: #fff;
+    color: var(--navy-900);
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    text-align: center;
+  }
+  @media (min-width: 60em) {
+    .gallery {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+  }
+</style>
