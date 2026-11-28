@@ -143,10 +143,18 @@ export const en: Dictionary = {
     title: 'SAV3GROUP | Commercial and Residential Cleaning in Ottawa–Gatineau',
     description: 'Commercial and residential cleaning in Ottawa and Gatineau: offices, retail, clinics, buildings, post-construction cleaning and floor care. Request a free quote.',
     hero: {
-      eyebrow: 'Cleaning services · Ottawa, Gatineau and their surrounding areas, Quebec and Ontario',
-      title: ['Spotless', 'spaces.', 'Lasting', 'trust.'],
-      secondary: 'Explore our services',
-      imageAlt: 'Cleaner in a black company polo shirt wiping down a desk with a blue microfibre cloth',
+      /** DRAFT translation of the FR hero (D33), to be validated by the client before the EN version is published. */
+      eyebrow: 'Ottawa · Gatineau · Quebec and Ontario',
+      title: 'Spotless spaces, from floors to walls.',
+      lead: 'Cleaning and painting: one team, one point of contact, one clear quote.',
+      call: 'Call the team',
+      trades: {
+        painting: 'Houses · Condominiums · Offices and retail',
+        cleaning: 'Commercial · Residential · Industrial',
+      },
+      secondary: 'Explore our cleaning services',
+      paintingAlt: 'Painter in white SAV3GROUP overalls and cap rolling blue paint onto a white wall, next to a stepladder, a paint tray and a paint can on a drop cloth',
+      cleaningAlt: 'Cleaner in a black SAV3GROUP polo shirt wiping a desk with a blue microfibre cloth, a cleaning cart behind her',
     },
     services: {
       title: ['One partner.', 'Complete solutions.'],

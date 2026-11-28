@@ -148,10 +148,21 @@ export const fr = {
     title: 'SAV3GROUP | Entretien ménager commercial et résidentiel à Ottawa–Gatineau',
     description: "Entretien ménager commercial et résidentiel à Ottawa et Gatineau : bureaux, commerces, cliniques, immeubles, nettoyage après construction et entretien des planchers. Demandez une soumission gratuite.",
     hero: {
-      eyebrow: 'Entretien ménager · Ottawa, Gatineau et leurs régions environnantes, Québec et Ontario',
-      title: ['Des espaces', 'impeccables.', 'Une confiance', 'durable.'],
-      secondary: 'Découvrir nos services',
-      imageAlt: "Préposée à l'entretien en polo noir aux couleurs de l'entreprise, qui essuie un bureau avec un chiffon en microfibre bleu",
+      /** Surtitre, titre, phrase d'accroche, bouton d'appel et sous-titres des métiers : maquette validée par le client (28/11/2026, D33). */
+      eyebrow: 'Ottawa · Gatineau · Québec et Ontario',
+      title: 'Des espaces impeccables, du plancher aux murs.',
+      lead: 'Entretien ménager et peinture : une seule équipe, un seul interlocuteur, une soumission claire.',
+      call: "Appeler l'équipe",
+      /** Sous-titre des deux cartes métiers (le nom vient de `nav`). */
+      trades: {
+        painting: 'Maisons · Copropriétés · Bureaux et commerces',
+        cleaning: 'Commercial · Résidentiel · Industriel',
+      },
+      /** Bouton vers l'entretien ménager (utilisé sur la page À propos). */
+      secondary: "Découvrir l'entretien ménager",
+      /** Deux photos côte à côte, séparées en diagonale : peinture/hero-accueil-peinture.jpg à gauche (fournie le 28/11/2026, D35), nettoyage-bureaux.jpg à droite. */
+      paintingAlt: 'Peintre en salopette et casquette blanches SAV3GROUP qui peint un mur blanc en bleu au rouleau, à côté d’un escabeau, d’un bac et d’un pot de peinture posés sur une bâche',
+      cleaningAlt: 'Préposée à l’entretien en polo noir SAV3GROUP qui essuie un bureau avec un chiffon en microfibre bleu, un chariot d’entretien derrière elle',
     },
     services: {
       title: ['Un seul partenaire.', 'Des solutions complètes.'],
