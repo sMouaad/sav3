@@ -6,12 +6,29 @@ import { useT } from '../../i18n';
 import { path, type Lang } from '../../i18n/routes';
 import { site } from '../../config/site';
 
+/** Textes de la section. Par défaut : méthode d'entretien de l'accueil (`home.method`). */
+export interface MethodContent {
+  /** Facultatif : omis sur la page « Notre méthode », où le H1 et l'introduction sont dans l'en-tête de page. */
+  eyebrow?: string;
+  title: readonly string[];
+  lead?: string;
+  steps: readonly string[];
+  cta: string;
+  imageAlt: string;
+  seal: string;
+}
+
 interface Props {
   lang: Lang;
+  content?: MethodContent;
+  /** Ancre de la section (par défaut `anchors.method`, visée par le menu). */
+  id?: string;
 }
-const { lang } = Astro.props;
+const { lang, content, id } = Astro.props;
 const t = useT(lang);
-const m = t.home.method;
+const m = content ?? t.home.method;
+const sectionId = id ?? t.anchors.method;
+const titleId = `${sectionId}-title`;
 
 /*
  * `sizes` = largeur réellement affichée de la photo (3:2) recadrée en object-fit: cover.
@@ -22,12 +39,12 @@ const m = t.home.method;
 const methodSizes = '(min-width: 81em) 1065px, (min-width: 64em) calc(88vw - 75px), 104vw';
 ---
 
-<section id={t.anchors.method} class="section section--dark method" aria-labelledby="method-title">
+<section id={sectionId} class="section section--dark method" aria-labelledby={titleId}>
   <div class="container method__grid">
     <div class="method__copy">
-      <p class="eyebrow">{m.eyebrow}</p>
-      <h2 id="method-title">{m.title[0]}<br /><span class="accent">{m.title[1]}</span></h2>
-      <p class="method__lead">{m.lead}</p>
+      {m.eyebrow && <p class="eyebrow">{m.eyebrow}</p>}
+      <h2 id={titleId}>{m.title[0]}<br /><span class="accent">{m.title[1]}</span></h2>
+      {m.lead && <p class="method__lead">{m.lead}</p>}
 
       <ol class="steps" role="list">
         {
