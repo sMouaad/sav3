@@ -9,7 +9,8 @@ Site vitrine statique, français par défaut, anglais sous `/en/`. Le README dé
 - **Police** : Plus Jakarta Sans (variable), auto-hébergée via `@fontsource-variable`.
 - **Images** : `astro:assets` (`<Picture>`) + `sharp`. Les photos de `src/assets/photos/` sont converties en AVIF/WebP au build.
 - **Icônes** : `src/components/Icon.astro` (tracés Lucide).
-- **Hébergement** : Netlify (`netlify.toml`). Netlify Forms gère les formulaires `soumission` et `candidature`, `public/_headers` fixe la CSP stricte et le cache, `public/_redirects` les redirections.
+- **Hébergement** : **Cloudflare Workers** (ressources statiques, `wrangler.jsonc` : `wrangler deploy` pour `main`, `wrangler preview` pour les autres branches). `public/_headers` fixe la CSP stricte et le cache, `public/_redirects` les redirections (format pris en charge par Cloudflare). `SITE_URL` doit être défini dans les variables de build Cloudflare (sinon les URL canoniques pointent vers localhost).
+- **Formulaires** : `soumission` et `candidature` sont encore codés pour **Netlify Forms** (`data-netlify`, envoi en POST sur `/`), qui **ne fonctionne pas sur Cloudflare** : aucune demande n'est reçue tant qu'un autre moyen d'envoi n'est pas choisi (décision D29). `netlify.toml` est un vestige.
 - **Node** : ≥ 22.23.4 (`.nvmrc`). Sur ce poste, le Node par défaut est 20, qui est refusé par Astro : faire `nvm use` avant toute commande.
 
 ## Commandes

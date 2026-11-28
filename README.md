@@ -1,7 +1,9 @@
 # SAV3GROUP — Site Web
 
 Site vitrine bilingue (français par défaut, anglais sous `/en/`) construit avec **[Astro](https://astro.build) 7**.
-Il est généré en pages HTML statiques, presque sans JavaScript, et conçu pour **Netlify** (hébergement + Netlify Forms).
+Il est généré en pages HTML statiques, presque sans JavaScript, et hébergé sur **Cloudflare Workers** (ressources statiques, `wrangler.jsonc`).
+
+> ⚠ **Formulaires** : ils sont encore codés pour Netlify Forms, qui n'existe pas sur Cloudflare. **Aucune demande de soumission ni candidature n'est reçue** tant qu'un autre moyen d'envoi n'est pas mis en place (voir `docs/decisions.md`, D29).
 
 | | |
 |---|---|
@@ -25,7 +27,7 @@ npm run preview    # sert dist/ localement pour vérifier le build
 npm run check      # vérification TypeScript / Astro
 ```
 
-En local, les formulaires valident les champs mais **n'envoient rien** (un message l'indique) : l'envoi n'existe qu'une fois le site publié sur Netlify.
+En local, les formulaires valident les champs mais **n'envoient rien** (un message l'indique). Sur Cloudflare, l'envoi ne fonctionne pas encore (D29).
 
 ---
 
@@ -63,7 +65,7 @@ src/
   layouts/BaseLayout.astro← <head> : SEO, hreflang, Open Graph, JSON-LD
   components/             ← en-tête, pied de page, logo, icônes, sections
     home/                 ← sections de la page d'accueil
-    forms/                ← champs et formulaires (Netlify Forms)
+    forms/                ← champs et formulaires (codés pour Netlify Forms, voir D29)
   views/                  ← une vue par type de page (partagée FR/EN)
   pages/                  ← routes : FR à la racine, EN dans pages/en/
   scripts/                ← JS : menu mobile, validation et envoi des formulaires
@@ -74,7 +76,9 @@ legacy/                   ← ancienne version HTML statique, conservée pour r�
 
 ---
 
-## Formulaires (Netlify Forms)
+## Formulaires
+
+> Codés pour Netlify Forms (attribut `data-netlify`, envoi en POST sur `/`). **Ce service n'existe pas sur Cloudflare** : il faut choisir un autre moyen d'envoi (D29), puis mettre à jour la CSP (`public/_headers`) et la politique de confidentialité, qui nomme encore Netlify.
 
 Deux formulaires, **partagés par les versions française et anglaise** :
 
@@ -90,16 +94,18 @@ Deux formulaires, **partagés par les versions française et anglaise** :
 
 ---
 
-## Mise en ligne sur Netlify
+## Mise en ligne sur Cloudflare Workers
 
-1. **Créer le site** depuis un dépôt Git (recommandé) : Netlify lit `netlify.toml` (commande `npm run build`, dossier `dist`, Node 22.23.4).
-   La variable `URL` fournie par Netlify sert automatiquement d'adresse canonique (balises canonical, hreflang, sitemap, images de partage).
-   *Alternative* : `SITE_URL=https://www.votre-domaine.ca npm run build`, puis glisser-déposer le dossier `dist/` sur app.netlify.com/drop.
-2. **Site configuration → Forms** : activer la détection des formulaires (*Enable form detection*), puis **redéployer**.
-3. **Forms → Form notifications** : ajouter une notification par courriel pour `soumission` et pour `candidature`.
-4. **Domain management** : brancher le domaine, définir le domaine principal, vérifier le certificat HTTPS.
+Le site est un Worker Cloudflare qui ne sert que des ressources statiques (`wrangler.jsonc` : dossier `dist/`, page 404 personnalisée).
+
+1. **Build** (Workers Builds, depuis le dépôt Git) : commande `npm run build`, Node 22.23.4.
+   - Production (branche `main`) : `npx wrangler deploy`.
+   - Aperçus (autres branches, ex. `dev`) : `npx wrangler preview`.
+2. **Variable de build `SITE_URL`** (ex. `https://www.votre-domaine.ca`) : **obligatoire**. Cloudflare ne fournit pas l'adresse du site ; sans elle, les balises canonical, hreflang, le sitemap et les images de partage pointent vers `http://localhost:4321`.
+3. `public/_headers` (CSP, cache) et `public/_redirects` sont copiés dans `dist/` et appliqués par Cloudflare.
+4. **Formulaires** : à rebrancher sur un service compatible avec Cloudflare avant la mise en ligne (D29).
 5. **Après déploiement**, vérifier :
-   - un envoi de test de chaque formulaire, en français **et** en anglais → page de remerciement + courriel reçu ;
+   - un envoi de test de chaque formulaire, en français **et** en anglais (une fois D29 réglée) ;
    - une adresse inexistante → page 404 (et `/en/xyz` → 404 en anglais) ;
    - `/sitemap.xml` et `/robots.txt` contiennent bien le domaine définitif ;
    - aucune erreur « Content-Security-Policy » dans la console du navigateur ;

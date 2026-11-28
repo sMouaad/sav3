@@ -4,8 +4,9 @@ import { defineConfig } from 'astro/config';
 /**
  * Adresse publique du site, utilisée pour les URL canoniques, les balises hreflang,
  * les images de partage (Open Graph) et le sitemap.
- * - Sur Netlify (déploiement Git ou CLI), la variable URL est fournie automatiquement.
- * - Pour un build local destiné à la production, définissez SITE_URL (ex. SITE_URL=https://www.exemple.ca npm run build).
+ * - Sur Cloudflare (Workers Builds), définissez SITE_URL dans les variables de build : Cloudflare ne la fournit pas.
+ * - Pour un build local destiné à la production : SITE_URL=https://www.exemple.ca npm run build.
+ * - (URL est la variable fournie par Netlify, ancien hébergeur : conservée sans effet sur Cloudflare.)
  */
 const site = process.env.SITE_URL || process.env.URL || 'http://localhost:4321';
 
@@ -18,7 +19,7 @@ export default defineConfig({
   trailingSlash: 'always',
   server: {
     // Domaines de tunnel autorisés pour partager un aperçu local (npm run dev / npm run preview).
-    // N'a aucun effet sur le site publié sur Netlify.
+    // N'a aucun effet sur le site publié.
     allowedHosts: ['.trycloudflare.com', '.ngrok-free.app', '.ngrok.app', '.devtunnels.ms'],
   },
   build: {
