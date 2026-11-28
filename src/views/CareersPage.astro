@@ -28,24 +28,6 @@ const tones = ['navy', 'blue', 'gold'];
     <div class="container careers__grid">
       <div class="careers__info">
         <div class="block" data-reveal>
-          <h2>{c.rolesTitle}</h2>
-          <p class="block__intro">{c.rolesIntro}</p>
-          <ul class="roles" role="list">
-            {
-              c.roles.map((role) => (
-                <li>
-                  <span class="hex-badge hex-badge--sm">
-                    <Icon name={role.icon} />
-                  </span>
-                  {role.text}
-                </li>
-              ))
-            }
-          </ul>
-          <p class="block__note">{c.rolesNote}</p>
-        </div>
-
-        <div class="block" data-reveal>
           <h2>{c.valuesTitle}</h2>
           <dl class="values">
             {
@@ -91,30 +73,6 @@ const tones = ['navy', 'blue', 'gold'];
   }
   .block h2 {
     font-size: 1.35rem;
-  }
-  .block__intro {
-    margin: 0.5rem 0 1.25rem;
-    color: var(--muted);
-    font-size: var(--fs-sm);
-  }
-  .roles {
-    display: grid;
-    gap: 0.75rem;
-  }
-  .roles li {
-    display: flex;
-    align-items: center;
-    gap: 0.85rem;
-    color: var(--ink-2);
-    font-weight: 600;
-    font-size: var(--fs-sm);
-  }
-  .block__note {
-    margin-top: 1.25rem;
-    padding-top: 1rem;
-    border-top: 1px solid var(--line);
-    color: var(--muted);
-    font-size: var(--fs-xs);
   }
   .values {
     display: grid;

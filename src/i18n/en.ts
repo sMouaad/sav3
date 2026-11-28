@@ -483,16 +483,6 @@ export const en: Dictionary = {
     eyebrow: 'Careers',
     heading: 'Work with SAV3GROUP',
     lead: 'Take pride in a job well done? Send us a general application for our commercial and residential cleaning operations in the Ottawa–Gatineau region.',
-    rolesTitle: 'Possible duties',
-    rolesIntro: 'Depending on contract needs, duties may include:',
-    roles: [
-      { icon: 'calendar', text: 'Regular cleaning of offices, stores and homes' },
-      { icon: 'sparkles', text: 'Specialized cleaning' },
-      { icon: 'layers', text: 'Floor care' },
-      { icon: 'clipboard', text: 'Preparing premises' },
-      { icon: 'shield', text: 'Quality follow-up' },
-    ],
-    rolesNote: 'Opportunities and working conditions are discussed individually when a matching position is available.',
     valuesTitle: 'What we value',
     values: [
       { name: 'Power', text: 'The drive to act: reliability, punctuality and consistency.' },

@@ -517,16 +517,6 @@ export const fr = {
     eyebrow: 'Carrières',
     heading: 'Travaillez avec SAV3GROUP',
     lead: "Vous avez le souci du travail bien fait ? Faites-nous parvenir votre candidature spontanée pour nos opérations d'entretien ménager commercial et résidentiel dans la région d'Ottawa–Gatineau.",
-    rolesTitle: 'Les fonctions possibles',
-    rolesIntro: 'Selon les besoins des contrats, les fonctions peuvent inclure :',
-    roles: [
-      { icon: 'calendar', text: "L'entretien régulier de bureaux, commerces et résidences" },
-      { icon: 'sparkles', text: 'Le nettoyage spécialisé' },
-      { icon: 'layers', text: "L'entretien des planchers" },
-      { icon: 'clipboard', text: 'La préparation des locaux' },
-      { icon: 'shield', text: 'Le suivi de la qualité' },
-    ],
-    rolesNote: 'Les possibilités et les conditions de travail sont communiquées individuellement lorsqu’un poste correspondant est disponible.',
     valuesTitle: 'Ce que nous valorisons',
     values: [
       { name: 'Power', text: "La force d'agir : fiabilité, ponctualité et constance." },
