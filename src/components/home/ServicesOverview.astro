@@ -278,7 +278,7 @@ const widthsFor = (photo: ImageMetadata) => [480, 700, 1000, 1400, 1900].filter(
   @media (min-width: 60em) {
     .mosaic {
       grid-template-columns: 7fr 5fr;
-      grid-auto-rows: minmax(19rem, auto);
+      grid-template-rows: repeat(2, minmax(19rem, auto));
     }
     .svc {
       min-height: 0;
