@@ -259,6 +259,12 @@ export const fr = {
     quoteFor: 'Demander une soumission',
   },
 
+  /** Page « Notre méthode » (/notre-methode/, 28/11/2026) : la section méthode de l'accueil (home.method), seule sur sa page. */
+  methodPage: {
+    title: 'Notre méthode | Entretien ménager à Ottawa–Gatineau | SAV3GROUP',
+    description: "Notre méthode : visite et compréhension des besoins, plan de nettoyage personnalisé, exécution et supervision, inspection et amélioration continue. Ottawa, Gatineau et leurs régions environnantes.",
+  },
+
   forms: {
     required: 'Les champs marqués d’un astérisque (*) sont obligatoires.',
     next: 'Continuer',

@@ -247,6 +247,12 @@ export const en: Dictionary = {
     quoteFor: 'Request a quote',
   },
 
+  /** "Our approach" page (/en/our-approach/): the home page approach section (home.method) on its own page. To be reviewed in lot 5. */
+  methodPage: {
+    title: 'Our Approach | Cleaning Services in Ottawa–Gatineau | SAV3GROUP',
+    description: 'Our approach: site visit and needs assessment, custom cleaning plan, execution and supervision, inspection and continuous improvement. Ottawa, Gatineau and their surrounding areas.',
+  },
+
   forms: {
     required: 'Fields marked with an asterisk (*) are required.',
     next: 'Continue',

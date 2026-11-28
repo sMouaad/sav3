@@ -1,0 +1,28 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import Method from '../components/home/Method.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { useT } from '../i18n';
+import { path, type Lang } from '../i18n/routes';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+const m = t.home.method;
+---
+
+<BaseLayout
+  lang={lang}
+  routeKey="method"
+  title={t.methodPage.title}
+  description={t.methodPage.description}
+  breadcrumbs={[{ name: t.nav.method, href: path('method', lang) }]}
+>
+  {/* H1 et introduction dans l'en-tête de page ; la section garde son titre (H2), les étapes, la photo et le bouton. */}
+  <PageHero lang={lang} title={t.nav.method} lead={m.lead} crumb={t.nav.method} />
+  <Method lang={lang} content={{ ...m, eyebrow: undefined, lead: undefined }} />
+  <CtaBand lang={lang} />
+</BaseLayout>
