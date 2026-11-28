@@ -428,8 +428,33 @@ export const fr = {
       { value: 'Vitres accessibles', label: 'Vitres accessibles' },
       { value: 'Grand ménage', label: 'Grand ménage' },
       { value: 'Préposé de jour', label: "Préposé à l'entretien de jour" },
+      { value: 'Peinture', label: 'Peinture' },
       { value: 'Autre service', label: 'Autre service' },
     ],
+    /**
+     * Champs affichés seulement quand « Peinture » est choisi (lot 9). Tous facultatifs.
+     * Photos : pas d'envoi de fichier (D28) ; `photosNote` invite à les envoyer par courriel ({email} = site.contact.email).
+     */
+    painting: {
+      /** Valeur du champ `service` qui affiche ces champs. */
+      trigger: 'Peinture',
+      legend: 'Votre projet de peinture',
+      noJsHint: 'À remplir seulement si vous avez choisi « Peinture ».',
+      zone: 'Intérieur ou extérieur ?',
+      zones: [
+        { value: 'Intérieur', label: 'Intérieur' },
+        { value: 'Extérieur', label: 'Extérieur' },
+      ],
+      place: 'Type de lieu',
+      places: [
+        { value: 'Maison', label: 'Maison' },
+        { value: 'Logement', label: 'Logement ou appartement' },
+        { value: 'Commercial', label: 'Commercial' },
+      ],
+      size: 'Surface ou nombre de pièces approximatif',
+      sizePlaceholder: 'Ex. 3 pièces ou 1 200 pi²',
+      photosNote: "Des photos des lieux nous aident à préparer la soumission : vous pourrez nous les envoyer à {email} après l'envoi de votre demande.",
+    },
     cities: [
       { value: 'Ottawa', label: 'Ottawa' },
       { value: 'Gatineau', label: 'Gatineau' },

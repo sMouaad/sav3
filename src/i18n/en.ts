@@ -405,8 +405,28 @@ export const en: Dictionary = {
       { value: 'Vitres accessibles', label: 'Accessible windows' },
       { value: 'Grand ménage', label: 'Deep cleaning' },
       { value: 'Préposé de jour', label: 'Day porter' },
+      { value: 'Peinture', label: 'Painting' },
       { value: 'Autre service', label: 'Other service' },
     ],
+    painting: {
+      trigger: 'Peinture',
+      legend: 'Your painting project',
+      noJsHint: 'Fill in only if you chose “Painting”.',
+      zone: 'Interior or exterior?',
+      zones: [
+        { value: 'Intérieur', label: 'Interior' },
+        { value: 'Extérieur', label: 'Exterior' },
+      ],
+      place: 'Type of space',
+      places: [
+        { value: 'Maison', label: 'House' },
+        { value: 'Logement', label: 'Apartment or unit' },
+        { value: 'Commercial', label: 'Commercial' },
+      ],
+      size: 'Approximate area or number of rooms',
+      sizePlaceholder: 'e.g. 3 rooms or 1,200 sq ft',
+      photosNote: 'Photos of the space help us prepare your quote: you can send them to {email} after submitting your request.',
+    },
     cities: [
       { value: 'Ottawa', label: 'Ottawa' },
       { value: 'Gatineau', label: 'Gatineau' },

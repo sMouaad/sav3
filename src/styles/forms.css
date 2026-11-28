@@ -413,6 +413,50 @@
   }
 }
 
+/* ---------- Groupe de champs conditionnels (ex. projet de peinture) ---------- */
+.form__group {
+  min-width: 0;
+  margin: 0 0 1.75rem;
+  padding: 1.25rem 1.25rem 0.25rem;
+  border: 1px solid var(--line-strong);
+  border-left: 4px solid var(--gold-500);
+  border-radius: var(--radius);
+  background: var(--surface-2);
+}
+.form__group-title {
+  float: left;
+  width: 100%;
+  margin-bottom: 1rem;
+  padding: 0;
+  color: var(--navy-900);
+  font-size: 1rem;
+  font-weight: 800;
+}
+/* La légende flotte pour rester dans le cadre : tous les éléments suivants passent dessous
+   (le premier peut être masqué, ex. la consigne sans JavaScript). */
+.form__group > :not(legend) {
+  clear: both;
+}
+.form__group-hint {
+  margin: -0.5rem 0 1rem;
+}
+.form__group .choice {
+  background: var(--surface);
+}
+.form__group-note {
+  align-items: flex-start;
+  margin: 0 0 1.25rem;
+  line-height: 1.5;
+}
+.form__group-note svg {
+  margin-top: 0.15rem;
+}
+.form__group-note a {
+  color: var(--blue-600);
+  font-weight: 700;
+  overflow-wrap: anywhere;
+}
+
 .form__step + .form__step {
   margin-top: 2rem;
   padding-top: 2rem;

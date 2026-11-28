@@ -3,6 +3,8 @@
  * - Validation avec messages localisés (au lieu des bulles natives du navigateur).
  * - Formulaire en étapes (attribut data-step) avec barre de progression et gestion du focus.
  * - Envoi en arrière-plan (fetch) puis redirection vers la page de remerciement.
+ * - Groupes conditionnels (fieldset[data-show-when][data-show-value]) : affichés seulement quand le champ nommé
+ *   par data-show-when a la valeur data-show-value. Masqués, ils sont désactivés : ni validés ni envoyés.
  * Sans JavaScript, le formulaire reste entièrement fonctionnel (validation native + envoi classique).
  */
 
@@ -69,7 +71,7 @@ function validate(container: ParentNode, msg: Messages): Control | null {
   const controls = container.querySelectorAll<Control>('input:not([type="hidden"]), select, textarea');
 
   for (const el of controls) {
-    if (!el.name || el.closest('.form__hp')) continue;
+    if (!el.name || el.matches(':disabled') || el.closest('.form__hp')) continue;
     const group = el.closest<HTMLElement>('[data-choice-group]');
     if (group) {
       groups.add(group);
@@ -116,6 +118,28 @@ function initForm(form: HTMLFormElement) {
   let current = 0;
 
   form.noValidate = true;
+
+  // Groupes conditionnels : sans JavaScript, ils restent visibles avec une consigne (data-nojs-only).
+  const conditionals = [...form.querySelectorAll<HTMLFieldSetElement>('fieldset[data-show-when]')];
+  const syncConditionals = () => {
+    for (const group of conditionals) {
+      const control = form.elements.namedItem(group.dataset.showWhen ?? '');
+      const value = control instanceof HTMLSelectElement || control instanceof HTMLInputElement ? control.value : '';
+      const show = value === group.dataset.showValue;
+      group.hidden = !show;
+      group.disabled = !show;
+    }
+  };
+  if (conditionals.length) {
+    form.querySelectorAll<HTMLElement>('[data-nojs-only]').forEach((el) => (el.hidden = true));
+    syncConditionals();
+    // Valeur restaurée par le navigateur (retour arrière) : resynchroniser.
+    window.addEventListener('pageshow', syncConditionals);
+    form.addEventListener('change', (event) => {
+      const name = (event.target as Control).name;
+      if (conditionals.some((group) => group.dataset.showWhen === name)) syncConditionals();
+    });
+  }
 
   const showStatus = (text: string, tone: 'error' | 'info' = 'error') => {
     if (!status) return;
