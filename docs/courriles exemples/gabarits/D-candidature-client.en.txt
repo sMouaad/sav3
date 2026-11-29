@@ -1,0 +1,19 @@
+Thank you, {{prenom}}!
+
+Your application has been sent to our team.
+
+To send a résumé, our team will let you know the appropriate procedure after receiving your application.
+
+SUMMARY OF YOUR APPLICATION
+{{#each lignes}}{{this.libelle}} : {{this.valeur}}
+{{/each}}
+{{#if message}}YOUR MESSAGE
+{{message}}
+
+{{/if}}Any questions? Simply reply to this email or write to us at info@sav3group.com.
+Phone: {{telephoneEntreprise}}
+
+------------------------------------------------------------
+SAV3GROUP · Commercial and residential cleaning in Ottawa, Gatineau and the surrounding areas.
+You are receiving this email because you sent an application on our website.
+{{siteUrl}}

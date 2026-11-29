@@ -4,7 +4,7 @@
  * ─────────────────────────────────────────────────────────────────────────────
  *  Toutes les informations sensibles ou à confirmer sont regroupées ici.
  *  Une valeur `null` n'est jamais affichée : rien n'est inventé sur le site.
- *  Après modification : `npm run build` (ou un nouveau déploiement Netlify).
+ *  Après modification : `npm run build` (ou un nouveau déploiement Cloudflare).
  */
 
 export interface PostalAddress {
@@ -52,6 +52,19 @@ export const site = {
   teamContacts: {
     director: { phone: '+1 (514) 466-5997', email: 'smohamed@sav3group.com' },
   } as Record<string, { phone: string | null; email: string | null }>,
+
+  /**
+   * Envoi des formulaires par courriel (D29, D39) : Worker Cloudflare (worker/index.ts) + Resend.
+   * `from` doit appartenir au domaine vérifié dans Resend. Les réponses des clients vont à `replyTo`.
+   */
+  forms: {
+    from: 'SAV3GROUP <soumissions@sav3group.com>',
+    replyTo: 'info@sav3group.com',
+    /** Destinataires des demandes de soumission (demande du client, 29/11/2026). */
+    quoteTo: ['smohamed@sav3group.com', 'info@sav3group.com'],
+    /** Destinataires des candidatures. */
+    careersTo: ['info@sav3group.com'],
+  },
 
   /** Références d'expérience (README, point 2). */
   references: {

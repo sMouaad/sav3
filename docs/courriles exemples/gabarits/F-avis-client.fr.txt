@@ -1,0 +1,16 @@
+Merci, {{prenom}} !
+
+Votre avis a bien été reçu. Il sera publié sur notre site après vérification par notre équipe.
+
+VOTRE AVIS
+Note : {{note}}/5  {{etoilesPleines}}{{etoilesVides}}
+
+« {{commentaire}} »
+
+Une question ? Répondez simplement à ce courriel ou écrivez-nous à info@sav3group.com.
+Téléphone : {{telephoneEntreprise}}
+
+------------------------------------------------------------
+SAV3GROUP · Entretien ménager commercial et résidentiel à Ottawa, Gatineau et leurs régions environnantes.
+Vous recevez ce courriel à la suite de votre avis sur notre site.
+{{siteUrl}}

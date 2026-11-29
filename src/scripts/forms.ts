@@ -1,8 +1,8 @@
 /**
- * Amélioration progressive des formulaires Netlify Forms.
+ * Amélioration progressive des formulaires (envoi au Worker Cloudflare, worker/index.ts).
  * - Validation avec messages localisés (au lieu des bulles natives du navigateur).
  * - Formulaire en étapes (attribut data-step) avec barre de progression et gestion du focus.
- * - Envoi en arrière-plan (fetch) puis redirection vers la page de remerciement.
+ * - Envoi en arrière-plan (fetch sur l'attribut action) puis redirection vers la page de remerciement (data-thanks).
  * - Groupes conditionnels (fieldset[data-show-when][data-show-value]) : affichés seulement quand le champ nommé
  *   par data-show-when a la valeur data-show-value. Masqués, ils sont désactivés : ni validés ni envoyés.
  * Sans JavaScript, le formulaire reste entièrement fonctionnel (validation native + envoi classique).
@@ -17,6 +17,7 @@ type Messages = {
   summary: string;
   submit: string;
   local: string;
+  failed: string;
   sending: string;
   stepOf: string;
 };
@@ -24,13 +25,8 @@ type Messages = {
 type Control = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-/** Aperçu hors Netlify (serveur local ou tunnel) : on valide, mais on n'envoie rien. */
-const isLocalPreview =
-  import.meta.env.DEV ||
-  import.meta.env.PUBLIC_FORMS_PREVIEW === 'true' || // build d'aperçu hors Netlify (ex. VPS)
-  location.protocol === 'file:' ||
-  ['localhost', '127.0.0.1', '[::1]', '::1'].includes(location.hostname) ||
-  /\.(trycloudflare\.com|ngrok-free\.app|ngrok\.app)$/.test(location.hostname);
+/** Serveur de développement Astro (sans Worker) : on valide, mais on n'envoie rien. Pour tester l'envoi : npm run dev:worker. */
+const isLocalPreview = import.meta.env.DEV || location.protocol === 'file:';
 
 function errorElementFor(el: Element): HTMLElement | null {
   const scope = el.closest('[data-choice-group], [data-field]');
@@ -237,17 +233,22 @@ function initForm(form: HTMLFormElement) {
       submit.disabled = true;
       submit.replaceChildren(spinner, document.createTextNode(` ${msg.sending}`));
     }
+    let failure = msg.submit; // par défaut : problème de connexion
     try {
       const body = new URLSearchParams(new FormData(form) as unknown as Record<string, string>).toString();
-      const response = await fetch('/', {
+      const response = await fetch(form.getAttribute('action') || '/', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' },
         body,
       });
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      window.location.assign(form.getAttribute('action') || '/');
+      if (!response.ok) {
+        // Réponse du Worker : la demande a été refusée ou n'a pas pu être transmise.
+        failure = response.headers.get('Content-Type')?.includes('json') ? msg.failed : msg.submit;
+        throw new Error(`HTTP ${response.status}`);
+      }
+      window.location.assign(form.dataset.thanks || '/');
     } catch {
-      showStatus(msg.submit);
+      showStatus(failure);
       if (submit) {
         submit.disabled = false;
         submit.replaceChildren(...submitContent.map((n) => n.cloneNode(true)));

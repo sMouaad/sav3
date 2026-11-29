@@ -1,0 +1,30 @@
+{
+  "site": "sav3group.com",
+  "siteUrl": "https://sav3group.com",
+  "date": "29 novembre 2026 à 9 h 42",
+  "langue": "Français",
+  "nom": "Karim Benali",
+  "courriel": "karim.benali@exemple.com",
+  "telephone": "613 555-0147",
+  "telephoneLien": "+16135550147",
+  "lignes": [
+    {
+      "libelle": "Poste souhaité",
+      "valeur": "Préposé à l'entretien ménager"
+    },
+    {
+      "libelle": "Disponibilités",
+      "valeur": "Soirs et fins de semaine"
+    },
+    {
+      "libelle": "Secteur",
+      "valeur": "Ottawa"
+    },
+    {
+      "libelle": "Permis de conduire",
+      "valeur": "Oui"
+    }
+  ],
+  "message": "Bonjour,\nJ'ai deux ans d'expérience en entretien commercial.\nJe peux commencer rapidement.",
+  "_exemple": "Données FICTIVES pour les aperçus uniquement."
+}

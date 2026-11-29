@@ -43,7 +43,7 @@ Dépend de : Lot 1 · Décisions liées : D6, D7, D12, D13, D14
 - [x] `imageAlt` FR/EN décrivant chaque photo ; captures 1440/390 px ; contraste mesuré sur les vraies photos : 8,8:1 au minimum ;
       AVIF servi : 10 à 41 Ko (bureau), 24 à 72 Ko (mobile 2x) ; repli JPEG ≤ 308 Ko (navigateurs sans AVIF ni WebP seulement)
 
-- [ ] Photos des 6 prestations Industriel (lavage mécanique, dégraissage, quais de chargement, dépoussiérage, espaces du personnel, après travaux) : à fournir par le client (D21)
+- [x] Photos des 6 prestations Industriel (lavage mécanique, dégraissage, quais de chargement, dépoussiérage, espaces du personnel, après travaux) : fournies le 29/11/2026, branchées dans `src/config/service-photos.ts` (D21)
 - [x] Supprimer les dossiers PNG d'origine dans `src/assets/photos/` (Commercial et institutionnel, industriel, nettoyage spécialisé, Résidentiel), remplacés par `src/assets/photos/services/` (D21)
 
 ## Lot 3 — Contenu et référencement local  `[!]`  → `/lot-3`
@@ -171,11 +171,35 @@ Décisions liées : D36 (remplace en partie D27 et D34)
 - [x] Vérifier : `check` et `build` OK, aucun débordement de 360 à 1920 px, aucune erreur console, captures 1440/390 px
 - [ ] Accord du client sur les 6 photos (aspect généré, « SAV3group » sur le t-shirt) ; EN à relire au lot 5
 
+## Lot 14 — Équipe agrandie, Carrières allégée  `[x]`  (reste en attente du client : D37)
+Décisions liées : D37
+- [x] À propos : Mame Alassane Laye Diop, Brel et Oliva ajoutés (photos, textes alternatifs FR/EN) ; tuile Carrières en bandeau pleine largeur
+- [x] Carrières : bloc « Ce que nous valorisons » retiré (textes FR/EN)
+- [x] Vérifier : `check` et `build` OK, aucun débordement de 360 à 1920 px, aucune erreur console, captures 1440/390 px
+- [x] Photos de Mame Alassane Laye Diop et d'Oliva inversées : corrigé le 29/11/2026 (indication du client) ; Mame placé juste après le directeur
+- [ ] Confirmer avec le client : noms complets de Brel et Oliva
+
+## Lot 15 — Formulaires par courriel, logos, accueil allégé  `[x]`  (reste : mise en service D39, avis D40)
+Décisions liées : D37, D38, D39, D40
+- [x] À propos : « Chef d'équipe » pour Mame Alassane Laye Diop
+- [x] Logos : Service-Signature, Galeries de Hull, Alpine (8 logos)
+- [x] Carrières : avis « candidature spontanée » retiré ; formulaire seul, centré
+- [x] Accueil : section « Un seul partenaire… » retirée (D40)
+- [x] Worker `worker/index.ts` + Resend : soumission (équipe + client) et candidature (équipe + candidat), FR/EN, sans JavaScript aussi
+- [x] Politique de confidentialité : Cloudflare + Resend (à valider avec le reste)
+- [x] Vérifier : `check` et `build` OK ; `wrangler dev` : envoi JSON et sans JS, valeurs refusées, champ piège, origine ; parcours navigateur des deux formulaires et message d'échec ; rendu des courriels 760/390 px
+- [ ] Mise en service : compte Resend, DNS, secret `RESEND_API_KEY` (docs/envoi-courriels.md), puis test réel sur l'aperçu
+- [x] Courriels Claude Design intégrés (gabarits A à D, worker/courriels/, rendus par worker/templates.ts ; E et F retirés avec le formulaire d'avis) ; vérifiés : aucune variable oubliée, pas de double échappement, texte des clients jamais interprété
+- [ ] Tester chaque courriel dans les vraies messageries (Outlook bureau et web, Gmail, Apple Mail) une fois Resend en service
+- [x] Section « Avis clients » de l'accueil (D40) : design Claude Design intégré, sans formulaire ni base de données ; avis publiés dans src/data/avis.json (section masquée s'il est vide) ; 20 avis fictifs pour `npm run dev` (src/data/avis-dev.json), absents du build
+- [ ] Recueillir les premiers avis réels (avec l'accord des clients) et les ajouter à src/data/avis.json
+- [ ] 4ᵉ logo annoncé par le client
+
 ## Lot 6 — Vérification finale et mise en ligne  `[ ]`  → `/lot-6`
 Dépend de : tous les lots
 - [ ] Corriger le débordement horizontal de l'en-tête (`.site-header__actions`) : +13 px à 360 px, +20 px à 1024 px. Constaté au lot 1, antérieur au lot 1 (en-tête non modifié)
 - [ ] Build de production, aucune erreur console
 - [ ] Lighthouse mobile (objectif ≥ 90 en performance, accessibilité, SEO)
-- [ ] Parcours complet : accueil → service → soumission → merci (Netlify Forms)
+- [ ] Parcours complet : accueil → service → soumission → merci (courriels réellement reçus, D39)
 - [ ] Captures finales FR/EN, desktop/mobile
 - [ ] Checklist avant publication (voir `docs/decisions.md`)

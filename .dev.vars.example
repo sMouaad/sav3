@@ -1,0 +1,4 @@
+# Variables locales pour « npm run dev:worker » (copier en .dev.vars, jamais commité).
+# Sans clé Resend : les courriels sont affichés dans la console au lieu d’\être envoyés.
+FORMS_DRY_RUN=true
+# RESEND_API_KEY=re_xxxxxxxx

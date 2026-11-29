@@ -49,8 +49,6 @@ export const fr = {
   /**
    * Les trois catégories de services.
    * Textes fournis par le client : docs/contenu/services-fr.md (ne pas réécrire le fond).
-   * `cardPoints` : intitulés repris mot pour mot du texte client, affichés sur les cartes de l'accueil.
-   * `imageAlt` : décrit la photo de la carte (src/config/service-photos.ts, décision D6). À mettre à jour si la photo change.
    * `groups[].title` vide : liste sans sous-titre.
    * `items[].photo` : photo de fond de la prestation (clé de `serviceItemPhotos`, src/config/service-photos.ts) ;
    *   `items[].imageAlt` la décrit. Sans `photo`, seul le titre s'affiche. `text` n'est plus affiché sur /services/ (D21).
@@ -61,8 +59,6 @@ export const fr = {
       icon: 'building',
       name: 'Commercial et institutionnel',
       short: 'Commercial',
-      imageAlt: "Agent d'entretien en polo SAV3GROUP passant une monobrosse sur le sol en terrazzo d'un hall de bureaux vitré",
-      cardPoints: ['Entretien et remise en état des planchers', 'Nettoyage commercial régulier', 'Nettoyage spécialisé'],
       heading: "Nos services d'entretien ménager commercial",
       intro:
         "SAV3GROUP offre des services de nettoyage et d'entretien des planchers pour les commerces, les bureaux, les cliniques et les autres établissements commerciaux à Ottawa et à Gatineau. Que vous ayez besoin d'un entretien régulier ou d'une remise en état ponctuelle, nous adaptons nos interventions à vos horaires et à l'achalandage de vos locaux.",
@@ -101,8 +97,6 @@ export const fr = {
       icon: 'house',
       name: 'Résidentiel',
       short: 'Résidentiel',
-      imageAlt: 'Employée en polo SAV3GROUP et gants bleus essuyant un comptoir de cuisine avec un chiffon en microfibre',
-      cardPoints: ['Ménage résidentiel régulier', 'Nettoyage Airbnb et locations de courte durée', 'Nettoyage avant ou après un déménagement'],
       heading: "Nos services d'entretien ménager résidentiel",
       intro:
         "SAV3GROUP offre des services de nettoyage pour les maisons, les condos, les appartements et les logements de courte durée à Ottawa, à Gatineau et dans d'autres secteurs de l'Ontario et du Québec.",
@@ -125,8 +119,6 @@ export const fr = {
       icon: 'warehouse',
       name: 'Industriel',
       short: 'Industriel',
-      imageAlt: "Agent d'entretien en gilet haute visibilité utilisant une autolaveuse dans un entrepôt",
-      cardPoints: ['Lavage mécanique des planchers', 'Dégraissage des sols', 'Nettoyage des quais de chargement'],
       heading: "Nos services d'entretien ménager industriel",
       intro:
         "SAV3GROUP offre des services de nettoyage pour les entrepôts, les centres de distribution, les ateliers et les installations industrielles à Ottawa, à Gatineau et dans d'autres secteurs de l'Ontario et du Québec. Nous adaptons nos interventions à vos horaires de production et aux zones de circulation de votre établissement.",
@@ -134,12 +126,12 @@ export const fr = {
         {
           title: '',
           items: [
-            { title: 'Lavage mécanique des planchers', text: "Nettoyage à l'autolaveuse des sols en béton, des allées d'entrepôt et des zones de circulation." },
-            { title: 'Dégraissage des sols', text: "Nettoyage ciblé des traces d'huile et de graisse sur les surfaces compatibles." },
-            { title: 'Nettoyage des quais de chargement', text: "Balayage et lavage des quais, des accès et des zones de réception et d'expédition." },
-            { title: 'Dépoussiérage des surfaces accessibles', text: 'Entretien des rayonnages, des rebords et des surfaces de travail.' },
-            { title: 'Entretien des espaces du personnel', text: 'Nettoyage des bureaux, des vestiaires, des toilettes et des salles de pause.' },
-            { title: 'Nettoyage après travaux', text: 'Élimination de la poussière et des résidus de travaux sur les surfaces et les planchers avant la remise en service des locaux.' },
+            { photo: 'lavage-mecanique-industriel', imageAlt: "Agent d'entretien SAV3GROUP poussant une autolaveuse dans l'allée d'un entrepôt, entre des rayonnages chargés de palettes", title: 'Lavage mécanique des planchers', text: "Nettoyage à l'autolaveuse des sols en béton, des allées d'entrepôt et des zones de circulation." },
+            { photo: 'degraissage-sols', imageAlt: "Agent d'entretien SAV3GROUP frottant une tache d'huile sur le béton d'un atelier mécanique avec une brosse, près d'un panneau « sol glissant » et d'un chariot d'entretien", title: 'Dégraissage des sols', text: "Nettoyage ciblé des traces d'huile et de graisse sur les surfaces compatibles." },
+            { photo: 'quais-chargement', imageAlt: "Agent d'entretien SAV3GROUP balayant le sol en béton devant trois portes de quai de chargement", title: 'Nettoyage des quais de chargement', text: "Balayage et lavage des quais, des accès et des zones de réception et d'expédition." },
+            { photo: 'depoussierage-surfaces', imageAlt: "Agente d'entretien SAV3GROUP essuyant une tablette de rayonnage métallique avec un chiffon bleu dans un entrepôt", title: 'Dépoussiérage des surfaces accessibles', text: 'Entretien des rayonnages, des rebords et des surfaces de travail.' },
+            { photo: 'espaces-personnel', imageAlt: "Agente d'entretien SAV3GROUP essuyant une table dans la salle de pause d'une usine, à côté de la cuisinette et des casiers du personnel", title: 'Entretien des espaces du personnel', text: 'Nettoyage des bureaux, des vestiaires, des toilettes et des salles de pause.' },
+            { photo: 'apres-travaux-industriel', imageAlt: "Agent d'entretien SAV3GROUP aspirant la poussière le long d'un mur avec un aspirateur de chantier, dans un local vide au plancher de béton", title: 'Nettoyage après travaux', text: 'Élimination de la poussière et des résidus de travaux sur les surfaces et les planchers avant la remise en service des locaux.' },
           ],
         },
       ],
@@ -165,15 +157,6 @@ export const fr = {
       /** Deux photos côte à côte, séparées en diagonale : peinture/hero-accueil-peinture.jpg à gauche (fournie le 28/11/2026, D35), nettoyage-bureaux.jpg à droite. */
       paintingAlt: 'Peintre en salopette et casquette blanches SAV3GROUP qui peint un mur blanc en bleu au rouleau, à côté d’un escabeau, d’un bac et d’un pot de peinture posés sur une bâche',
       cleaningAlt: 'Préposée à l’entretien en polo noir SAV3GROUP qui essuie un bureau avec un chiffon en microfibre bleu, un chariot d’entretien derrière elle',
-    },
-    services: {
-      title: ['Un seul partenaire.', 'Des solutions complètes.'],
-      intro: "De l'entretien quotidien au nettoyage spécialisé, nous adaptons le travail à vos lieux, à vos horaires et à vos priorités.",
-      cardLink: 'Voir le détail',
-      /** Marqueur visible tant que la photo de la catégorie n'est pas fournie (D6). */
-      photoPlaceholder: 'Photo à remplacer',
-      footnote: "Une prestation particulière ? Les méthodes, l'équipement, la fréquence et la disponibilité sont confirmés lors de l'évaluation du projet.",
-      footnoteLink: 'Parlons-en',
     },
     sectors: {
       eyebrow: "Secteurs d'activité",
@@ -383,7 +366,9 @@ export const fr = {
       consent: 'Votre consentement est nécessaire pour traiter votre demande.',
       summary: 'Certains champs sont à corriger.',
       submit: "L'envoi n'a pas abouti. Vérifiez votre connexion et réessayez dans un instant.",
-      local: "Aperçu local : le formulaire est valide, mais aucun message n'est envoyé hors de Netlify. Consultez le README pour la mise en ligne.",
+      local: "Aperçu local (astro dev) : le formulaire est valide, mais rien n'est envoyé. Pour tester l'envoi, utilisez « npm run dev:worker » (voir le README).",
+      /** Envoi refusé ou en échec côté serveur : on donne un autre moyen de joindre l'entreprise. {phone} et {email} : site.contact. */
+      failed: "Votre demande n'a pas pu être envoyée. Réessayez dans un instant, ou joignez-nous directement au {phone} ou à {email}.",
     },
     fields: {
       name: 'Nom complet',
@@ -403,6 +388,8 @@ export const fr = {
     consentLink: 'politique de confidentialité',
     newTab: '(s’ouvre dans un nouvel onglet)',
     privacyNote: 'Vos renseignements servent uniquement au traitement de votre demande.',
+    /** Page d'erreur de l'envoi sans JavaScript (worker/index.ts). */
+    backToForm: 'Retour au formulaire',
   },
 
   quote: {
@@ -526,11 +513,14 @@ export const fr = {
       title: 'Notre équipe',
       members: [
         { photo: 'director', name: 'Sadi Mohamed Akram', role: 'Directeur des opérations', imageAlt: 'Portrait de Sadi Mohamed Akram, souriant, en complet sombre, chemise blanche et cravate noire, une épinglette SAV3 au revers' },
+        { photo: 'mameAlassaneLayeDiop', name: 'Mame Alassane Laye Diop', role: "Chef d'équipe", imageAlt: 'Portrait de Mame Alassane Laye Diop en chemise noire boutonnée, le logo SAV3 GROUP brodé sur la poitrine' },
         { photo: 'louineMarckRolens', name: 'Louiné Marck Rolens', role: '', imageAlt: "Louiné Marck Rolens, souriant, en polo noir SAV3GROUP et gants jetables, derrière un chariot d'entretien avec vadrouille, vaporisateurs et essuie-tout" },
         { photo: 'saidZouak', name: 'Said Zouak', role: '', imageAlt: 'Said Zouak, barbu et à lunettes, en polo noir SAV3GROUP, les mains jointes devant lui' },
         { photo: 'abigailBercy', name: 'Abigail Bercy', role: '', imageAlt: "Abigail Bercy, souriante, à lunettes, en polo noir SAV3GROUP, la main posée sur un chariot d'entretien garni de chiffons bleus et jaunes et de vaporisateurs" },
         { photo: 'birameNdiaye', name: "Birame N'diaye", role: '', imageAlt: "Birame N'diaye, en polo noir et casquette bleue SAV3, gants jetables aux mains, derrière une machine de nettoyage turquoise" },
         { photo: 'akramAmezile', name: 'Akram Amezile', role: '', imageAlt: "Akram Amezile, en polo noir SAV3GROUP, pantalon gris et gants jetables, debout face à l'objectif" },
+        { photo: 'brel', name: 'Brel', role: '', imageAlt: 'Brel, en polo noir et tuque noire SAV3, les mains posées sur une autolaveuse turquoise' },
+        { photo: 'oliva', name: 'Oliva', role: '', imageAlt: 'Oliva, souriant, en polo noir SAV3, les mains posées sur une autolaveuse turquoise' },
       ],
     },
   },
@@ -541,13 +531,6 @@ export const fr = {
     eyebrow: 'Carrières',
     heading: 'Travaillez avec SAV3GROUP',
     lead: "Vous avez le souci du travail bien fait ? Faites-nous parvenir votre candidature spontanée pour nos opérations d'entretien ménager commercial et résidentiel dans la région d'Ottawa–Gatineau.",
-    valuesTitle: 'Ce que nous valorisons',
-    values: [
-      { name: 'Power', text: "La force d'agir : fiabilité, ponctualité et constance." },
-      { name: 'Passion', text: 'Le souci du détail dans chaque tâche.' },
-      { name: 'Integrity', text: 'Le respect des consignes, des lieux et des engagements.' },
-    ],
-    notice: 'Cette page permet de transmettre une candidature spontanée. Elle ne constitue pas une annonce de poste vacant ni une promesse d’embauche.',
     formTitle: 'Envoyer une candidature',
     fields: {
       experience: 'Expérience en entretien ménager',
@@ -589,7 +572,8 @@ export const fr = {
     sections: [
       { title: 'Renseignements recueillis', body: ['Lorsque vous remplissez un formulaire de soumission ou de candidature, nous recueillons les renseignements que vous choisissez de transmettre : nom, téléphone, courriel, ville, informations sur le bâtiment, services recherchés, disponibilités ou expérience professionnelle.'] },
       { title: 'Utilisation', body: ['Nous utilisons ces renseignements pour traiter votre demande, préparer une éventuelle soumission, vous recontacter ou évaluer une candidature. Nous ne vous inscrivons pas à une liste publicitaire.'] },
-      { title: 'Hébergement et formulaires', body: ['Le site et ses formulaires sont hébergés par Netlify, qui traite et conserve les soumissions pour notre compte. Ces données peuvent être hébergées ou traitées à l’extérieur du Québec et du Canada.'] },
+      { title: 'Hébergement et formulaires', body: ['Le site est hébergé par Cloudflare. Les renseignements saisis dans les formulaires sont transmis par courriel à notre équipe au moyen du service d’envoi Resend, qui envoie aussi la confirmation à l’adresse que vous indiquez. Ces données peuvent être hébergées ou traitées à l’extérieur du Québec et du Canada, notamment aux États-Unis.'] },
+      { title: 'Avis clients', body: ['Les avis affichés sur la page d’accueil nous ont été transmis par des clients, qui ont accepté leur publication. Seuls leur prénom, l’initiale de leur nom, leur ville (facultative), le service concerné, la note, le commentaire et le mois de l’avis sont publiés. Un client peut demander le retrait de son avis en écrivant à la personne responsable indiquée ci-dessous.'] },
       { title: 'Témoins et outils tiers', body: ['Dans sa version actuelle, ce site n’utilise aucun témoin (cookie) de mesure d’audience ou de publicité et ne charge aucune ressource externe : les polices, les images et les scripts sont servis depuis le site lui-même.'] },
       { title: 'Accès et protection', body: ['Les renseignements sont accessibles uniquement aux personnes autorisées qui en ont besoin pour répondre à votre demande. Des mesures de protection adaptées sont appliquées par l’entreprise et ses fournisseurs.'] },
       { title: 'Conservation et droits', body: ['Les renseignements sont conservés selon les durées définies par l’entreprise et les obligations applicables. Vous pouvez demander l’accès à vos renseignements, leur rectification ou leur suppression en communiquant avec la personne responsable indiquée ci-dessous.'] },
@@ -597,6 +581,33 @@ export const fr = {
     ],
     officerTitle: 'Personne responsable',
     officerPending: 'Les coordonnées de la personne responsable de la protection des renseignements personnels seront publiées avant le lancement du site.',
+  },
+
+
+  /**
+   * Section « Avis clients » de l'accueil (D40), textes du design Claude Design (docs/sav3-avis-clients/textes-avis.json).
+   * Avis réels seulement, ajoutés par l'équipe dans src/data/avis.json (pas de formulaire sur le site). La note moyenne n'apparaît qu'à partir de 5 avis.
+   */
+  reviews: {
+    eyebrow: "Avis clients",
+    title1: "Ce que nos clients",
+    title2: "disent de nous",
+    lead: "Des avis de clients qui ont fait appel à nous pour l'entretien ménager ou la peinture, publiés avec leur accord.",
+    wallLabel: "Témoignages de nos clients",
+    summary: "Note moyenne {note} sur 5 · {total} avis",
+    viewportLabel: "Avis de nos clients, défilement horizontal",
+    navLabel: "Parcourir les avis",
+    prev: "Avis précédent",
+    next: "Avis suivant",
+    countSrPrefix: "Avis",
+    countSrOf: "sur",
+    ratingSr: "Note : {n} sur 5",
+    score: "{n}/5",
+    /** Avis longs : début affiché, suite dans un bouton dépliant (Reviews.astro). */
+    readMore: 'Lire la suite',
+    readLess: 'Réduire',
+    services: { commercial: "Entretien commercial", residentiel: "Entretien résidentiel", industriel: "Entretien industriel", peinture: "Peinture" },
+    months: ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"],
   },
 
   thanks: {

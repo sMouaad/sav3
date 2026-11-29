@@ -1,26 +1,4 @@
 import type { ImageMetadata } from 'astro';
-import commercialPhoto from '../assets/photos/service-commercial.jpg';
-import residentialPhoto from '../assets/photos/service-residentiel.jpg';
-import industrialPhoto from '../assets/photos/service-industriel.jpg';
-
-export type ServiceKey = 'commercial' | 'residential' | 'industrial';
-
-/**
- * Photos de fond des cartes de services (accueil). Fournies par le client (décision D6, 23/11/2026).
- * Une valeur `null` affiche un emplacement neutre marqué « Photo à remplacer ».
- *
- * Pour changer une photo :
- *  1. déposer le JPEG dans src/assets/photos/ (au moins 1400 px de large) ;
- *  2. remplacer l'import ci-dessous ;
- *  3. mettre à jour `imageAlt` de la catégorie dans src/i18n/fr.ts et en.ts (décrire la photo réellement affichée) ;
- *  4. au besoin, ajuster le point de cadrage (`.svc__img--<clé>`) dans ServicesOverview.astro.
- */
-export const servicePhotos: Record<ServiceKey, ImageMetadata | null> = {
-  commercial: commercialPhoto,
-  residential: residentialPhoto,
-  industrial: industrialPhoto,
-};
-
 
 /* -------------------------------------------------------------------------- */
 /* Photos de fond des prestations (page Services)                              */
@@ -43,13 +21,18 @@ import demenagement from '../assets/photos/services/residentiel/demenagement.jpg
 import menageRegulier from '../assets/photos/services/residentiel/menage-regulier.jpg';
 import grandMenage from '../assets/photos/services/residentiel/grand-menage.jpg';
 import lavageVitres from '../assets/photos/services/residentiel/lavage-vitres.jpg';
+import lavageMecaniqueIndustriel from '../assets/photos/services/industriel/lavage-mecanique-industriel.jpg';
+import degraissageSols from '../assets/photos/services/industriel/degraissage-sols.jpg';
+import quaisChargement from '../assets/photos/services/industriel/quais-chargement.jpg';
+import depoussierageSurfaces from '../assets/photos/services/industriel/depoussierage-surfaces.jpg';
+import espacesPersonnel from '../assets/photos/services/industriel/espaces-personnel.jpg';
+import apresTravauxIndustriel from '../assets/photos/services/industriel/apres-travaux-industriel.jpg';
 
 /**
- * Une photo par prestation, fournie par le client (24/11/2026), associée par son nom de fichier d'origine.
+ * Une photo par prestation, fournie par le client (commercial et résidentiel le 24/11/2026,
+ * industriel le 29/11/2026), associée par son nom de fichier d'origine (industriel : d'après le contenu de la photo).
  * Chaque prestation de src/i18n/fr.ts qui a un champ `photo` pointe vers une clé de cette table,
  * et son `imageAlt` décrit la photo. Une prestation sans `photo` n'affiche que son titre.
- *
- * Photos manquantes : les 6 prestations « Industriel ».
  */
 export const serviceItemPhotos = {
   'decapage-cirage': decapageCirage,
@@ -70,6 +53,12 @@ export const serviceItemPhotos = {
   'menage-regulier': menageRegulier,
   'grand-menage': grandMenage,
   'lavage-vitres': lavageVitres,
+  'lavage-mecanique-industriel': lavageMecaniqueIndustriel,
+  'degraissage-sols': degraissageSols,
+  'quais-chargement': quaisChargement,
+  'depoussierage-surfaces': depoussierageSurfaces,
+  'espaces-personnel': espacesPersonnel,
+  'apres-travaux-industriel': apresTravauxIndustriel,
 } satisfies Record<string, ImageMetadata>;
 
 export type ServiceItemPhoto = keyof typeof serviceItemPhotos;

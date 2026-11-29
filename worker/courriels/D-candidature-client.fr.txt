@@ -1,0 +1,19 @@
+Merci, {{prenom}} !
+
+Votre candidature a bien été envoyée à notre équipe.
+
+Pour transmettre un CV, l'équipe vous communiquera la procédure appropriée après réception de votre candidature.
+
+RÉCAPITULATIF DE VOTRE CANDIDATURE
+{{#each lignes}}{{this.libelle}} : {{this.valeur}}
+{{/each}}
+{{#if message}}VOTRE MESSAGE
+{{message}}
+
+{{/if}}Une question ? Répondez simplement à ce courriel ou écrivez-nous à info@sav3group.com.
+Téléphone : {{telephoneEntreprise}}
+
+------------------------------------------------------------
+SAV3GROUP · Entretien ménager et peinture à Ottawa, Gatineau et leurs régions environnantes.
+Vous recevez ce courriel à la suite de votre candidature sur notre site.
+{{siteUrl}}

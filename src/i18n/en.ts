@@ -55,8 +55,6 @@ export const en: Dictionary = {
       icon: 'building',
       name: 'Commercial and institutional',
       short: 'Commercial',
-      imageAlt: 'Cleaner in a SAV3GROUP polo running a floor machine over the terrazzo floor of a glass-walled office lobby',
-      cardPoints: ['Floor care and restoration', 'Regular commercial cleaning', 'Specialized cleaning'],
       heading: 'Our commercial cleaning services',
       intro:
         'SAV3GROUP provides cleaning and floor care services for stores, offices, clinics and other commercial establishments in Ottawa and Gatineau. Whether you need regular maintenance or a one-time restoration, we schedule our work around your hours and the foot traffic in your premises.',
@@ -95,8 +93,6 @@ export const en: Dictionary = {
       icon: 'house',
       name: 'Residential',
       short: 'Residential',
-      imageAlt: 'Cleaner in a SAV3GROUP polo and blue gloves wiping a kitchen countertop with a microfibre cloth',
-      cardPoints: ['Regular home cleaning', 'Airbnb and short-term rental cleaning', 'Move-in or move-out cleaning'],
       heading: 'Our residential cleaning services',
       intro:
         'SAV3GROUP provides cleaning services for houses, condos, apartments and short-term rentals in Ottawa, Gatineau and other areas of Ontario and Quebec.',
@@ -119,8 +115,6 @@ export const en: Dictionary = {
       icon: 'warehouse',
       name: 'Industrial',
       short: 'Industrial',
-      imageAlt: 'Cleaner in a high-visibility vest operating a floor scrubber in a warehouse',
-      cardPoints: ['Machine floor scrubbing', 'Floor degreasing', 'Loading dock cleaning'],
       heading: 'Our industrial cleaning services',
       intro:
         'SAV3GROUP provides cleaning services for warehouses, distribution centres, workshops and industrial facilities in Ottawa, Gatineau and other areas of Ontario and Quebec. We schedule our work around your production hours and the traffic areas of your facility.',
@@ -128,12 +122,12 @@ export const en: Dictionary = {
         {
           title: '',
           items: [
-            { title: 'Machine floor scrubbing', text: 'Auto-scrubber cleaning of concrete floors, warehouse aisles and traffic areas.' },
-            { title: 'Floor degreasing', text: 'Targeted cleaning of oil and grease marks on compatible surfaces.' },
-            { title: 'Loading dock cleaning', text: 'Sweeping and washing of docks, access points and shipping and receiving areas.' },
-            { title: 'Dusting of accessible surfaces', text: 'Upkeep of shelving, ledges and work surfaces.' },
-            { title: 'Staff area upkeep', text: 'Cleaning of offices, locker rooms, washrooms and break rooms.' },
-            { title: 'Post-work cleaning', text: 'Removal of dust and work residue from surfaces and floors before the premises are put back into service.' },
+            { photo: 'lavage-mecanique-industriel', imageAlt: 'SAV3GROUP cleaner pushing an auto-scrubber down a warehouse aisle between racks loaded with pallets', title: 'Machine floor scrubbing', text: 'Auto-scrubber cleaning of concrete floors, warehouse aisles and traffic areas.' },
+            { photo: 'degraissage-sols', imageAlt: 'SAV3GROUP cleaner scrubbing an oil stain on the concrete floor of a mechanical workshop, next to a wet floor sign and a cleaning cart', title: 'Floor degreasing', text: 'Targeted cleaning of oil and grease marks on compatible surfaces.' },
+            { photo: 'quais-chargement', imageAlt: 'SAV3GROUP cleaner sweeping the concrete floor in front of three loading dock doors', title: 'Loading dock cleaning', text: 'Sweeping and washing of docks, access points and shipping and receiving areas.' },
+            { photo: 'depoussierage-surfaces', imageAlt: 'SAV3GROUP cleaner wiping a metal shelving rack with a blue cloth in a warehouse', title: 'Dusting of accessible surfaces', text: 'Upkeep of shelving, ledges and work surfaces.' },
+            { photo: 'espaces-personnel', imageAlt: 'SAV3GROUP cleaner wiping a table in a plant break room, next to the kitchenette and staff lockers', title: 'Staff area upkeep', text: 'Cleaning of offices, locker rooms, washrooms and break rooms.' },
+            { photo: 'apres-travaux-industriel', imageAlt: 'SAV3GROUP cleaner vacuuming dust along a wall with a shop vacuum in an empty unit with a concrete floor', title: 'Post-work cleaning', text: 'Removal of dust and work residue from surfaces and floors before the premises are put back into service.' },
           ],
         },
       ],
@@ -156,14 +150,6 @@ export const en: Dictionary = {
       secondary: 'Explore our cleaning services',
       paintingAlt: 'Painter in white SAV3GROUP overalls and cap rolling blue paint onto a white wall, next to a stepladder, a paint tray and a paint can on a drop cloth',
       cleaningAlt: 'Cleaner in a black SAV3GROUP polo shirt wiping a desk with a blue microfibre cloth, a cleaning cart behind her',
-    },
-    services: {
-      title: ['One partner.', 'Complete solutions.'],
-      intro: 'From day-to-day upkeep to specialized cleaning, we adapt the work to your space, your schedule and your priorities.',
-      cardLink: 'See details',
-      photoPlaceholder: 'Photo to be replaced',
-      footnote: 'Need something specific? Methods, equipment, frequency and availability are confirmed when we assess your project.',
-      footnoteLink: 'Let’s talk',
     },
     sectors: {
       eyebrow: 'Sectors',
@@ -357,7 +343,8 @@ export const en: Dictionary = {
       consent: 'Your consent is needed to process your request.',
       summary: 'Some fields need your attention.',
       submit: 'Your message could not be sent. Check your connection and try again in a moment.',
-      local: 'Local preview: the form is valid, but nothing is sent outside Netlify. See the README for deployment.',
+      local: 'Local preview (astro dev): the form is valid, but nothing is sent. To test sending, use “npm run dev:worker” (see the README).',
+      failed: 'Your request could not be sent. Please try again in a moment, or reach us directly at {phone} or {email}.',
     },
     fields: {
       name: 'Full name',
@@ -377,6 +364,7 @@ export const en: Dictionary = {
     consentLink: 'privacy policy',
     newTab: '(opens in a new tab)',
     privacyNote: 'Your information is used only to process your request.',
+    backToForm: 'Back to the form',
   },
 
   quote: {
@@ -488,11 +476,14 @@ export const en: Dictionary = {
       title: 'Our team',
       members: [
         { photo: 'director', name: 'Sadi Mohamed Akram', role: 'Director of Operations', imageAlt: 'Portrait of Sadi Mohamed Akram, smiling, in a dark suit, white shirt and black tie, with a SAV3 pin on the lapel' },
+        { photo: 'mameAlassaneLayeDiop', name: 'Mame Alassane Laye Diop', role: 'Team Lead', imageAlt: 'Portrait of Mame Alassane Laye Diop in a black button-up shirt with the SAV3 GROUP logo embroidered on the chest' },
         { photo: 'louineMarckRolens', name: 'Louiné Marck Rolens', role: '', imageAlt: 'Louiné Marck Rolens, smiling, in a black SAV3GROUP polo and disposable gloves, behind a cleaning cart with a mop, spray bottles and paper towels' },
         { photo: 'saidZouak', name: 'Said Zouak', role: '', imageAlt: 'Said Zouak, bearded and wearing glasses, in a black SAV3GROUP polo, hands clasped in front' },
         { photo: 'abigailBercy', name: 'Abigail Bercy', role: '', imageAlt: 'Abigail Bercy, smiling, wearing glasses and a black SAV3GROUP polo, one hand on a cleaning cart stocked with blue and yellow cloths and spray bottles' },
         { photo: 'birameNdiaye', name: "Birame N'diaye", role: '', imageAlt: "Birame N'diaye in a black polo and blue SAV3 cap, wearing disposable gloves, behind a turquoise cleaning machine" },
         { photo: 'akramAmezile', name: 'Akram Amezile', role: '', imageAlt: 'Akram Amezile in a black SAV3GROUP polo, grey pants and disposable gloves, standing facing the camera' },
+        { photo: 'brel', name: 'Brel', role: '', imageAlt: 'Brel in a black SAV3 polo and black SAV3 beanie, hands resting on a turquoise floor scrubber' },
+        { photo: 'oliva', name: 'Oliva', role: '', imageAlt: 'Oliva, smiling, in a black SAV3 polo, hands resting on a turquoise floor scrubber' },
       ],
     },
   },
@@ -503,13 +494,6 @@ export const en: Dictionary = {
     eyebrow: 'Careers',
     heading: 'Work with SAV3GROUP',
     lead: 'Take pride in a job well done? Send us a general application for our commercial and residential cleaning operations in the Ottawa–Gatineau region.',
-    valuesTitle: 'What we value',
-    values: [
-      { name: 'Power', text: 'The drive to act: reliability, punctuality and consistency.' },
-      { name: 'Passion', text: 'Attention to detail in every task.' },
-      { name: 'Integrity', text: 'Respect for instructions, premises and commitments.' },
-    ],
-    notice: 'This page is for general applications. It is not a job posting or an offer of employment.',
     formTitle: 'Send an application',
     fields: {
       experience: 'Cleaning experience',
@@ -551,7 +535,8 @@ export const en: Dictionary = {
     sections: [
       { title: 'Information we collect', body: ['When you fill out a quote request or application form, we collect the information you choose to provide: name, phone number, email, city, building information, services needed, availability or work experience.'] },
       { title: 'How we use it', body: ['We use this information to process your request, prepare a quote, contact you or review an application. We do not add you to any marketing list.'] },
-      { title: 'Hosting and forms', body: ['This website and its forms are hosted by Netlify, which processes and stores submissions on our behalf. This data may be stored or processed outside Quebec and Canada.'] },
+      { title: 'Hosting and forms', body: ['This website is hosted by Cloudflare. The information entered in our forms is sent by email to our team through the Resend email service, which also sends the confirmation to the address you provide. This data may be hosted or processed outside Québec and Canada, including in the United States.'] },
+      { title: 'Customer reviews', body: ['The reviews shown on the home page were sent to us by clients who agreed to their publication. Only their first name, last initial, city (optional), the service concerned, the rating, the comment and the month of the review are published. A client can ask for their review to be removed by writing to the person in charge listed below.'] },
       { title: 'Cookies and third-party tools', body: ['In its current version, this website uses no analytics or advertising cookies and loads no external resources: fonts, images and scripts are all served from the website itself.'] },
       { title: 'Access and safeguards', body: ['Information is accessible only to authorized people who need it to respond to your request. Appropriate safeguards are applied by the company and its service providers.'] },
       { title: 'Retention and your rights', body: ['Information is kept for the periods set by the company and applicable requirements. You may request access to, correction of or deletion of your information by contacting the person responsible listed below.'] },
@@ -559,6 +544,29 @@ export const en: Dictionary = {
     ],
     officerTitle: 'Person responsible',
     officerPending: 'Contact details for the person responsible for the protection of personal information will be published before the website launches.',
+  },
+
+
+  /** Customer reviews section (D40). */
+  reviews: {
+    eyebrow: "Customer reviews",
+    title1: "What our clients",
+    title2: "say about us",
+    lead: 'Reviews from clients who hired us for cleaning or painting, published with their permission.',
+    wallLabel: "From our clients",
+    summary: "Average rating {note} out of 5 · {total} reviews",
+    viewportLabel: "Client reviews, horizontal scrolling",
+    navLabel: "Browse reviews",
+    prev: "Previous review",
+    next: "Next review",
+    countSrPrefix: "Review",
+    countSrOf: "of",
+    ratingSr: "Rating: {n} out of 5",
+    score: "{n}/5",
+    readMore: 'Read more',
+    readLess: 'Show less',
+    services: { commercial: "Commercial cleaning", residentiel: "Residential cleaning", industriel: "Industrial cleaning", peinture: "Painting" },
+    months: ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"],
   },
 
   thanks: {

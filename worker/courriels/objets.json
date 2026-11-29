@@ -1,0 +1,8 @@
+{
+  "A-soumission-equipe.fr": "Nouvelle demande de soumission – {{service}} – {{nom}}",
+  "B-soumission-client.fr": "Nous avons bien reçu votre demande de soumission – SAV3GROUP",
+  "B-soumission-client.en": "We received your quote request – SAV3GROUP",
+  "C-candidature-equipe.fr": "Nouvelle candidature – {{nom}}",
+  "D-candidature-client.fr": "Nous avons bien reçu votre candidature – SAV3GROUP",
+  "D-candidature-client.en": "We received your application – SAV3GROUP"
+}

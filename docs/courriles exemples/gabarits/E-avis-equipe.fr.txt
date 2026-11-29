@@ -1,0 +1,21 @@
+NOUVEL AVIS À VÉRIFIER
+
+Voici l'avis tel qu'il serait publié sur le site.
+
+{{prenomInitiale}}{{#if ville}} · {{ville}}{{/if}}
+Note : {{note}}/5  {{etoilesPleines}}{{etoilesVides}}
+Service : {{service}}
+
+« {{commentaire}} »
+
+INFORMATIONS NON PUBLIÉES
+Nom complet : {{nomComplet}}
+Courriel : {{courriel}}
+
+Publier l'avis : {{lienPublier}}
+Refuser : {{lienRefuser}}
+
+Le lien ouvre une page de confirmation : rien n'est publié sans votre clic.
+
+------------------------------------------------------------
+Envoyé depuis {{site}} le {{date}}. Langue du formulaire : {{langue}}.

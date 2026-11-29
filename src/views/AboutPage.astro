@@ -21,7 +21,9 @@ const xp = t.home.whyUs.experience;
 /*
  * Grille de l'équipe : 2 colonnes, puis 4 colonnes à partir de 48em (conteneur max 76rem, écart 0,625rem).
  * Le directeur (1er membre) occupe 2 × 2 cases ; la tuile Carrières ferme la grille.
- * Avec 6 membres, la grille est pleine : 4 × 3 en version bureau (tuile Carrières sur 3 colonnes), 2 × 5 en mobile.
+ * Avec 9 membres (D37), les portraits remplissent exactement la grille (4 + 8 = 12 cases) : 4 × 3 en version bureau,
+ * 2 × 6 en mobile. La tuile Carrières forme alors un bandeau sur toute la largeur, sous les portraits.
+ * Si le nombre de membres change, revoir l'étendue de .tile--join pour garder une grille sans trou.
  *
  * `sizes` : largeur réellement affichée (les cases gardent le ratio des sources, pas de recadrage notable).
  * - case simple : (76rem − 3 écarts) / 4 ≈ 18,6rem au maximum, 25vw en dessous ; en mobile, (100vw − 2 gouttières − écart) / 2 < 50vw ;
@@ -279,6 +281,9 @@ const members = a.team.members.map((m, i) => ({
   }
 
   .tile--join {
+    grid-column: 1 / -1;
+    aspect-ratio: auto;
+    min-height: 8rem;
     background: var(--gold-500);
     transition: background-color 0.2s var(--ease);
   }
@@ -333,13 +338,15 @@ const members = a.team.members.map((m, i) => ({
       grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 0.625rem;
     }
-    /* Le directeur et la tuile Carrières partagent leurs rangées avec des portraits 3:4 : ils en prennent la hauteur exacte. */
-    .tile--lead,
-    .tile--join {
+    /* Le directeur partage ses rangées avec des portraits 3:4 : il en prend la hauteur exacte. */
+    .tile--lead {
       aspect-ratio: auto;
     }
-    .tile--join {
-      grid-column: span 3;
+    /* Bandeau Carrières : titre à gauche, lien à droite */
+    .tile--join a {
+      flex-direction: row;
+      align-items: flex-end;
+      padding: clamp(1.5rem, 3vw, 2.25rem);
     }
     .join__title {
       max-width: 16ch;

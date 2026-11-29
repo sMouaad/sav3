@@ -1,0 +1,16 @@
+Thank you, {{prenom}}!
+
+Your review has been received. It will be published on our website once our team has checked it.
+
+YOUR REVIEW
+Rating: {{note}}/5  {{etoilesPleines}}{{etoilesVides}}
+
+“{{commentaire}}”
+
+Any questions? Simply reply to this email or write to us at info@sav3group.com.
+Phone: {{telephoneEntreprise}}
+
+------------------------------------------------------------
+SAV3GROUP · Commercial and residential cleaning in Ottawa, Gatineau and the surrounding areas.
+You are receiving this email because you left a review on our website.
+{{siteUrl}}

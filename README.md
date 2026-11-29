@@ -3,7 +3,7 @@
 Site vitrine bilingue (français par défaut, anglais sous `/en/`) construit avec **[Astro](https://astro.build) 7**.
 Il est généré en pages HTML statiques, presque sans JavaScript, et hébergé sur **Cloudflare Workers** (ressources statiques, `wrangler.jsonc`).
 
-> ⚠ **Formulaires** : ils sont encore codés pour Netlify Forms, qui n'existe pas sur Cloudflare. **Aucune demande de soumission ni candidature n'est reçue** tant qu'un autre moyen d'envoi n'est pas mis en place (voir `docs/decisions.md`, D29).
+> ⚠ **Formulaires** : envoyés par courriel par le Worker `worker/index.ts` et Resend (D39). **Mise en service requise** (compte Resend, DNS, secret `RESEND_API_KEY`) : voir `docs/envoi-courriels.md`. D'ici là, le formulaire affiche une erreur avec le téléphone et le courriel de l'entreprise.
 
 | | |
 |---|---|
@@ -62,16 +62,18 @@ Rien n'est inventé sur le site : une valeur `null` n'est jamais affichée.
 ```
 src/
   config/site.ts          ← informations de l'entreprise et interrupteurs de lancement
+  data/avis.json          ← avis clients publiés, ajoutés par l'équipe (format : src/data/avis.ts)
   i18n/                   ← textes FR/EN, routes, typographie
   layouts/BaseLayout.astro← <head> : SEO, hreflang, Open Graph, JSON-LD
   components/             ← en-tête, pied de page, logo, icônes, sections
     home/                 ← sections de la page d'accueil
-    forms/                ← champs et formulaires (codés pour Netlify Forms, voir D29)
+    forms/                ← champs et formulaires (envoyés au Worker, voir D39)
   views/                  ← une vue par type de page (partagée FR/EN)
   pages/                  ← routes : FR à la racine, EN dans pages/en/
   scripts/                ← JS : menu mobile, validation et envoi des formulaires
   styles/                 ← système de design et styles des formulaires
-public/                   ← fichiers copiés tels quels (logo, icônes, _headers, _redirects)
+public/                   ← fichiers copiés tels quels (logo, icônes, logo des courriels, _headers, _redirects)
+worker/                   ← Worker Cloudflare : formulaires (/api/*) et courriels (gabarits courriels/, envoi Resend)
 legacy/                   ← ancienne version HTML statique, conservée pour référence (non publiée)
 ```
 
@@ -79,11 +81,11 @@ legacy/                   ← ancienne version HTML statique, conservée pour r�
 
 ## Formulaires
 
-> Codés pour Netlify Forms (attribut `data-netlify`, envoi en POST sur `/`). **Ce service n'existe pas sur Cloudflare** : il faut choisir un autre moyen d'envoi (D29), puis mettre à jour la CSP (`public/_headers`) et la politique de confidentialité, qui nomme encore Netlify.
+> Envoyés en POST sur `/api/soumission` et `/api/candidature`, reçus par le Worker (`worker/index.ts`), qui valide les champs puis envoie, par Resend, un courriel à l'équipe et une confirmation à la personne (D39). Destinataires : `site.forms` dans `src/config/site.ts`. Mise en service et tests : `docs/envoi-courriels.md`.
 
 Deux formulaires, **partagés par les versions française et anglaise** :
 
-| Nom Netlify | Page FR | Page EN | Champs |
+| Nom (adresse /api/…) | Page FR | Page EN | Champs |
 |---|---|---|---|
 | `soumission` | `/soumission/` | `/en/quote/` | type_batiment, service, peinture_zone[], peinture_lieu, peinture_surface, ville, superficie, frequence, visite, details, nom, entreprise, courriel, telephone, contact_prefere, consentement, langue |
 | `candidature` | `/carrieres/` | `/en/careers/` | nom, telephone, courriel, ville, experience, disponibilite[], message, consentement, langue |
@@ -91,8 +93,9 @@ Deux formulaires, **partagés par les versions française et anglaise** :
 - Les **valeurs transmises sont toujours en français**, quelle que soit la langue du visiteur ; le champ `langue` (`fr`/`en`) indique dans quelle langue répondre.
 - Protection anti-pourriel : champ piège (honeypot) `bot-field`.
 - Champs `peinture_*` : affichés seulement si le service « Peinture » est choisi (sinon désactivés, donc non envoyés). Sans JavaScript, ils restent visibles avec une consigne. Pas d'envoi de fichier : le formulaire invite à envoyer les photos par courriel (D28).
-- Avec JavaScript : validation avec messages dans la langue de la page, formulaire en étapes, envoi en arrière-plan, puis redirection vers `/merci/` ou `/en/thank-you/`.
-- Sans JavaScript : le formulaire reste complet et fonctionne avec la validation native du navigateur.
+- Avec JavaScript : validation avec messages dans la langue de la page, formulaire en étapes, envoi en arrière-plan, puis redirection vers `/merci/` ou `/en/thank-you/`. En cas d'échec, un message donne le téléphone et le courriel de l'entreprise.
+- Sans JavaScript : le formulaire reste complet (validation native du navigateur) ; le Worker redirige vers la page Merci.
+- Le Worker revalide tout : champs obligatoires, format du courriel, valeurs limitées aux choix proposés, longueurs maximales.
 
 ---
 

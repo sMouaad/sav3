@@ -5,11 +5,15 @@ import saidZouak from '../assets/photos/equipe/said-zouak.jpg';
 import abigailBercy from '../assets/photos/equipe/abigail-bercy.jpg';
 import birameNdiaye from '../assets/photos/equipe/birame-ndiaye.jpg';
 import akramAmezile from '../assets/photos/equipe/akram-amezile.jpg';
+import mameAlassaneLayeDiop from '../assets/photos/equipe/mame-alassane-laye-diop.jpg';
+import brel from '../assets/photos/equipe/brel.jpg';
+import oliva from '../assets/photos/equipe/oliva.jpg';
 
 /**
  * Photos de l'équipe (page À propos, décision D24). Fournies par le client le 24/11/2026
  * (PNG d'origine fournis par le client, convertis en JPEG qualité 88 ; originaux supprimés le 28/11/2026).
  * Noms des personnes fournis par le client le 24/11/2026 (noms des fichiers PNG).
+ * Mame Alassane Laye Diop, Brel et Oliva : photos et noms fournis le 29/11/2026 (D37).
  *
  * Les noms, postes et textes alternatifs sont dans `about.team.members` (src/i18n/fr.ts et en.ts),
  * qui renvoient à ces photos par leur clé. Pour ajouter une personne :
@@ -24,6 +28,9 @@ export const teamPhotos = {
   abigailBercy,
   birameNdiaye,
   akramAmezile,
+  mameAlassaneLayeDiop,
+  brel,
+  oliva,
 } satisfies Record<string, ImageMetadata>;
 
 export function teamPhoto(key: string): ImageMetadata {
