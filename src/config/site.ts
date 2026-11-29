@@ -40,6 +40,12 @@ export const site = {
     { type: 'State', name: 'Québec' },
   ] as const,
 
+  /**
+   * Validation de la propriété Google Search Console (balise meta, propriété « https://sav3group.com/ », 29/11/2026).
+   * Ne pas supprimer : Google retire le statut de propriétaire si la balise disparaît. null = balise absente.
+   */
+  googleSiteVerification: 'cCgLNhEK4tGFzI-GYWt0drLyk9Qv7N4q4fiVtj-QlEc' as string | null,
+
   /** Coordonnées publiques. Téléphone et courriel fournis par le client (D5, 24/11/2026) ; adresse encore à fournir. */
   contact: {
     /** Format affiché tel quel, ex. '613 555-0123'. Le lien tel: est calculé par `telHref`. */

@@ -57,6 +57,7 @@ Dépend de : Lot 2 · Bloqué par : D1 (nom), D5 (coordonnées)
 - [x] Données structurées `CleaningService` + `HousePainter` (nom, téléphone, courriel, zones desservies, catalogue), `Service`, `FAQPage`, `BreadcrumbList`, `WebSite` : 24 blocs JSON-LD valides (vérifié le 29/11/2026). L'adresse s'ajoutera d'elle-même une fois fournie (D5)
 - [x] Liens `tel:` cliquables (en-tête, menu mobile, hero, bandeau d'appel à l'action, soumission, À propos, pied de page) via `telHref`
 - [x] Title, description, canonical, hreflang et Open Graph par page (aucun title en double). Descriptions de plus de 160 caractères (accueil 199, Entretien ménager 217, Notre méthode 196, Peinture 173, À propos 163) : à raccourcir avec l'accord du client
+- [x] Google Search Console : balise de validation (`site.googleSiteVerification`, propriété `https://sav3group.com/`, 29/11/2026). Google affichait encore l'ancien titre « SAV3 Corporation Ottawa Ltd » (copie de l'ancien site) : soumettre le sitemap et demander l'indexation des pages principales
 - [~] Audit SEO du site fait le 29/11/2026 (liens internes, H1, JSON-LD, images, Lighthouse SEO 100). Reste l'audit `seo-local` complet (profil d'entreprise Google, annuaires), une fois l'adresse (D5) et le profil Google disponibles
 
 ## Lot 4 — Conformité  `[!]`  → `/lot-4`
