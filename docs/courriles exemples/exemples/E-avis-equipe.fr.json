@@ -1,0 +1,19 @@
+{
+  "site": "sav3group.com",
+  "siteUrl": "https://sav3group.com",
+  "date": "29 novembre 2026 à 9 h 42",
+  "langue": "Français",
+  "prenomInitiale": "Julie L.",
+  "initiales": "JL",
+  "ville": "Aylmer",
+  "service": "Entretien résidentiel",
+  "note": 4,
+  "etoilesPleines": "★★★★",
+  "etoilesVides": "☆",
+  "commentaire": "Ménage aux deux semaines depuis le printemps. Équipe fiable et discrète. Un petit oubli au début, corrigé dès qu'on l'a signalé.",
+  "nomComplet": "Julie Lavoie",
+  "courriel": "julie.lavoie@exemple.com",
+  "lienPublier": "https://sav3group.com/admin/avis/confirmer?action=publier&jeton=EXEMPLE",
+  "lienRefuser": "https://sav3group.com/admin/avis/confirmer?action=refuser&jeton=EXEMPLE",
+  "_exemple": "Données FICTIVES pour les aperçus uniquement."
+}

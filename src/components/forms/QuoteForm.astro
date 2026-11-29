@@ -6,6 +6,7 @@ import Consent from './Consent.astro';
 import Icon from '../Icon.astro';
 import { useT } from '../../i18n';
 import type { Lang } from '../../i18n/routes';
+import { site } from '../../config/site';
 
 interface Props {
   lang: Lang;
@@ -14,6 +15,10 @@ const { lang } = Astro.props;
 const t = useT(lang);
 const q = t.quote;
 const f = t.forms;
+const pq = q.painting;
+/** Photos du projet de peinture : envoyées par courriel, pas de champ fichier (D28). Sans courriel configuré, la phrase est masquée. */
+const email = site.contact.email;
+const [photosBefore, photosAfter] = pq.photosNote.split('{email}');
 ---
 
 <div class="form-card">
@@ -39,6 +44,22 @@ const f = t.forms;
 
     <section class="form__step" data-step aria-labelledby="quote-step-2">
       <h3 id="quote-step-2" class="form__step-title" data-step-title tabindex="-1">{q.steps[1]}</h3>
+      {/* Projet de peinture (lot 9) : visible sans JavaScript ; avec JavaScript, affiché seulement si « Peinture » est choisi. */}
+      <fieldset class="form__group" id="q-painting" data-show-when="service" data-show-value={pq.trigger}>
+        <legend class="form__group-title">{pq.legend}</legend>
+        <p class="field__hint form__group-hint" data-nojs-only>{pq.noJsHint}</p>
+        <ChoiceGroup id="q-paint-zone" name="peinture_zone[]" type="checkbox" legend={pq.zone} options={pq.zones} optionalLabel={t.common.optional} />
+        <ChoiceGroup id="q-paint-place" name="peinture_lieu" legend={pq.place} options={pq.places} optionalLabel={t.common.optional} />
+        <Field id="q-paint-size" name="peinture_surface" label={pq.size} placeholder={pq.sizePlaceholder} maxlength={120} optionalLabel={t.common.optional} />
+        {
+          email && (
+            <p class="form__note form__group-note">
+              <Icon name="image" />
+              <span>{photosBefore}<a href={`mailto:${email}`}>{email}</a>{photosAfter}</span>
+            </p>
+          )
+        }
+      </fieldset>
       <ChoiceGroup id="q-city" name="ville" legend={q.fields.city} options={q.cities} required />
       <div class="field-row">
         <Field id="q-area" name="superficie" label={q.fields.area} hint={q.fields.areaHint} placeholder={q.areaPlaceholder} maxlength={80} optionalLabel={t.common.optional} />

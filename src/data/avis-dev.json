@@ -1,0 +1,202 @@
+[
+  {
+    "prenom": "Marie",
+    "initialeNom": "T",
+    "ville": "Gatineau",
+    "service": "commercial",
+    "note": 5,
+    "commentaire": "L'équipe passe chaque soir après la fermeture de nos bureaux. Tout est propre le matin et on peut joindre directement la direction quand on a une demande particulière.",
+    "date": "2026-11",
+    "langue": "fr"
+  },
+  {
+    "prenom": "Karim",
+    "initialeNom": "B",
+    "ville": "Ottawa",
+    "service": "peinture",
+    "note": 5,
+    "commentaire": "Ils ont repeint notre salon et deux chambres en deux jours, et ont tout laissé propre derrière eux. Travail soigné, horaires respectés.",
+    "date": "2026-11",
+    "langue": "fr"
+  },
+  {
+    "prenom": "Julie",
+    "initialeNom": "L",
+    "ville": "Aylmer",
+    "service": "residentiel",
+    "note": 4,
+    "commentaire": "Ménage aux deux semaines depuis le printemps. Équipe fiable et discrète. Un petit oubli au début, corrigé dès qu'on l'a signalé.",
+    "date": "2026-10",
+    "langue": "fr"
+  },
+  {
+    "prenom": "Daniel",
+    "initialeNom": "R",
+    "ville": "",
+    "service": "industriel",
+    "note": 5,
+    "commentaire": "Le lavage des planchers de l'entrepôt est planifié autour de nos quarts de travail. Aucun arrêt des opérations depuis le début du contrat.",
+    "date": "2026-10",
+    "langue": "fr"
+  },
+  {
+    "prenom": "Sarah",
+    "initialeNom": "M",
+    "ville": "Kanata",
+    "service": "residentiel",
+    "note": 5,
+    "commentaire": "Move-out cleaning was excellent. Our landlord was impressed and we got our full deposit back.",
+    "date": "2026-10",
+    "langue": "en"
+  },
+  {
+    "prenom": "Nathalie",
+    "initialeNom": "G",
+    "ville": "Hull",
+    "service": "commercial",
+    "note": 5,
+    "commentaire": "Service fiable pour notre clinique. Les salles d'attente et les toilettes sont impeccables, et l'équipe respecte nos consignes.",
+    "date": "2026-09",
+    "langue": "fr"
+  },
+  {
+    "prenom": "Patrick",
+    "initialeNom": "C",
+    "ville": "Orléans",
+    "service": "commercial",
+    "note": 4,
+    "commentaire": "Décapage et cirage des planchers de notre commerce : le plancher brille comme neuf. Un peu de retard le premier jour, sinon parfait.",
+    "date": "2026-09",
+    "langue": "fr"
+  },
+  {
+    "prenom": "Mei",
+    "initialeNom": "C",
+    "ville": "Nepean",
+    "service": "residentiel",
+    "note": 5,
+    "commentaire": "I use them for my Airbnb turnovers. Fast, reliable, and my guests mention how clean the place is in their reviews.",
+    "date": "2026-09",
+    "langue": "en"
+  },
+  {
+    "prenom": "Geneviève",
+    "initialeNom": "P",
+    "ville": "Chelsea",
+    "service": "peinture",
+    "note": 5,
+    "commentaire": "Peinture des espaces communs de notre copropriété. Les résidents ont été avisés et les planchers étaient bien protégés.",
+    "date": "2026-08",
+    "langue": "fr"
+  },
+  {
+    "prenom": "Mohamed",
+    "initialeNom": "H",
+    "ville": "Gatineau",
+    "service": "residentiel",
+    "note": 5,
+    "commentaire": "Grand ménage avant la vente de notre maison. Fenêtres, armoires, plinthes : tout était parfait pour les visites.",
+    "date": "2026-08",
+    "langue": "fr"
+  },
+  {
+    "prenom": "James",
+    "initialeNom": "W",
+    "ville": "Ottawa",
+    "service": "commercial",
+    "note": 4,
+    "commentaire": "Reliable evening cleaning for our office. Good communication with the supervisor when we needed extra work before an event.",
+    "date": "2026-08",
+    "langue": "en"
+  },
+  {
+    "prenom": "Isabelle",
+    "initialeNom": "R",
+    "ville": "Cantley",
+    "service": "residentiel",
+    "note": 5,
+    "commentaire": "Très contente du ménage régulier. Ils sont à l'heure, gentils et très doux avec nos animaux.",
+    "date": "2026-07",
+    "langue": "fr"
+  },
+  {
+    "prenom": "Stéphane",
+    "initialeNom": "B",
+    "ville": "Buckingham",
+    "service": "industriel",
+    "note": 4,
+    "commentaire": "Dégraissage des sols de notre atelier : beaucoup plus sécuritaire pour nos employés. Équipe sérieuse qui respecte les règles du site.",
+    "date": "2026-07",
+    "langue": "fr"
+  },
+  {
+    "prenom": "Annie",
+    "initialeNom": "L",
+    "ville": "Gatineau",
+    "service": "peinture",
+    "note": 5,
+    "commentaire": "Logement repeint entre deux locataires, rapidement, et le nettoyage final était inclus. Un vrai plus pour un propriétaire.",
+    "date": "2026-06",
+    "langue": "fr"
+  },
+  {
+    "prenom": "Raj",
+    "initialeNom": "P",
+    "ville": "Barrhaven",
+    "service": "peinture",
+    "note": 4,
+    "commentaire": "Clean lines, no drips and all the furniture was covered. Took one extra day, but the result was worth it.",
+    "date": "2026-06",
+    "langue": "en"
+  },
+  {
+    "prenom": "Chantal",
+    "initialeNom": "B",
+    "ville": "Hull",
+    "service": "commercial",
+    "note": 5,
+    "commentaire": "Nettoyage après les travaux de rénovation de nos locaux : de la poussière partout avant, plus rien après. Merci à toute l'équipe !",
+    "date": "2026-05",
+    "langue": "fr"
+  },
+  {
+    "prenom": "Éric",
+    "initialeNom": "G",
+    "ville": "Ottawa",
+    "service": "commercial",
+    "note": 5,
+    "commentaire": "Le lavage des tapis de nos salles de réunion a fait une vraie différence. Je recommande sans hésiter.",
+    "date": "2026-05",
+    "langue": "fr"
+  },
+  {
+    "prenom": "Olivia",
+    "initialeNom": "S",
+    "ville": "Gloucester",
+    "service": "residentiel",
+    "note": 4,
+    "commentaire": "Deep cleaning before we moved in. Very thorough in the kitchen and bathrooms. A couple of spots on the windows, fixed on request.",
+    "date": "2026-04",
+    "langue": "en"
+  },
+  {
+    "prenom": "Valérie",
+    "initialeNom": "O",
+    "ville": "Aylmer",
+    "service": "residentiel",
+    "note": 5,
+    "commentaire": "Lavage des vitres intérieures et extérieures accessibles, sans aucune trace. Je referai appel à eux au printemps.",
+    "date": "2026-04",
+    "langue": "fr"
+  },
+  {
+    "prenom": "Youssef",
+    "initialeNom": "B",
+    "ville": "Gatineau",
+    "service": "industriel",
+    "note": 5,
+    "commentaire": "Nettoyage des quais de chargement chaque semaine, toujours bien fait. Très bon suivi de la part du responsable.",
+    "date": "2026-03",
+    "langue": "fr"
+  }
+]

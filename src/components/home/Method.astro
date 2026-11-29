@@ -6,20 +6,45 @@ import { useT } from '../../i18n';
 import { path, type Lang } from '../../i18n/routes';
 import { site } from '../../config/site';
 
+/** Textes de la section. Par défaut : méthode d'entretien de l'accueil (`home.method`). */
+export interface MethodContent {
+  /** Facultatif : omis sur la page « Notre méthode », où le H1 et l'introduction sont dans l'en-tête de page. */
+  eyebrow?: string;
+  title: readonly string[];
+  lead?: string;
+  steps: readonly string[];
+  cta: string;
+  imageAlt: string;
+  seal: string;
+}
+
 interface Props {
   lang: Lang;
+  content?: MethodContent;
+  /** Ancre de la section (par défaut `anchors.method`, visée par le menu). */
+  id?: string;
 }
-const { lang } = Astro.props;
+const { lang, content, id } = Astro.props;
 const t = useT(lang);
-const m = t.home.method;
+const m = content ?? t.home.method;
+const sectionId = id ?? t.anchors.method;
+const titleId = `${sectionId}-title`;
+
+/*
+ * `sizes` = largeur réellement affichée de la photo (3:2) recadrée en object-fit: cover.
+ * - ≥ 81em : cadre 4:5 de 568 × 710 px → photo 1065 px.
+ * - 64em à 81em : cadre = (100vw − 80px − 6vw) / 2, photo = cadre × 1,875.
+ * - < 64em : cadre 4:3 pleine largeur (≈ 92vw) → photo ≈ 104vw.
+ */
+const methodSizes = '(min-width: 81em) 1065px, (min-width: 64em) calc(88vw - 75px), 104vw';
 ---
 
-<section id={t.anchors.method} class="section section--dark method" aria-labelledby="method-title">
+<section id={sectionId} class="section section--dark method" aria-labelledby={titleId}>
   <div class="container method__grid">
     <div class="method__copy">
-      <p class="eyebrow">{m.eyebrow}</p>
-      <h2 id="method-title">{m.title[0]}<br /><span class="accent">{m.title[1]}</span></h2>
-      <p class="method__lead">{m.lead}</p>
+      {m.eyebrow && <p class="eyebrow">{m.eyebrow}</p>}
+      <h2 id={titleId}>{m.title[0]}<br /><span class="accent">{m.title[1]}</span></h2>
+      {m.lead && <p class="method__lead">{m.lead}</p>}
 
       <ol class="steps" role="list">
         {
@@ -28,10 +53,7 @@ const m = t.home.method;
               <span class="step__num" aria-hidden="true">
                 0{i + 1}
               </span>
-              <div>
-                <h3>{step.title}</h3>
-                <p>{step.text}</p>
-              </div>
+              <h3>{step}</h3>
             </li>
           ))
         }
@@ -49,8 +71,8 @@ const m = t.home.method;
           src={roomImage}
           alt={m.imageAlt}
           width={960}
-          widths={[480, 720, 960]}
-          sizes="(min-width: 64em) 40vw, 100vw"
+          widths={[640, 960, 1280, 1600, 2160]}
+          sizes={methodSizes}
           formats={['avif', 'webp']}
         />
       </div>
@@ -91,8 +113,9 @@ const m = t.home.method;
     position: relative;
     display: grid;
     grid-template-columns: 3.25rem 1fr;
+    align-items: center;
     gap: 1.25rem;
-    padding-bottom: 1.75rem;
+    padding-bottom: 1.5rem;
   }
   /* Ligne de liaison entre les étapes */
   .step:not(:last-child)::before {
@@ -116,13 +139,7 @@ const m = t.home.method;
     font-weight: 800;
   }
   .step h3 {
-    margin-top: 0.35rem;
     font-size: 1.125rem;
-  }
-  .step p {
-    margin-top: 0.35rem;
-    color: #b9c8da;
-    font-size: var(--fs-sm);
   }
   .method__cta {
     margin-top: 1rem;

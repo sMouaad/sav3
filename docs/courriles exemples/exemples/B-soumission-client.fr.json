@@ -1,0 +1,35 @@
+{
+  "telephoneEntreprise": "+1 (647) 914-0426",
+  "telephoneEntrepriseLien": "+16479140426",
+  "site": "sav3group.com",
+  "siteUrl": "https://sav3group.com",
+  "prenom": "Marie",
+  "lignes": [
+    {
+      "libelle": "Service",
+      "valeur": "Entretien commercial"
+    },
+    {
+      "libelle": "Type de site",
+      "valeur": "Bureaux"
+    },
+    {
+      "libelle": "Ville",
+      "valeur": "Gatineau"
+    },
+    {
+      "libelle": "Superficie approximative",
+      "valeur": "4 000 pi²"
+    },
+    {
+      "libelle": "Fréquence souhaitée",
+      "valeur": "3 fois par semaine"
+    },
+    {
+      "libelle": "Moment préféré",
+      "valeur": "En soirée"
+    }
+  ],
+  "message": "Bonjour,\nNous cherchons une équipe pour l'entretien de nos bureaux en soirée.\nL'accès se fait par la porte arrière après 18 h.",
+  "_exemple": "Données FICTIVES pour les aperçus uniquement."
+}

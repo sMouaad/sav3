@@ -1,0 +1,28 @@
+Merci, {{prenom}} !
+
+Votre demande de soumission a bien été envoyée à notre équipe.
+
+LA SUITE
+
+1. Nous étudions votre demande
+   Selon le type de site, nous pouvons vous joindre pour préciser certains points.
+
+2. Visite d'évaluation au besoin
+   Pour un site commercial ou un projet particulier, une visite permet d'évaluer les surfaces et les accès.
+
+3. Vous recevez une proposition
+   La soumission précise l'étendue des tâches, la fréquence et les conditions.
+
+RÉCAPITULATIF DE VOTRE DEMANDE
+{{#each lignes}}{{this.libelle}} : {{this.valeur}}
+{{/each}}
+{{#if message}}VOTRE MESSAGE
+{{message}}
+
+{{/if}}Une question ? Répondez simplement à ce courriel ou écrivez-nous à info@sav3group.com.
+Téléphone : {{telephoneEntreprise}}
+
+------------------------------------------------------------
+SAV3GROUP · Entretien ménager commercial et résidentiel à Ottawa, Gatineau et leurs régions environnantes.
+Vous recevez ce courriel à la suite de votre demande de soumission sur notre site.
+{{siteUrl}}

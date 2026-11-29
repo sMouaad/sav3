@@ -2,7 +2,10 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import PageHero from '../components/PageHero.astro';
 import CtaBand from '../components/CtaBand.astro';
+import { Picture } from 'astro:assets';
 import Icon from '../components/Icon.astro';
+import { serviceItemPhotos, type ServiceItemPhoto } from '../config/service-photos';
+import heroImage from '../assets/photos/services/commercial/commerces-bureaux.jpg';
 import { useT } from '../i18n';
 import { path, type Lang } from '../i18n/routes';
 
@@ -12,8 +15,30 @@ interface Props {
 const { lang } = Astro.props;
 const t = useT(lang);
 const s = t.services;
-const anchorFor = (key: string) => t.anchors[key as 'commercial' | 'residential' | 'specialized'];
+const anchorFor = (key: string) => t.anchors[key as 'commercial' | 'residential' | 'industrial'];
 const badgeTone = ['hex-badge--navy', '', 'hex-badge--gold'];
+
+/** Prestation : `photo` et `imageAlt` sont absents pour les prestations sans photo (Industriel). */
+type ServiceItem = { title: string; text: string; photo?: string; imageAlt?: string };
+const itemsOf = (group: { items: readonly ServiceItem[] }): readonly ServiceItem[] => group.items;
+
+/** Une clé `photo` inconnue fait échouer le build plutôt que d'afficher une tuile vide. */
+const photoFor = (key: string | undefined) => {
+  if (!key) return null;
+  const photo = serviceItemPhotos[key as ServiceItemPhoto];
+  if (!photo) throw new Error(`Photo de prestation inconnue : « ${key} » (voir src/config/service-photos.ts)`);
+  return photo;
+};
+
+/*
+ * Tuiles photo : photo + titre seulement (demande client du 24/11/2026 : pas d'explication sur les tuiles ;
+ * étendu à toutes les prestations, Industriel compris ; les textes `text` restent dans fr.ts/en.ts).
+ * La tuile est en 4:3 et la photo en 16:9, recadrée en `object-fit: cover` : elle est donc affichée
+ * à « largeur de tuile × 4/3 ». Largeur de tuile : ~92vw (mobile, 1 colonne), ~45vw (40–64em, 2 colonnes),
+ * ~24vw (64–76em, 2 colonnes dans la colonne droite), 323 px au-delà (conteneur plafonné).
+ */
+const itemSizes = '(min-width: 76em) 440px, (min-width: 64em) 34vw, (min-width: 40em) 60vw, 125vw';
+const itemWidths = [480, 760, 1100, 1520];
 ---
 
 <BaseLayout
@@ -23,7 +48,14 @@ const badgeTone = ['hex-badge--navy', '', 'hex-badge--gold'];
   description={s.description}
   breadcrumbs={[{ name: t.nav.services, href: path('services', lang) }]}
 >
-  <PageHero lang={lang} eyebrow={s.eyebrow} title={s.heading} lead={s.lead} crumb={t.nav.services}>
+  <PageHero
+    lang={lang}
+    eyebrow={s.eyebrow}
+    title={s.heading}
+    lead={s.lead}
+    crumb={t.nav.services}
+    image={{ src: heroImage, alt: s.imageAlt, side: 'start', class: 'hero-services__img' }}
+  >
     <nav class="jump" aria-label={s.jumpLabel}>
       <ul role="list">
         {
@@ -48,33 +80,47 @@ const badgeTone = ['hex-badge--navy', '', 'hex-badge--gold'];
             <span class:list={['hex-badge', badgeTone[i]]}>
               <Icon name={cat.icon} />
             </span>
-            <p class="eyebrow">0{i + 1} / {cat.short}</p>
             <h2 id={`${cat.key}-title`}>{cat.name}</h2>
+            <p class="category__heading">{cat.heading}</p>
             <p class="category__lead">{cat.intro}</p>
-            <div class="notice notice--info">
-              <Icon name="info" />
-              <p>
-                <strong>{s.noteLabel}.</strong> {cat.note}
-              </p>
-            </div>
             <a class="btn" href={path('quote', lang)}>
               {s.quoteFor}
               <Icon name="arrowRight" />
             </a>
           </div>
 
-          <ul class="services" role="list">
-            {cat.services.map((service) => (
-              <li class="service" data-reveal>
-                <span class="service__icon">
-                  <Icon name={service.icon} />
-                </span>
-                <h3>{service.title}</h3>
-                <p>{service.text}</p>
-                <span class="tag">{service.tag}</span>
-              </li>
+          <div class="category__groups">
+            {cat.groups.map((group) => (
+              <div class="group">
+                {group.title && <h3 class="group__title">{group.title}</h3>}
+                <ul class:list={['items', { 'items--photo': itemsOf(group).some((item) => item.photo) }]} role="list">
+                  {itemsOf(group).map((item) => {
+                    const photo = photoFor(item.photo);
+                    return (
+                      <li class:list={['item', { 'item--photo': photo }]}>
+                        {photo && (
+                          <Picture
+                            src={photo}
+                            alt={item.imageAlt ?? ''}
+                            width={1100}
+                            widths={itemWidths.filter((w) => w <= photo.width)}
+                            sizes={itemSizes}
+                            formats={['avif', 'webp']}
+                            loading="lazy"
+                            decoding="async"
+                            class={`item__img item__img--${item.photo}`}
+                          />
+                        )}
+                        <div class="item__body">
+                          <p class="item__title">{item.title}</p>
+                        </div>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
             ))}
-          </ul>
+          </div>
         </div>
       </section>
     ))
@@ -114,6 +160,10 @@ const badgeTone = ['hex-badge--navy', '', 'hex-badge--gold'];
   .jump :global(svg) {
     color: var(--blue-600);
   }
+  /* Photo du hero : la préposée est dans le tiers droit, le texte à gauche (bureau) ou en bas (mobile). */
+  :global(.hero-services__img) {
+    object-position: 78% 30%;
+  }
   .category__grid {
     display: grid;
     gap: 2.5rem;
@@ -124,66 +174,121 @@ const badgeTone = ['hex-badge--navy', '', 'hex-badge--gold'];
   .category__intro h2 {
     font-size: clamp(1.9rem, 1.4rem + 2vw, 2.75rem);
   }
-  .category__lead {
-    margin: 1rem 0 1.5rem;
-    color: var(--muted);
+  .category__heading {
+    margin-top: 1rem;
+    color: var(--navy-800);
     font-size: var(--fs-lead);
+    font-weight: 700;
+  }
+  .category__lead {
+    margin-top: 0.75rem;
+    color: var(--muted);
   }
   .category__intro .btn {
     margin-top: 1.75rem;
   }
-  .services {
+  .category__groups {
     display: grid;
+    gap: 2.5rem;
+  }
+  .group__title {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin-bottom: 0.5rem;
+    font-size: var(--fs-h3);
+  }
+  /* Puce hexagonale or, reprise du logo */
+  .group__title::before {
+    content: '';
+    flex: none;
+    width: 0.7rem;
+    height: 0.8rem;
+    background: var(--gold-500);
+    clip-path: var(--hex);
+  }
+  .items {
+    display: grid;
+    column-gap: 2rem;
+  }
+  .item {
+    padding: 1.1rem 0 1.2rem;
+    border-top: 1px solid var(--line-strong);
+  }
+  .item__title {
+    color: var(--ink);
+    font-weight: 750;
+    line-height: 1.35;
+  }
+
+  /* ---------- Prestation avec photo en fond ---------- */
+  .items--photo {
     gap: 1rem;
   }
-  .service {
+  .item--photo {
+    position: relative;
+    isolation: isolate;
     display: flex;
     flex-direction: column;
-    gap: 0.6rem;
-    padding: 1.6rem;
-    border: 1px solid var(--line);
-    border-radius: var(--radius-lg);
-    background: var(--surface);
-    transition:
-      border-color 0.3s var(--ease),
-      box-shadow 0.3s var(--ease),
-      transform 0.3s var(--ease);
+    justify-content: flex-end;
+    overflow: hidden;
+    padding: 0;
+    border-top: 0;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--radius);
+    background: #2b8fc4;
   }
-  .service:hover {
-    transform: translateY(-3px);
-    border-color: var(--blue-300);
-    box-shadow: var(--shadow-md);
+  .item--photo :global(picture) {
+    display: contents;
   }
-  .service__icon {
-    display: grid;
-    place-items: center;
-    width: 2.75rem;
-    height: 2.75rem;
-    margin-bottom: 0.5rem;
-    border-radius: 0.8rem;
-    background: var(--blue-50);
-    color: var(--blue-700);
+  /* Voile bleu uniforme par-dessus la photo (sous le titre) : la photo reste lisible, teintée de bleu */
+  .item--photo::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: rgb(43 143 196 / 0.6);
+    pointer-events: none;
   }
-  .service__icon :global(svg) {
-    width: 1.35rem;
-    height: 1.35rem;
+  .item--photo :global(.item__img) {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    /* Sur la plupart des photos, la personne est dans le tiers droit */
+    object-position: 72% 50%;
   }
-  .service h3 {
-    font-size: 1.125rem;
+  /* Photos où le geste est au centre ou à gauche */
+  .item--photo :global(.item__img--decapage-cirage),
+  .item--photo :global(.item__img--airbnb-courte-duree) {
+    object-position: 45% 50%;
   }
-  .service p {
-    color: var(--muted);
-    font-size: var(--fs-sm);
+  .item--photo :global(.item__img--avant-location),
+  .item--photo :global(.item__img--lavage-vitres),
+  .item--photo :global(.item__img--menage-regulier) {
+    object-position: 58% 50%;
   }
-  .service .tag {
-    align-self: flex-start;
-    margin-top: auto;
+  /* Le voile est porté par le bloc du titre, il suit donc sa hauteur (titre sur 1 à 3 lignes).
+     Sous le titre, le marine est opaque à ≥ 84 % : sur le pire fond (blanc), le titre blanc
+     est à ≈ 10:1. Le contraste AA ne dépend pas de la photo. */
+  .item--photo .item__body {
+    padding: 3.5rem 1.25rem 1.15rem;
+    background: linear-gradient(
+      to top,
+      rgb(11 30 66 / 0.94) 0%,
+      rgb(11 30 66 / 0.84) calc(100% - 3.5rem),
+      rgb(11 30 66 / 0) 100%
+    );
   }
-  .service p + .tag {
-    margin-top: 0.75rem;
+  .item--photo .item__title {
+    color: #fff;
+    font-size: var(--fs-h4);
   }
+
   @media (min-width: 40em) {
-    .services {
+    .items {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }

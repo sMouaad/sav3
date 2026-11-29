@@ -5,8 +5,8 @@
  */
 export const fr = {
   meta: {
-    siteName: 'SAV3 Corporation Ottawa Ltd',
-    ogImageAlt: 'SAV3 Corporation Ottawa Ltd — Power • Passion • Integrity',
+    siteName: 'SAV3GROUP',
+    ogImageAlt: 'Logo SAV3GROUP et slogan « Des espaces impeccables. Une confiance durable. » : entretien ménager commercial, résidentiel et industriel à Ottawa, Gatineau et leurs régions environnantes, au Québec et en Ontario',
   },
 
   common: {
@@ -21,45 +21,75 @@ export const fr = {
     backHome: "Retour à l'accueil",
     home: 'Accueil',
     breadcrumb: "Fil d'Ariane",
-    homeAria: 'SAV3 Corporation Ottawa Ltd, accueil',
+    homeAria: 'SAV3GROUP, accueil',
     optional: 'facultatif',
   },
 
   anchors: {
     sectors: 'secteurs',
     method: 'methode',
-    about: 'a-propos',
     faq: 'faq',
     commercial: 'commercial',
     residential: 'residentiel',
-    specialized: 'specialise',
+    industrial: 'industriel',
   },
 
   nav: {
-    services: 'Services',
+    /** « Entretien ménager » : page /entretien-menager/ (anciennement « Services », 28/11/2026). */
+    services: 'Entretien ménager',
     sectors: 'Secteurs',
     method: 'Notre méthode',
+    painting: 'Peinture',
+    /** Menu déroulant de l'en-tête qui regroupe Entretien ménager et Peinture (D36). */
+    servicesMenu: 'Services',
     about: 'À propos',
     careers: 'Carrières',
   },
 
+  /**
+   * Les trois catégories de services.
+   * Textes fournis par le client : docs/contenu/services-fr.md (ne pas réécrire le fond).
+   * `groups[].title` vide : liste sans sous-titre.
+   * `items[].photo` : photo de fond de la prestation (clé de `serviceItemPhotos`, src/config/service-photos.ts) ;
+   *   `items[].imageAlt` la décrit. Sans `photo`, seul le titre s'affiche. `text` n'est plus affiché sur /services/ (D21).
+   */
   categories: [
     {
       key: 'commercial',
       icon: 'building',
       name: 'Commercial et institutionnel',
       short: 'Commercial',
-      summary: "Bureaux, commerces, cliniques, entrepôts et immeubles : un entretien planifié selon le rythme de vos activités.",
-      highlights: ['Bureaux et espaces administratifs', 'Magasins et grandes surfaces', 'Cliniques et cabinets', "Préposé à l'entretien de jour"],
-      intro: "Un programme d'entretien régulier, organisé selon vos horaires, l'achalandage et les exigences propres à chaque site.",
-      note: "En milieu de soins, nos interventions portent sur les zones non critiques — accueil, bureaux, salles d'attente et surfaces courantes — selon les protocoles applicables.",
-      services: [
-        { icon: 'briefcase', title: 'Bureaux et espaces administratifs', text: 'Postes de travail, salles de réunion, réceptions, cuisines, salles de pause, sanitaires et espaces communs.', tag: 'Entretien régulier' },
-        { icon: 'store', title: 'Magasins et grandes surfaces', text: 'Allées de vente, entrées, caisses, zones de produits frais, arrière-boutiques, entrepôts et toilettes.', tag: 'Commerce de détail' },
-        { icon: 'stethoscope', title: 'Cliniques et cabinets', text: "Entretien des aires d'accueil, bureaux, salles d'attente et surfaces courantes selon les protocoles applicables.", tag: 'Milieux de soins non critiques' },
-        { icon: 'warehouse', title: 'Entrepôts et installations', text: 'Nettoyage des zones de circulation, espaces de travail, salles du personnel et surfaces accessibles.', tag: 'Sites industriels légers' },
-        { icon: 'buildings', title: 'Immeubles et copropriétés', text: "Halls d'entrée, ascenseurs, couloirs, escaliers, vitres intérieures et parties communes.", tag: 'Gestion immobilière' },
-        { icon: 'userCheck', title: "Préposé à l'entretien de jour", text: "Présence sur place pour l'entretien continu des toilettes, poubelles, entrées et lieux achalandés.", tag: 'Service « day porter »' },
+      heading: "Nos services d'entretien ménager commercial",
+      intro:
+        "SAV3GROUP offre des services de nettoyage et d'entretien des planchers pour les commerces, les bureaux, les cliniques et les autres établissements commerciaux à Ottawa et à Gatineau. Que vous ayez besoin d'un entretien régulier ou d'une remise en état ponctuelle, nous adaptons nos interventions à vos horaires et à l'achalandage de vos locaux.",
+      groups: [
+        {
+          title: 'Entretien et remise en état des planchers',
+          items: [
+            { photo: 'decapage-cirage', imageAlt: "Deux agents d'entretien dans une galerie commerciale : l'un passe une monobrosse sur le sol, l'autre étend le fini avec une vadrouille plate à côté d'un seau", title: 'Décapage et cirage', text: "Retrait des anciennes couches de fini et application d'un nouveau fini protecteur sur les revêtements compatibles, comme les carreaux de vinyle de composition (VCT)." },
+            { photo: 'polissage-lustrage', imageAlt: "Agent d'entretien poussant une polisseuse sur le sol brillant d'un hall vitré", title: 'Polissage et lustrage', text: 'Restauration de la brillance des planchers et atténuation des marques de passage.' },
+            { photo: 'lavage-mecanique', imageAlt: "Agent d'entretien ganté de bleu conduisant une autolaveuse dans l'allée d'un centre commercial", title: 'Lavage mécanique des planchers', text: "Nettoyage à l'autolaveuse des grandes surfaces, des allées commerciales et des zones à fort achalandage." },
+            { photo: 'nettoyage-profondeur-sols', imageAlt: "Agent d'entretien à genoux frottant la jonction entre le carrelage et la plinthe avec une brosse électrique compacte", title: 'Nettoyage en profondeur des sols', text: "Nettoyage des bordures, des coins et des zones difficiles d'accès où la saleté s'accumule." },
+            { photo: 'tapis-carpettes', imageAlt: "Agent d'entretien nettoyant la moquette d'un bureau avec la buse d'une extracteuse", title: 'Nettoyage des tapis et carpettes', text: 'Aspiration, traitement des taches et nettoyage en profondeur par extraction, selon le type de tapis.' },
+          ],
+        },
+        {
+          title: 'Nettoyage commercial régulier',
+          items: [
+            { photo: 'commerces-bureaux', imageAlt: "Agente d'entretien essuyant un bureau avec un chiffon en microfibre bleu, un aspirateur posé derrière elle", title: 'Commerces et bureaux', text: 'Dépoussiérage, aspiration, lavage des sols et vidage des poubelles.' },
+            { photo: 'toilettes-salles-pause', imageAlt: "Agent d'entretien essuyant le comptoir des lavabos d'une salle de toilettes avec un chiffon en microfibre", title: 'Toilettes et salles de pause', text: "Nettoyage des lavabos, cuvettes, comptoirs, tables, micro-ondes et planchers, avec réapprovisionnement des produits d'hygiène." },
+            { photo: 'entrees-espaces-communs', imageAlt: "Agente d'entretien passant une raclette sur la porte vitrée d'une entrée, au-dessus du tapis d'entrée", title: 'Entrées et espaces communs', text: "Nettoyage des portes vitrées, des tapis d'entrée, des couloirs et des aires d'accueil." },
+            { photo: 'desinfection-points-contact', imageAlt: "Agente d'entretien désinfectant la poignée d'une porte vitrée avec un vaporisateur et un chiffon bleu", title: 'Désinfection des points de contact', text: 'Entretien ciblé des poignées, interrupteurs, rampes et autres surfaces fréquemment touchées.' },
+            { photo: 'prepose-de-jour', imageAlt: "Agent d'entretien passant la vadrouille dans un hall d'accueil, à côté d'un panneau « sol glissant » et d'un chariot d'entretien", title: 'Service de préposé de jour (day porter)', text: "Vérifications pendant les heures d'ouverture, entretien des toilettes et des entrées, vidage des poubelles et intervention en cas de déversement." },
+          ],
+        },
+        {
+          title: 'Nettoyage spécialisé',
+          items: [
+            { photo: 'apres-construction', imageAlt: "Agent d'entretien masqué aspirant la poussière le long d'un mur, dans un local vide où restent des matériaux de rénovation", title: 'Nettoyage après construction ou rénovation', text: "Dépoussiérage des surfaces, nettoyage des vitres accessibles et lavage des planchers avant l'ouverture ou la réoccupation des locaux." },
+            { photo: 'profondeur-ponctuel', imageAlt: "Agent d'entretien accroupi frottant le pied d'un comptoir d'accueil avec une brosse électrique, à côté de son chariot", title: 'Nettoyage en profondeur ponctuel', text: 'Remise en état des espaces qui nécessitent un entretien plus poussé, notamment après des travaux, un déménagement ou une période de fort achalandage.' },
+          ],
+        },
       ],
     },
     {
@@ -67,80 +97,78 @@ export const fr = {
       icon: 'house',
       name: 'Résidentiel',
       short: 'Résidentiel',
-      summary: 'Maisons, condos et logements locatifs : un entretien régulier ou ponctuel, selon vos priorités.',
-      highlights: ['Ménage de maisons et de condos', 'Grand ménage en profondeur', 'Avant ou après un déménagement', 'Logements locatifs'],
-      intro: 'Un service attentif et discret, avec une liste de tâches établie selon votre domicile et votre rythme de vie.',
-      note: 'La liste des tâches, la fréquence et la durée de chaque visite sont convenues avec vous avant la première intervention.',
-      services: [
-        { icon: 'house', title: 'Ménage de maisons et de condos', text: 'Époussetage, surfaces, cuisine, salles de bain, sols, aspirateur et entretien des pièces de vie.', tag: 'Régulier ou ponctuel' },
-        { icon: 'sparkles', title: 'Grand ménage en profondeur', text: 'Nettoyage détaillé des plinthes, portes, surfaces accessibles, recoins, cuisines et sanitaires.', tag: 'Grand ménage saisonnier' },
-        { icon: 'truck', title: 'Avant ou après un déménagement', text: "Préparation d'un logement à l'arrivée ou au départ : armoires accessibles, surfaces, pièces et planchers.", tag: 'Entrée / sortie' },
-        { icon: 'paintRoller', title: 'Après des travaux résidentiels', text: "Enlèvement de la poussière fine et nettoyage des surfaces après rénovation, selon l'état des lieux.", tag: 'Après rénovation' },
-        { icon: 'key', title: 'Logements locatifs', text: 'Remise en état des espaces entre occupants ou séjours, selon un cahier des charges établi.', tag: 'Locations et gestionnaires' },
-        { icon: 'sliders', title: 'Entretien personnalisé', text: 'Priorités particulières, fréquence flexible et liste de tâches adaptée à votre domicile.', tag: 'Sur demande' },
+      heading: "Nos services d'entretien ménager résidentiel",
+      intro:
+        "SAV3GROUP offre des services de nettoyage pour les maisons, les condos, les appartements et les logements de courte durée à Ottawa, à Gatineau et dans d'autres secteurs de l'Ontario et du Québec.",
+      groups: [
+        {
+          title: '',
+          items: [
+            { photo: 'airbnb-courte-duree', imageAlt: "Agente d'entretien tendant un drap blanc sur un lit où sont posées des serviettes pliées", title: 'Nettoyage Airbnb et locations de courte durée', text: 'Ménage entre deux séjours, nettoyage de la cuisine et des salles de bain, changement de la literie fournie et préparation du logement pour les prochains voyageurs.' },
+            { photo: 'avant-location', imageAlt: "Agente d'entretien essuyant les tablettes d'une armoire dans un appartement vide", title: 'Nettoyage avant la mise en location', text: "Préparation des appartements et des condos avant les visites ou l'arrivée d'un nouveau locataire. Le service peut inclure le nettoyage des armoires, des électroménagers et des plinthes." },
+            { photo: 'demenagement', imageAlt: "Agente d'entretien passant une vadrouille plate sur le plancher d'une pièce vide, devant des boîtes de déménagement", title: 'Nettoyage avant ou après un déménagement', text: "Nettoyage des pièces, des placards, des salles de bain et des planchers avant l'emménagement ou après la remise des clés." },
+            { photo: 'menage-regulier', imageAlt: "Agente d'entretien passant l'aspirateur sur le tapis d'un salon", title: 'Ménage résidentiel régulier', text: 'Dépoussiérage, aspiration, lavage des sols et entretien de la cuisine et des salles de bain, selon la fréquence souhaitée.' },
+            { photo: 'grand-menage', imageAlt: "Agente d'entretien accroupie nettoyant une plinthe avec une brosse et un chiffon en microfibre", title: 'Grand ménage ponctuel', text: "Nettoyage approfondi des surfaces, des plinthes et des zones difficiles d'accès." },
+            { photo: 'lavage-vitres', imageAlt: "Agente d'entretien lavant une grande fenêtre avec une raclette, un seau bleu à ses pieds et un jardin à l'extérieur", title: 'Lavage de vitres résidentielles', text: 'Nettoyage des vitres intérieures et extérieures accessibles, des portes vitrées et des cadres.' },
+          ],
+        },
       ],
     },
     {
-      key: 'specialized',
-      icon: 'sparkles',
-      name: 'Nettoyage spécialisé',
-      short: 'Spécialisé',
-      summary: 'Après construction, planchers, tapis et vitres : des interventions ciblées, évaluées au cas par cas.',
-      highlights: ['Après construction et rénovation', 'Entretien des planchers', 'Tapis et moquettes', 'Vitres et surfaces vitrées accessibles'],
-      intro: "Des interventions ponctuelles ou planifiées qui demandent une méthode, un équipement et une évaluation propres à chaque projet.",
-      note: "Les vitres sont nettoyées lorsqu'elles sont accessibles, sans intervention en hauteur non prévue. Les méthodes pour les planchers et les tapis dépendent du revêtement et sont confirmées après évaluation.",
-      services: [
-        { icon: 'hardHat', title: 'Après construction et rénovation', text: 'Nettoyage initial et final : poussières, surfaces, vitrages accessibles, sols et préparation avant occupation.', tag: 'Chantiers achevés' },
-        { icon: 'layers', title: 'Entretien des planchers', text: "Balayage mécanisé, lavage à l'autorécureuse, décapage, cirage et remise en état selon le revêtement.", tag: 'Sols commerciaux' },
-        { icon: 'waves', title: 'Tapis et moquettes', text: "Aspiration approfondie, détachage et nettoyage selon la fibre, la méthode et l'équipement convenus.", tag: 'Sur évaluation' },
-        { icon: 'window', title: 'Vitres et surfaces vitrées', text: 'Portes vitrées, cloisons, vitrines et vitres intérieures accessibles, sans interventions en hauteur non prévues.', tag: 'Accessibilité à confirmer' },
-        { icon: 'sprayCan', title: 'Nettoyage en profondeur', text: 'Interventions ciblées sur les zones très sollicitées, les saletés accumulées et les espaces à remettre à niveau.', tag: 'Ponctuel' },
-        { icon: 'droplets', title: 'Entretien des sanitaires', text: "Nettoyage, approvisionnement, désinfection des points de contact et suivi de la propreté des salles d'eau.", tag: 'Selon protocole' },
+      key: 'industrial',
+      icon: 'warehouse',
+      name: 'Industriel',
+      short: 'Industriel',
+      heading: "Nos services d'entretien ménager industriel",
+      intro:
+        "SAV3GROUP offre des services de nettoyage pour les entrepôts, les centres de distribution, les ateliers et les installations industrielles à Ottawa, à Gatineau et dans d'autres secteurs de l'Ontario et du Québec. Nous adaptons nos interventions à vos horaires de production et aux zones de circulation de votre établissement.",
+      groups: [
+        {
+          title: '',
+          items: [
+            { photo: 'lavage-mecanique-industriel', imageAlt: "Agent d'entretien SAV3GROUP poussant une autolaveuse dans l'allée d'un entrepôt, entre des rayonnages chargés de palettes", title: 'Lavage mécanique des planchers', text: "Nettoyage à l'autolaveuse des sols en béton, des allées d'entrepôt et des zones de circulation." },
+            { photo: 'degraissage-sols', imageAlt: "Agent d'entretien SAV3GROUP frottant une tache d'huile sur le béton d'un atelier mécanique avec une brosse, près d'un panneau « sol glissant » et d'un chariot d'entretien", title: 'Dégraissage des sols', text: "Nettoyage ciblé des traces d'huile et de graisse sur les surfaces compatibles." },
+            { photo: 'quais-chargement', imageAlt: "Agent d'entretien SAV3GROUP balayant le sol en béton devant trois portes de quai de chargement", title: 'Nettoyage des quais de chargement', text: "Balayage et lavage des quais, des accès et des zones de réception et d'expédition." },
+            { photo: 'depoussierage-surfaces', imageAlt: "Agente d'entretien SAV3GROUP essuyant une tablette de rayonnage métallique avec un chiffon bleu dans un entrepôt", title: 'Dépoussiérage des surfaces accessibles', text: 'Entretien des rayonnages, des rebords et des surfaces de travail.' },
+            { photo: 'espaces-personnel', imageAlt: "Agente d'entretien SAV3GROUP essuyant une table dans la salle de pause d'une usine, à côté de la cuisinette et des casiers du personnel", title: 'Entretien des espaces du personnel', text: 'Nettoyage des bureaux, des vestiaires, des toilettes et des salles de pause.' },
+            { photo: 'apres-travaux-industriel', imageAlt: "Agent d'entretien SAV3GROUP aspirant la poussière le long d'un mur avec un aspirateur de chantier, dans un local vide au plancher de béton", title: 'Nettoyage après travaux', text: 'Élimination de la poussière et des résidus de travaux sur les surfaces et les planchers avant la remise en service des locaux.' },
+          ],
+        },
       ],
     },
   ],
 
   home: {
-    title: 'SAV3 Corporation Ottawa Ltd | Entretien ménager commercial et résidentiel à Ottawa–Gatineau',
+    title: 'SAV3GROUP | Entretien ménager commercial et résidentiel à Ottawa–Gatineau',
     description: "Entretien ménager commercial et résidentiel à Ottawa et Gatineau : bureaux, commerces, cliniques, immeubles, nettoyage après construction et entretien des planchers. Demandez une soumission gratuite.",
     hero: {
-      eyebrow: 'Entretien ménager · Ottawa et Gatineau',
-      title: ['Des espaces', 'impeccables.', 'Une confiance', 'durable.'],
-      lead: 'Nettoyage commercial et résidentiel adapté à chaque espace. Des équipes coordonnées, des méthodes rigoureuses et un service qui reflète vos exigences.',
-      secondary: 'Découvrir nos services',
-      points: ['Plans sur mesure', 'Suivi de la qualité', 'Commercial et résidentiel'],
-      imageAlt: "Préposée à l'entretien qui nettoie une fenêtre, gants et équipement de protection",
-      cardLabel: 'Notre engagement',
-      cardText: 'La qualité ne se promet pas seulement.',
-      cardStrong: 'Elle se vérifie.',
-      chip: 'Ottawa · Gatineau',
-    },
-    strip: [
-      { icon: 'building', title: 'Commercial et institutionnel', text: 'Petites et grandes superficies' },
-      { icon: 'house', title: 'Résidentiel', text: 'Maisons, condos et immeubles' },
-      { icon: 'calendar', title: 'Entretien flexible', text: 'Régulier ou ponctuel' },
-      { icon: 'shield', title: 'Qualité suivie', text: 'Vérifications et ajustements' },
-    ],
-    services: {
-      eyebrow: 'Nos services',
-      title: ['Un seul partenaire.', 'Des solutions complètes.'],
-      intro: "De l'entretien quotidien au nettoyage spécialisé, nous adaptons le travail à vos lieux, à vos horaires et à vos priorités.",
-      cardLink: 'Voir le détail',
-      footnote: "Une prestation particulière ? Les méthodes, l'équipement, la fréquence et la disponibilité sont confirmés lors de l'évaluation du projet.",
-      footnoteLink: 'Parlons-en',
+      /** Surtitre, titre, phrase d'accroche, bouton d'appel et sous-titres des métiers : maquette validée par le client (28/11/2026, D33). */
+      eyebrow: 'Ottawa · Gatineau · Québec et Ontario',
+      title: 'Des espaces impeccables, du plancher aux murs.',
+      lead: 'Entretien ménager et peinture : une seule équipe, un seul interlocuteur, une soumission claire.',
+      call: "Appeler l'équipe",
+      /** Sous-titre des deux cartes métiers (le nom vient de `nav`). */
+      trades: {
+        painting: 'Maisons · Copropriétés · Bureaux et commerces',
+        cleaning: 'Commercial · Résidentiel · Industriel',
+      },
+      /** Bouton vers l'entretien ménager (utilisé sur la page À propos). */
+      secondary: "Découvrir l'entretien ménager",
+      /** Deux photos côte à côte, séparées en diagonale : peinture/hero-accueil-peinture.jpg à gauche (fournie le 28/11/2026, D35), nettoyage-bureaux.jpg à droite. */
+      paintingAlt: 'Peintre en salopette et casquette blanches SAV3GROUP qui peint un mur blanc en bleu au rouleau, à côté d’un escabeau, d’un bac et d’un pot de peinture posés sur une bâche',
+      cleaningAlt: 'Préposée à l’entretien en polo noir SAV3GROUP qui essuie un bureau avec un chiffon en microfibre bleu, un chariot d’entretien derrière elle',
     },
     sectors: {
       eyebrow: "Secteurs d'activité",
       title: ['Chaque environnement\u00A0a', 'ses propres exigences.'],
       intro: 'Nous organisons les interventions selon les réalités de votre bâtiment et le rythme de vos activités.',
-      imageAlt: 'Corridor vitré et lumineux dans un immeuble de bureaux',
       items: [
-        { icon: 'briefcase', label: 'Professionnel', title: 'Bureaux et administration', text: 'Des espaces de travail accueillants et un entretien discret, en dehors ou pendant vos heures d’activité.' },
-        { icon: 'store', label: 'Commerce', title: 'Magasins et grandes surfaces', text: 'Planchers, entrées, caisses, sanitaires et arrière-boutiques.' },
-        { icon: 'stethoscope', label: 'Santé', title: 'Cliniques et services', text: "Propreté des zones d'accueil et des surfaces non critiques." },
-        { icon: 'house', label: 'Habitation', title: 'Résidences et copropriétés', text: "Maisons, appartements et espaces communs d'immeubles." },
-        { icon: 'hardHat', label: 'Chantier', title: 'Construction et rénovation', text: 'Nettoyage de fin de travaux et remise en état.' },
-        { icon: 'warehouse', label: 'Opérations', title: 'Entrepôts et sites multiservices', text: 'Nettoyage planifié, adapté aux opérations et à la sécurité.' },
+        { icon: 'store', label: 'Commerce', title: 'Magasins et grandes surfaces', text: 'Planchers, entrées, caisses, sanitaires et arrière-boutiques.', imageAlt: 'Supermarché aux planchers de béton poli, avec caisses, allées de produits et étals de fruits et légumes' },
+        { icon: 'briefcase', label: 'Professionnel', title: 'Bureaux et administration', text: 'Des espaces de travail accueillants et un entretien discret, en dehors ou pendant vos heures d’activité.', imageAlt: 'Corridor vitré et lumineux dans un immeuble de bureaux' },
+        { icon: 'stethoscope', label: 'Santé', title: 'Cliniques et services', text: "Propreté des zones d'accueil et des surfaces non critiques.", imageAlt: 'Hall d’accueil d’une clinique avec comptoir en bois clair, coin salon et grandes fenêtres' },
+        { icon: 'house', label: 'Habitation', title: 'Résidences et copropriétés', text: "Maisons, appartements et espaces communs d'immeubles.", imageAlt: 'Hall d’entrée d’un immeuble résidentiel avec banquette, ascenseurs et baie vitrée donnant sur la verdure' },
+        { icon: 'hardHat', label: 'Chantier', title: 'Construction et rénovation', text: 'Nettoyage de fin de travaux et remise en état.', imageAlt: 'Local vide aux planchers de béton poli après des travaux, avec des rouleaux de revêtement le long du mur' },
+        { icon: 'warehouse', label: 'Opérations', title: 'Entrepôts et sites multiservices', text: 'Nettoyage planifié, adapté aux opérations et à la sécurité.', imageAlt: 'Entrepôt avec portes de quai de chargement et rayonnages chargés de palettes' },
       ],
     },
     method: {
@@ -148,48 +176,48 @@ export const fr = {
       title: ['Bien nettoyer,', "c'est bien organiser."],
       lead: 'Notre approche repose sur des consignes claires, une bonne coordination du personnel et des contrôles adaptés aux lieux.',
       steps: [
-        { title: 'Visite et compréhension des besoins', text: "Nous évaluons les surfaces, les zones prioritaires, la fréquence et les contraintes d'accès." },
-        { title: 'Plan de nettoyage personnalisé', text: 'Nous définissons les tâches, les horaires, les produits et les équipements convenus.' },
-        { title: 'Exécution et supervision', text: 'Nous coordonnons les équipes et assurons le suivi des exigences de chaque site.' },
-        { title: 'Inspection et amélioration continue', text: 'Les observations et demandes de correction sont prises en compte pour maintenir la qualité.' },
+        'Visite et compréhension des besoins',
+        'Plan de nettoyage personnalisé',
+        'Exécution et supervision',
+        'Inspection et amélioration continue',
       ],
       cta: "Organiser une visite d'évaluation",
       imageAlt: 'Salle de réunion lumineuse et ordonnée',
       seal: 'La qualité au quotidien',
     },
-    experience: {
-      eyebrow: 'Expérience terrain',
-      title: ['Une expérience adaptée', 'aux environnements exigeants.'],
-      intro: 'Le suivi de plusieurs sites commerciaux demande de la rigueur, de la constance et une communication efficace.',
-      partners: {
-        label: 'Collaborations mentionnées',
-        title: 'Un travail fondé sur la confiance.',
-        text: 'Dans le cadre de ses activités, SAV3 mentionne des collaborations avec des acteurs du secteur du nettoyage.',
-        names: ['S&I Cleaning', 'United'],
-        pending: 'Les références et leur autorisation de publication sont à confirmer avant la mise en ligne définitive.',
+    /**
+     * « Pourquoi choisir SAV3GROUP ? » (D20) : remplace « Expérience terrain ».
+     * Raisons fournies par le client (24/11/2026), titres seuls. Retirées faute de confirmation :
+     * « Normes ISO » (aucune certification fournie) et « Proximité de notre bureau » (adresse non fournie, D5).
+     */
+    whyUs: {
+      title: ['Pourquoi choisir', 'SAV3GROUP ?'],
+      /** Chiffre fourni par le client (D23), précisé le 28/11/2026 : l'expérience de certains membres de l'équipe. `label` est la phrase complète lue par les lecteurs d'écran. */
+      experience: {
+        value: '+20',
+        unit: "ans d'expérience",
+        detail: 'pour certains membres de notre équipe',
+        label: "Plus de 20 ans d'expérience pour certains membres de notre équipe",
       },
-      venues: {
-        label: "Environnements d'intervention",
-        title: 'Des opérations variées.',
-        text: "Expérience opérationnelle déclarée dans des magasins et d'autres bâtiments recevant du public.",
-        brands: ['Walmart', 'Metro'],
-        genericBrands: ['Grandes surfaces', 'Épiceries'],
-        others: ['Cliniques', 'Administrations', 'Autres commerces'],
-        disclaimer: "Les enseignes sont citées comme lieux d'intervention ; cela n'implique pas de contrat direct, d'affiliation ou d'approbation de leur part.",
-      },
-    },
-    about: {
-      eyebrow: 'À propos',
-      title: ['SAV3 Corporation', 'Ottawa Ltd'],
-      lead: "Une entreprise de services d'entretien ménager qui privilégie la fiabilité, la coordination et la qualité de chaque intervention.",
-      text: 'Que vous gériez un magasin, des bureaux, un immeuble, un chantier ou une résidence, notre objectif est simple : construire un programme de nettoyage clair, adapté et durable.',
-      cta: 'Discuter de votre projet',
-      valuesLabel: 'Notre devise',
-      values: [
-        { name: 'Power', text: "La force d'agir" },
-        { name: 'Passion', text: 'Le souci du détail' },
-        { name: 'Integrity', text: 'Le respect des engagements' },
+      items: [
+        { icon: 'sliders', title: 'Service personnalisé' },
+        { icon: 'userCheck', title: 'Accès direct aux dirigeants' },
+        { icon: 'heart', title: 'Gentillesse et bienveillance' },
+        { icon: 'briefcase', title: 'Expertise et professionnalisme' },
+        { icon: 'clock', title: 'Réactivité et support continu' },
+        { icon: 'sprayCan', title: 'Équipement moderne' },
+        { icon: 'calendar', title: 'Flexibilité et adaptabilité' },
+        { icon: 'award', title: 'Réputation établie' },
+        /** Ajouté à la demande du client le 28/11/2026 (D34). */
+        { icon: 'clipboard', title: "Des préposés formés aux méthodes d'entretien professionnel" },
       ],
+    },
+    /** Bandeau des logos (lot 7, D16/D17). Les noms des entreprises sont dans src/config/partner-logos.ts. */
+    partners: {
+      title: 'Ils nous font confiance',
+      /** Nom de la zone de défilement, lu par les lecteurs d'écran. */
+      scrollLabel: 'Logos de nos collaborateurs',
+      pending: 'Les références et leur autorisation de publication sont à confirmer avant la mise en ligne définitive.',
     },
     faq: {
       eyebrow: 'Questions fréquentes',
@@ -197,7 +225,13 @@ export const fr = {
       intro: 'Voici les réponses aux questions les plus courantes avant de demander une soumission.',
       items: [
         { q: 'Offrez-vous des services commerciaux et résidentiels ?', a: "Oui. Nous étudions les besoins des entreprises, des gestionnaires d'immeubles et des particuliers dans la région d'Ottawa–Gatineau." },
-        { q: 'Quelles régions desservez-vous ?', a: 'Ottawa, Gatineau et les environs, selon la disponibilité des équipes. Indiquez votre ville dans la demande de soumission.' },
+        /** BROUILLON (lot 9, D26) : à valider par le client. */
+        {
+          q: 'Faites-vous aussi la peinture ?',
+          a: "Oui. Nous peignons maisons, logements, espaces communs de copropriétés, bureaux et commerces, et le nettoyage final est inclus.",
+          link: { label: 'Découvrir notre service de peinture', route: 'painting' },
+        },
+        { q: 'Quelles régions desservez-vous ?', a: 'Ottawa, Gatineau et leurs régions environnantes, au Québec et en Ontario. Indiquez votre ville dans la demande de soumission.' },
         { q: 'Peut-on réserver des nettoyages réguliers ou ponctuels ?', a: 'Oui. La fréquence peut être quotidienne, hebdomadaire, mensuelle ou ponctuelle selon vos besoins et les disponibilités confirmées.' },
         { q: 'Faites-vous le nettoyage après construction ?', a: "Nous évaluons les projets de nettoyage après travaux, y compris la poussière, les surfaces, les vitrages accessibles et les planchers. La soumission précise l'étendue des tâches." },
         { q: "Intervenez-vous en dehors des heures d'ouverture ?", a: "Les horaires d'intervention sont organisés selon les besoins du site, l'accès aux lieux et les disponibilités de l'équipe. Contactez-nous pour étudier votre demande." },
@@ -219,14 +253,103 @@ export const fr = {
   },
 
   services: {
-    title: 'Nos services | Entretien commercial, résidentiel et spécialisé | SAV3',
-    description: "Entretien de bureaux, commerces, cliniques et immeubles, ménage résidentiel, nettoyage après construction, planchers, tapis et vitres à Ottawa et Gatineau.",
-    eyebrow: 'Nos services',
+    title: 'Entretien ménager commercial, résidentiel et industriel | SAV3GROUP',
+    description: "Entretien ménager commercial, résidentiel et industriel à Ottawa et Gatineau : planchers, bureaux et commerces, nettoyage après construction, locations de courte durée, déménagements, entrepôts et quais de chargement.",
+    eyebrow: 'Entretien ménager',
     heading: "Des solutions d'entretien complètes",
-    lead: "Commercial, résidentiel ou spécialisé : chaque prestation est adaptée à vos lieux, à vos horaires et à vos priorités. L'étendue exacte des tâches est confirmée lors de l'évaluation.",
-    jumpLabel: 'Catégories de services',
-    noteLabel: 'Bon à savoir',
+    /** Photo de fond du hero (services/commercial/commerces-bureaux.jpg, aussi utilisée pour la tuile « Commerces et bureaux »). */
+    imageAlt: "Agente d'entretien essuyant un bureau avec un chiffon en microfibre bleu, un aspirateur posé derrière elle, dans des bureaux à aire ouverte",
+    lead: "Commercial, résidentiel ou industriel : chaque prestation est adaptée à vos lieux, à vos horaires et à vos priorités. L'étendue exacte des tâches est confirmée lors de l'évaluation.",
+    jumpLabel: "Catégories d'entretien ménager",
     quoteFor: 'Demander une soumission',
+  },
+
+  /** Page « Notre méthode » (/notre-methode/, 28/11/2026) : la section méthode de l'accueil (home.method), seule sur sa page. */
+  methodPage: {
+    title: 'Notre méthode | Entretien ménager à Ottawa–Gatineau | SAV3GROUP',
+    description: "Notre méthode : visite et compréhension des besoins, plan de nettoyage personnalisé, exécution et supervision, inspection et amélioration continue. Ottawa, Gatineau et leurs régions environnantes.",
+  },
+
+  /**
+   * Page Peinture (/peinture/, lot 9).
+   * BROUILLON rédigé à partir du brief, à valider par le client (D26) : aucun prix, délai, licence,
+   * année d'expérience ni produit n'est mentionné. L'extérieur n'est pas annoncé (seul le formulaire le propose).
+   * `places.items[].photo` : clé de src/config/painting-photos.ts ; `imageAlt` décrit la photo affichée (D36).
+   */
+  painting: {
+    title: 'Peinture résidentielle et commerciale à Ottawa–Gatineau | SAV3GROUP',
+    description: 'Peinture de maisons, logements, espaces communs de copropriétés, bureaux et commerces à Ottawa et Gatineau, avec le nettoyage final inclus. Demandez une soumission gratuite.',
+    /** Données structurées (Service) : nom et type du service, avec les mots-clés (le H1 est un slogan). */
+    serviceName: 'Peinture résidentielle et commerciale à Ottawa–Gatineau',
+    serviceType: 'Peinture résidentielle et commerciale',
+    /** H1 : slogan choisi le 28/11/2026, une phrase par ligne. */
+    slogan: ['On peint.', 'On nettoie.', 'Vous profitez.'],
+    /** Photo de fond du hero (src/assets/photos/peinture/hero-peinture.jpg, fournie par le client le 28/11/2026). */
+    imageAlt: "Peintre en salopette blanche SAV3GROUP qui peint un mur en bleu au rouleau, à côté d'un escabeau, d'un bac et d'un pot de peinture",
+    lead: "Nous peignons vos pièces, vos logements et vos locaux, puis nous nettoyons les lieux. Vous traitez avec une seule entreprise, du début à la fin des travaux.",
+    /** Sceau hexagonal posé sur la photo du hero : l'argument principal. */
+    seal: {
+      lines: ['Peinture', '+ nettoyage final inclus'],
+      result: 'Un seul intervenant',
+    },
+    places: {
+      title: ['Ce que nous peignons'],
+      intro: "Pour les particuliers, les propriétaires, les gestionnaires d'immeubles et les entreprises.",
+      items: [
+        {
+          title: 'Maisons',
+          photo: 'maisons',
+          imageAlt: "Peintre qui applique du vert au rouleau sur le mur d'un salon, à côté d'un foyer en pierre, le sofa couvert d'une bâche",
+        },
+        {
+          title: 'Logements et appartements',
+          photo: 'logements',
+          imageAlt: "Peintre qui passe le rouleau sur un mur blanc d'un appartement en hauteur, grande fenêtre avec vue sur la ville",
+        },
+        {
+          title: 'Espaces communs de copropriétés',
+          photo: 'espaces-communs',
+          imageAlt: "Peintre qui repeint le mur à côté de l'ascenseur dans le hall d'entrée d'un immeuble, le plancher protégé par une bâche",
+        },
+        {
+          title: 'Bureaux et commerces',
+          photo: 'bureaux-commerces',
+          imageAlt: "Peintre qui applique du bleu au rouleau sur un mur de bureau, à côté de la réception et d'une salle de réunion vitrée",
+        },
+        {
+          title: 'Remise en état entre locataires',
+          photo: 'entre-locataires',
+          imageAlt: "Peintre qui repeint en blanc le mur d'un logement vide, le plancher couvert d'une bâche",
+        },
+        {
+          title: 'Après une rénovation ou un déménagement',
+          photo: 'renovation-demenagement',
+          imageAlt: 'Peintre au rouleau dans une pièce vide, les contours des murs masqués au ruban bleu, un escabeau et un seau de peinture au sol',
+        },
+      ],
+    },
+    prep: {
+      title: ['Des lieux protégés,', 'puis remis au propre.'],
+      text: "Avant de peindre, nous protégeons ce qui doit l'être. Une fois la peinture terminée, la même équipe fait le nettoyage final : vous n'avez pas à faire appel à une autre entreprise.",
+      points: [
+        'Protection des planchers et du mobilier',
+        'Masquage des surfaces qui ne sont pas à peindre',
+        "Préparation des surfaces selon leur état, confirmée lors de l'évaluation",
+        'Nettoyage final des lieux, inclus',
+      ],
+    },
+    faq: {
+      eyebrow: 'Questions fréquentes',
+      title: ['Vos questions', 'sur la peinture'],
+      intro: 'Les réponses aux questions les plus courantes avant de demander une soumission de peinture.',
+      items: [
+        { q: 'Le nettoyage est-il inclus après les travaux de peinture ?', a: "Oui. Le nettoyage final fait partie de nos travaux de peinture : la même équipe peint, puis nettoie les lieux." },
+        { q: 'Quels types de lieux peignez-vous ?', a: "Des maisons, des logements et appartements, des espaces communs de copropriétés, des bureaux et des commerces." },
+        { q: 'Intervenez-vous entre deux locataires ou après un déménagement ?', a: "Oui. Nous faisons la remise en état des logements entre deux locataires, ainsi que la peinture après une rénovation ou un déménagement. Précisez vos contraintes dans la demande de soumission." },
+        { q: 'Comment protégez-vous les lieux pendant les travaux ?', a: "Les planchers et le mobilier sont protégés et les surfaces qui ne sont pas à peindre sont masquées avant les travaux. La préparation nécessaire est confirmée lors de l'évaluation." },
+        { q: 'Comment obtenir une soumission de peinture ?', a: "Choisissez « Peinture » dans le formulaire de soumission et indiquez le type de lieu, s'il s'agit de l'intérieur ou de l'extérieur, et la surface ou le nombre de pièces. Vous pourrez ensuite nous envoyer des photos par courriel." },
+      ],
+    },
   },
 
   forms: {
@@ -243,7 +366,9 @@ export const fr = {
       consent: 'Votre consentement est nécessaire pour traiter votre demande.',
       summary: 'Certains champs sont à corriger.',
       submit: "L'envoi n'a pas abouti. Vérifiez votre connexion et réessayez dans un instant.",
-      local: "Aperçu local : le formulaire est valide, mais aucun message n'est envoyé hors de Netlify. Consultez le README pour la mise en ligne.",
+      local: "Aperçu local (astro dev) : le formulaire est valide, mais rien n'est envoyé. Pour tester l'envoi, utilisez « npm run dev:worker » (voir le README).",
+      /** Envoi refusé ou en échec côté serveur : on donne un autre moyen de joindre l'entreprise. {phone} et {email} : site.contact. */
+      failed: "Votre demande n'a pas pu être envoyée. Réessayez dans un instant, ou joignez-nous directement au {phone} ou à {email}.",
     },
     fields: {
       name: 'Nom complet',
@@ -259,14 +384,16 @@ export const fr = {
       email: 'nom@exemple.ca',
       phone: '613 555-0123',
     },
-    consent: "J'accepte que SAV3 utilise ces renseignements pour répondre à ma demande, conformément à la",
+    consent: "J'accepte que SAV3GROUP utilise ces renseignements pour répondre à ma demande, conformément à la",
     consentLink: 'politique de confidentialité',
     newTab: '(s’ouvre dans un nouvel onglet)',
     privacyNote: 'Vos renseignements servent uniquement au traitement de votre demande.',
+    /** Page d'erreur de l'envoi sans JavaScript (worker/index.ts). */
+    backToForm: 'Retour au formulaire',
   },
 
   quote: {
-    title: 'Demande de soumission gratuite | SAV3 Corporation Ottawa Ltd',
+    title: 'Demande de soumission gratuite | SAV3GROUP',
     description: "Demandez une soumission sans engagement pour l'entretien ménager de vos bureaux, commerce, immeuble ou résidence à Ottawa et Gatineau.",
     eyebrow: 'Demande de soumission',
     heading: 'Parlez-nous de votre projet',
@@ -312,8 +439,33 @@ export const fr = {
       { value: 'Vitres accessibles', label: 'Vitres accessibles' },
       { value: 'Grand ménage', label: 'Grand ménage' },
       { value: 'Préposé de jour', label: "Préposé à l'entretien de jour" },
+      { value: 'Peinture', label: 'Peinture' },
       { value: 'Autre service', label: 'Autre service' },
     ],
+    /**
+     * Champs affichés seulement quand « Peinture » est choisi (lot 9). Tous facultatifs.
+     * Photos : pas d'envoi de fichier (D28) ; `photosNote` invite à les envoyer par courriel ({email} = site.contact.email).
+     */
+    painting: {
+      /** Valeur du champ `service` qui affiche ces champs. */
+      trigger: 'Peinture',
+      legend: 'Votre projet de peinture',
+      noJsHint: 'À remplir seulement si vous avez choisi « Peinture ».',
+      zone: 'Intérieur ou extérieur ?',
+      zones: [
+        { value: 'Intérieur', label: 'Intérieur' },
+        { value: 'Extérieur', label: 'Extérieur' },
+      ],
+      place: 'Type de lieu',
+      places: [
+        { value: 'Maison', label: 'Maison' },
+        { value: 'Logement', label: 'Logement ou appartement' },
+        { value: 'Commercial', label: 'Commercial' },
+      ],
+      size: 'Surface ou nombre de pièces approximatif',
+      sizePlaceholder: 'Ex. 3 pièces ou 1 200 pi²',
+      photosNote: "Des photos des lieux nous aident à préparer la soumission : vous pourrez nous les envoyer à {email} après l'envoi de votre demande.",
+    },
     cities: [
       { value: 'Ottawa', label: 'Ottawa' },
       { value: 'Gatineau', label: 'Gatineau' },
@@ -340,29 +492,45 @@ export const fr = {
     submit: 'Envoyer ma demande',
   },
 
+  /**
+   * Page À propos (/a-propos/, décision D24).
+   * `lead` et `goal.text` : textes de l'ancienne section « À propos » de l'accueil (retirée en D22), repris ici sans la devise.
+   * Le chiffre d'expérience vient de home.whyUs.experience (D23) et la tuile Carrières de home.careers : pas de doublon.
+   * `team.members` : ordre d'affichage de la grille. `photo` = clé de src/config/team.ts ; `imageAlt` décrit la photo affichée.
+   *   Noms fournis par le client le 24/11/2026 (D25). `role` vide = poste non fourni (À COMPLÉTER) : seul le nom s'affiche.
+   */
+  about: {
+    title: 'À propos de SAV3GROUP | Entretien ménager à Ottawa–Gatineau',
+    description: "SAV3GROUP, entreprise d'entretien ménager commercial, résidentiel et industriel à Ottawa, Gatineau et leurs régions environnantes : notre objectif et notre équipe.",
+    eyebrow: 'À propos',
+    heading: 'Qui sommes-nous ?',
+    lead: "Une entreprise de services d'entretien ménager qui privilégie la fiabilité, la coordination et la qualité de chaque intervention.",
+    goal: {
+      title: 'Notre objectif',
+      text: 'Que vous gériez un magasin, des bureaux, un immeuble, un chantier ou une résidence, notre objectif est simple : construire un programme de nettoyage clair, adapté et durable.',
+    },
+    team: {
+      title: 'Notre équipe',
+      members: [
+        { photo: 'director', name: 'Sadi Mohamed Akram', role: 'Directeur des opérations', imageAlt: 'Portrait de Sadi Mohamed Akram, souriant, en complet sombre, chemise blanche et cravate noire, une épinglette SAV3 au revers' },
+        { photo: 'mameAlassaneLayeDiop', name: 'Mame Alassane Laye Diop', role: "Chef d'équipe", imageAlt: 'Portrait de Mame Alassane Laye Diop en chemise noire boutonnée, le logo SAV3 GROUP brodé sur la poitrine' },
+        { photo: 'louineMarckRolens', name: 'Louiné Marck Rolens', role: '', imageAlt: "Louiné Marck Rolens, souriant, en polo noir SAV3GROUP et gants jetables, derrière un chariot d'entretien avec vadrouille, vaporisateurs et essuie-tout" },
+        { photo: 'saidZouak', name: 'Said Zouak', role: '', imageAlt: 'Said Zouak, barbu et à lunettes, en polo noir SAV3GROUP, les mains jointes devant lui' },
+        { photo: 'abigailBercy', name: 'Abigail Bercy', role: '', imageAlt: "Abigail Bercy, souriante, à lunettes, en polo noir SAV3GROUP, la main posée sur un chariot d'entretien garni de chiffons bleus et jaunes et de vaporisateurs" },
+        { photo: 'birameNdiaye', name: "Birame N'diaye", role: '', imageAlt: "Birame N'diaye, en polo noir et casquette bleue SAV3, gants jetables aux mains, derrière une machine de nettoyage turquoise" },
+        { photo: 'akramAmezile', name: 'Akram Amezile', role: '', imageAlt: "Akram Amezile, en polo noir SAV3GROUP, pantalon gris et gants jetables, debout face à l'objectif" },
+        { photo: 'brel', name: 'Brel', role: '', imageAlt: 'Brel, en polo noir et tuque noire SAV3, les mains posées sur une autolaveuse turquoise' },
+        { photo: 'oliva', name: 'Oliva', role: '', imageAlt: 'Oliva, souriant, en polo noir SAV3, les mains posées sur une autolaveuse turquoise' },
+      ],
+    },
+  },
+
   careers: {
-    title: 'Carrières en entretien ménager à Ottawa–Gatineau | SAV3',
-    description: "Envoyez votre candidature spontanée à SAV3 Corporation Ottawa Ltd pour l'entretien ménager commercial et résidentiel à Ottawa et Gatineau.",
+    title: 'Carrières en entretien ménager à Ottawa–Gatineau | SAV3GROUP',
+    description: "Envoyez votre candidature spontanée à SAV3GROUP pour l'entretien ménager commercial et résidentiel à Ottawa et Gatineau.",
     eyebrow: 'Carrières',
-    heading: 'Travaillez avec SAV3',
+    heading: 'Travaillez avec SAV3GROUP',
     lead: "Vous avez le souci du travail bien fait ? Faites-nous parvenir votre candidature spontanée pour nos opérations d'entretien ménager commercial et résidentiel dans la région d'Ottawa–Gatineau.",
-    rolesTitle: 'Les fonctions possibles',
-    rolesIntro: 'Selon les besoins des contrats, les fonctions peuvent inclure :',
-    roles: [
-      { icon: 'calendar', text: "L'entretien régulier de bureaux, commerces et résidences" },
-      { icon: 'sparkles', text: 'Le nettoyage spécialisé' },
-      { icon: 'layers', text: "L'entretien des planchers" },
-      { icon: 'clipboard', text: 'La préparation des locaux' },
-      { icon: 'shield', text: 'Le suivi de la qualité' },
-    ],
-    rolesNote: 'Les possibilités et les conditions de travail sont communiquées individuellement lorsqu’un poste correspondant est disponible.',
-    valuesTitle: 'Ce que nous valorisons',
-    values: [
-      { name: 'Power', text: "La force d'agir : fiabilité, ponctualité et constance." },
-      { name: 'Passion', text: 'Le souci du détail dans chaque tâche.' },
-      { name: 'Integrity', text: 'Le respect des consignes, des lieux et des engagements.' },
-    ],
-    notice: 'Cette page permet de transmettre une candidature spontanée. Elle ne constitue pas une annonce de poste vacant ni une promesse d’embauche.',
     formTitle: 'Envoyer une candidature',
     fields: {
       experience: 'Expérience en entretien ménager',
@@ -394,17 +562,18 @@ export const fr = {
   },
 
   privacy: {
-    title: 'Politique de confidentialité | SAV3 Corporation Ottawa Ltd',
-    description: 'Comment SAV3 Corporation Ottawa Ltd recueille, utilise et protège les renseignements transmis par les formulaires de ce site.',
+    title: 'Politique de confidentialité | SAV3GROUP',
+    description: 'Comment SAV3GROUP recueille, utilise et protège les renseignements transmis par les formulaires de ce site.',
     eyebrow: 'Vos renseignements',
     heading: 'Politique de confidentialité',
     lead: 'Informations sur les renseignements personnels transmis par les formulaires de ce site.',
     updated: 'Dernière mise à jour :',
-    draftNotice: "Document provisoire : SAV3 doit confirmer la personne responsable de la protection des renseignements personnels, ses coordonnées, les fournisseurs de services utilisés, les durées de conservation et la politique applicable. Ce texte est un point de départ et non un avis juridique finalisé.",
+    draftNotice: "Document provisoire : SAV3GROUP doit confirmer la personne responsable de la protection des renseignements personnels, ses coordonnées, les fournisseurs de services utilisés, les durées de conservation et la politique applicable. Ce texte est un point de départ et non un avis juridique finalisé.",
     sections: [
       { title: 'Renseignements recueillis', body: ['Lorsque vous remplissez un formulaire de soumission ou de candidature, nous recueillons les renseignements que vous choisissez de transmettre : nom, téléphone, courriel, ville, informations sur le bâtiment, services recherchés, disponibilités ou expérience professionnelle.'] },
       { title: 'Utilisation', body: ['Nous utilisons ces renseignements pour traiter votre demande, préparer une éventuelle soumission, vous recontacter ou évaluer une candidature. Nous ne vous inscrivons pas à une liste publicitaire.'] },
-      { title: 'Hébergement et formulaires', body: ['Le site et ses formulaires sont hébergés par Netlify, qui traite et conserve les soumissions pour notre compte. Ces données peuvent être hébergées ou traitées à l’extérieur du Québec et du Canada.'] },
+      { title: 'Hébergement et formulaires', body: ['Le site est hébergé par Cloudflare. Les renseignements saisis dans les formulaires sont transmis par courriel à notre équipe au moyen du service d’envoi de courriels de Cloudflare, qui envoie aussi la confirmation à l’adresse que vous indiquez. Ces données peuvent être hébergées ou traitées à l’extérieur du Québec et du Canada, notamment aux États-Unis.'] },
+      { title: 'Avis clients', body: ['Les avis affichés sur la page d’accueil nous ont été transmis par des clients, qui ont accepté leur publication. Seuls leur prénom, l’initiale de leur nom, leur ville (facultative), le service concerné, la note, le commentaire et le mois de l’avis sont publiés. Un client peut demander le retrait de son avis en écrivant à la personne responsable indiquée ci-dessous.'] },
       { title: 'Témoins et outils tiers', body: ['Dans sa version actuelle, ce site n’utilise aucun témoin (cookie) de mesure d’audience ou de publicité et ne charge aucune ressource externe : les polices, les images et les scripts sont servis depuis le site lui-même.'] },
       { title: 'Accès et protection', body: ['Les renseignements sont accessibles uniquement aux personnes autorisées qui en ont besoin pour répondre à votre demande. Des mesures de protection adaptées sont appliquées par l’entreprise et ses fournisseurs.'] },
       { title: 'Conservation et droits', body: ['Les renseignements sont conservés selon les durées définies par l’entreprise et les obligations applicables. Vous pouvez demander l’accès à vos renseignements, leur rectification ou leur suppression en communiquant avec la personne responsable indiquée ci-dessous.'] },
@@ -414,17 +583,44 @@ export const fr = {
     officerPending: 'Les coordonnées de la personne responsable de la protection des renseignements personnels seront publiées avant le lancement du site.',
   },
 
+
+  /**
+   * Section « Avis clients » de l'accueil (D40), textes du design Claude Design (docs/sav3-avis-clients/textes-avis.json).
+   * Avis réels seulement, ajoutés par l'équipe dans src/data/avis.json (pas de formulaire sur le site). La note moyenne n'apparaît qu'à partir de 5 avis.
+   */
+  reviews: {
+    eyebrow: "Avis clients",
+    title1: "Ce que nos clients",
+    title2: "disent de nous",
+    lead: "Des avis de clients qui ont fait appel à nous pour l'entretien ménager ou la peinture, publiés avec leur accord.",
+    wallLabel: "Témoignages de nos clients",
+    summary: "Note moyenne {note} sur 5 · {total} avis",
+    viewportLabel: "Avis de nos clients, défilement horizontal",
+    navLabel: "Parcourir les avis",
+    prev: "Avis précédent",
+    next: "Avis suivant",
+    countSrPrefix: "Avis",
+    countSrOf: "sur",
+    ratingSr: "Note : {n} sur 5",
+    score: "{n}/5",
+    /** Avis longs : début affiché, suite dans un bouton dépliant (Reviews.astro). */
+    readMore: 'Lire la suite',
+    readLess: 'Réduire',
+    services: { commercial: "Entretien commercial", residentiel: "Entretien résidentiel", industriel: "Entretien industriel", peinture: "Peinture" },
+    months: ["janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre"],
+  },
+
   thanks: {
-    title: 'Merci — demande transmise | SAV3 Corporation Ottawa Ltd',
-    description: 'Votre demande a bien été transmise à SAV3 Corporation Ottawa Ltd.',
+    title: 'Merci — demande transmise | SAV3GROUP',
+    description: 'Votre demande a bien été transmise à SAV3GROUP.',
     eyebrow: 'Message transmis',
     heading: 'Merci, votre demande a bien été envoyée.',
     text: 'Notre équipe prendra connaissance de votre message et communiquera avec vous à partir des coordonnées indiquées.',
-    secondary: 'Découvrir nos services',
+    secondary: "Découvrir l'entretien ménager",
   },
 
   notFound: {
-    title: 'Page introuvable | SAV3 Corporation Ottawa Ltd',
+    title: 'Page introuvable | SAV3GROUP',
     description: "La page demandée n'existe pas ou a été déplacée.",
     eyebrow: 'Erreur 404',
     heading: 'Page introuvable.',
@@ -432,12 +628,12 @@ export const fr = {
   },
 
   footer: {
-    tagline: 'Entretien ménager commercial et résidentiel à Ottawa–Gatineau.',
+    tagline: 'Entretien ménager commercial et résidentiel à Ottawa, Gatineau et leurs régions environnantes.',
     servicesTitle: 'Services',
     companyTitle: 'Entreprise',
     regionTitle: 'Région desservie',
-    region: 'Ottawa · Gatineau',
-    regionNote: 'Et environs, selon disponibilité.',
+    region: 'Ottawa, Gatineau et leurs régions environnantes',
+    regionNote: 'Québec et Ontario',
     contact: 'Nous écrire',
     rights: 'Tous droits réservés.',
     privacy: 'Confidentialité',

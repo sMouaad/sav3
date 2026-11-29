@@ -1,0 +1,35 @@
+{
+  "telephoneEntreprise": "+1 (647) 914-0426",
+  "telephoneEntrepriseLien": "+16479140426",
+  "site": "sav3group.com",
+  "siteUrl": "https://sav3group.com/en",
+  "prenom": "Marie",
+  "lignes": [
+    {
+      "libelle": "Service",
+      "valeur": "Commercial cleaning"
+    },
+    {
+      "libelle": "Type of site",
+      "valeur": "Offices"
+    },
+    {
+      "libelle": "City",
+      "valeur": "Gatineau"
+    },
+    {
+      "libelle": "Approximate area",
+      "valeur": "4,000 sq ft"
+    },
+    {
+      "libelle": "Preferred frequency",
+      "valeur": "3 times a week"
+    },
+    {
+      "libelle": "Preferred time",
+      "valeur": "Evenings"
+    }
+  ],
+  "message": "Hello,\nWe are looking for a team to clean our offices in the evening.\nAccess is through the back door after 6 p.m.",
+  "_exemple": "Données FICTIVES pour les aperçus uniquement."
+}

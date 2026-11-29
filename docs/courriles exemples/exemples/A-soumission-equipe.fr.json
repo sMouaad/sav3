@@ -1,0 +1,36 @@
+{
+  "site": "sav3group.com",
+  "siteUrl": "https://sav3group.com",
+  "date": "29 novembre 2026 à 9 h 42",
+  "langue": "Français",
+  "service": "Entretien commercial",
+  "nom": "Marie Tremblay",
+  "entreprise": "Bureaux Exemple inc.",
+  "courriel": "marie.tremblay@exemple.com",
+  "telephone": "819 555-0123",
+  "telephoneLien": "+18195550123",
+  "lignes": [
+    {
+      "libelle": "Type de site",
+      "valeur": "Bureaux"
+    },
+    {
+      "libelle": "Ville",
+      "valeur": "Gatineau"
+    },
+    {
+      "libelle": "Superficie approximative",
+      "valeur": "4 000 pi²"
+    },
+    {
+      "libelle": "Fréquence souhaitée",
+      "valeur": "3 fois par semaine"
+    },
+    {
+      "libelle": "Moment préféré",
+      "valeur": "En soirée"
+    }
+  ],
+  "message": "Bonjour,\nNous cherchons une équipe pour l'entretien de nos bureaux en soirée.\nL'accès se fait par la porte arrière après 18 h.",
+  "_exemple": "Données FICTIVES pour les aperçus uniquement."
+}

@@ -1,9 +1,11 @@
 ---
-import { Picture } from 'astro:assets';
-import Icon from '../Icon.astro';
-import heroImage from '../../assets/photos/nettoyage-fenetre.jpg';
-import { useT } from '../../i18n';
-import { path, type Lang } from '../../i18n/routes';
+import { Picture } from "astro:assets";
+import Icon from "../Icon.astro";
+import paintingImage from "../../assets/photos/peinture/hero-accueil-peinture.jpg";
+import cleaningImage from "../../assets/photos/nettoyage-bureaux.jpg";
+import { useT } from "../../i18n";
+import { path, type Lang } from "../../i18n/routes";
+import { site, telHref } from "../../config/site";
 
 interface Props {
   lang: Lang;
@@ -11,272 +13,392 @@ interface Props {
 const { lang } = Astro.props;
 const t = useT(lang);
 const h = t.home.hero;
+const phone = site.contact.phone;
+
+/*
+ * Maquette validée le 28/11/2026 (D33) : deux photos côte à côte séparées par une diagonale blanche
+ * (peintre à gauche, préposée à droite), texte centré sur un dégradé marine, puis les deux cartes métiers.
+ *
+ * `sizes` (photos recadrées en object-fit: cover, chaque panneau occupe ~52 % / ~54 % de la largeur) :
+ * - ≥ 64em : hauteur jusqu'à 44rem (704 px) → peinture 704 × 1,79 ≈ 1 260 px, entretien 704 × 1,5 ≈ 1 056 px ;
+ * - 40em à 64em : bandeau de 24rem (384 px) → 690 px et 580 px ;
+ * - < 40em : bandeau de 17rem (272 px) → 490 px et 410 px.
+ * À modifier si les hauteurs de .hero ou de .hero__media changent.
+ */
+const panels = [
+  {
+    key: "painting",
+    src: paintingImage,
+    alt: h.paintingAlt,
+    // Source 2560 px, servie jusqu'à 1600 px : au-delà, le repli JPEG dépasse 200 Ko (1920 px ≈ 237 Ko).
+    width: 1600,
+    widths: [480, 720, 960, 1280, 1600],
+    sizes: "(min-width: 64em) max(52vw, 1265px), (min-width: 40em) max(52vw, 690px), max(52vw, 490px)",
+  },
+  {
+    key: "cleaning",
+    src: cleaningImage,
+    alt: h.cleaningAlt,
+    width: 1536,
+    widths: [420, 640, 960, 1280, 1536],
+    sizes: "(min-width: 64em) max(54vw, 1060px), (min-width: 40em) max(54vw, 580px), max(54vw, 410px)",
+  },
+] as const;
+
+const trades = [
+  { key: "painting", label: t.nav.painting, detail: h.trades.painting, href: path("painting", lang), icon: "paintRoller" },
+  { key: "cleaning", label: t.nav.services, detail: h.trades.cleaning, href: path("services", lang), icon: "sparkles" },
+] as const;
 ---
 
 <section class="hero" aria-labelledby="hero-title">
-  <svg class="hero__pattern" aria-hidden="true" viewBox="0 0 600 600" fill="none">
-    <path d="M300 20 542 160v280L300 580 58 440V160Z" stroke="currentColor" stroke-width="1.5"></path>
-    <path d="M300 90 482 195v210L300 510 118 405V195Z" stroke="currentColor" stroke-width="1.5"></path>
-    <path d="M300 160 422 230v140L300 440 178 370V230Z" stroke="currentColor" stroke-width="1.5"></path>
-  </svg>
+  <div class="hero__media">
+    {
+      panels.map((panel) => (
+        <div class={`hero__panel hero__panel--${panel.key}`}>
+          <Picture
+            src={panel.src}
+            alt={panel.alt}
+            width={panel.width}
+            widths={[...panel.widths]}
+            sizes={panel.sizes}
+            formats={["avif", "webp"]}
+            loading="eager"
+            decoding="auto"
+            fetchpriority="high"
+            class="hero__img"
+          />
+        </div>
+      ))
+    }
+  </div>
 
-  <div class="container hero__grid">
+  <div class="container hero__inner">
     <div class="hero__copy">
-      <p class="hero__eyebrow"><span class="pulse" aria-hidden="true"></span>{h.eyebrow}</p>
-      <h1 id="hero-title">
-        <span class="line">{h.title[0]} <span class="accent">{h.title[1]}</span></span>
-        <span class="line">{h.title[2]} <span class="underline">{h.title[3]}</span></span>
-      </h1>
+      <p class="hero__eyebrow">{h.eyebrow}</p>
+      <h1 id="hero-title">{h.title}</h1>
       <p class="hero__lead">{h.lead}</p>
       <div class="hero__actions">
-        <a class="btn btn--lg" href={path('quote', lang)}>
+        <a class="btn btn--accent btn--lg" href={path("quote", lang)}>
           {t.common.requestQuote}
           <Icon name="arrowRight" />
         </a>
-        <a class="btn btn--ghost btn--lg" href={path('services', lang)}>{h.secondary}</a>
-      </div>
-      <ul class="hero__points" role="list">
         {
-          h.points.map((point) => (
-            <li>
-              <Icon name="checkCircle" size={18} />
-              {point}
-            </li>
-          ))
+          phone && (
+            <a class="btn btn--light btn--lg" href={telHref(phone)}>
+              {h.call}
+            </a>
+          )
         }
-      </ul>
+      </div>
     </div>
 
-    <div class="hero__media">
-      <div class="hero__frame">
-        <Picture
-          src={heroImage}
-          alt={h.imageAlt}
-          width={1280}
-          widths={[480, 720, 960, 1280]}
-          sizes="(min-width: 64em) 42vw, (min-width: 40em) 80vw, 100vw"
-          formats={['avif', 'webp']}
-          loading="eager"
-          fetchpriority="high"
-          class="hero__img"
-        />
-      </div>
-      <div class="hero__card">
-        <span class="hex-badge hex-badge--navy hex-badge--sm"><Icon name="shield" /></span>
-        <div>
-          <p class="hero__card-label">{h.cardLabel}</p>
-          <p class="hero__card-text">{h.cardText} <strong>{h.cardStrong}</strong></p>
-        </div>
-      </div>
-      <p class="hero__chip"><Icon name="mapPin" size={16} />{h.chip}</p>
-    </div>
+    {/* Survol d'une carte : la photo de l'autre métier s'assombrit, pour montrer à quel métier elle mène. */}
+    <ul class="hero__trades" role="list">
+      {
+        trades.map((trade) => (
+          <li>
+            <a class={`trade trade--${trade.key}`} href={trade.href}>
+              <span class="trade__icon" aria-hidden="true">
+                <Icon name={trade.icon} />
+              </span>
+              <span class="trade__text">
+                <span class="trade__label">{trade.label}</span>
+                <span class="trade__detail">{trade.detail}</span>
+              </span>
+              <span class="trade__arrow" aria-hidden="true">
+                <Icon name="arrowRight" size={20} />
+              </span>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
   </div>
 </section>
 
 <style>
+  /*
+   * Mobile et tablette : les deux photos en bandeau en haut, puis le texte et les cartes sur fond marine.
+   * Bureau (≥ 64em) : photos plein cadre, texte et cartes en bas, sur un dégradé marine qui part
+   * du bas du texte (le texte garde un fond ≥ 75 % marine, quelle que soit la photo dessous).
+   */
   .hero {
+    --photo-h: 17rem;
+    /* Décalage horizontal de la diagonale (haut → bas) et épaisseur du filet blanc */
+    --skew: 5.4vw;
+    --seam: 0.375rem;
     position: relative;
+    isolation: isolate;
+    padding-bottom: clamp(2.5rem, 8vw, 3.5rem);
     overflow: hidden;
-    padding-block: clamp(2.5rem, 6vw, 5.5rem) clamp(3.5rem, 7vw, 6rem);
-    background:
-      radial-gradient(55rem 35rem at 90% 0%, var(--blue-100) 0%, transparent 60%),
-      linear-gradient(180deg, var(--surface) 0%, var(--surface-2) 100%);
+    background: var(--navy-950);
+    color: #fff;
   }
-  .hero__pattern {
+
+  /* ---------- Photos ---------- */
+  .hero__media {
+    position: relative;
+    height: var(--photo-h);
+    background: #fff; /* le filet blanc de la diagonale */
+  }
+  .hero__panel {
     position: absolute;
-    top: -6rem;
-    right: -9rem;
-    width: 42rem;
-    color: var(--blue-500);
-    opacity: 0.18;
+    top: 0;
+    bottom: 0;
+  }
+  /*
+   * Diagonale : 46 % + --skew en haut, 46 % en bas. Les deux panneaux suivent la même pente,
+   * écartés de --seam pour laisser voir le filet blanc (fond de .hero__media).
+   */
+  .hero__panel--painting {
+    left: 0;
+    width: calc(46% + var(--skew));
+    clip-path: polygon(0 0, 100% 0, calc(100% - var(--skew)) 100%, 0 100%);
+  }
+  .hero__panel--cleaning {
+    left: 46%;
+    right: 0;
+    clip-path: polygon(calc(var(--skew) + var(--seam)) 0, 100% 0, 100% 100%, var(--seam) 100%);
+  }
+  .hero__panel :global(picture) {
+    display: block;
+    height: 100%;
+  }
+  .hero__panel :global(.hero__img) {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .hero__panel--painting :global(.hero__img) {
+    object-position: 25% 15%;
+  }
+  .hero__panel--cleaning :global(.hero__img) {
+    object-position: 80% 20%;
+  }
+
+  /* Assombrissement d'une photo au survol de la carte de l'autre métier */
+  .hero__panel::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgb(6 18 43 / 0.55);
+    opacity: 0;
     pointer-events: none;
   }
-  .hero__grid {
+  .hero:has(.trade--cleaning:is(:hover, :focus-visible)) .hero__panel--painting::after,
+  .hero:has(.trade--painting:is(:hover, :focus-visible)) .hero__panel--cleaning::after {
+    opacity: 1;
+  }
+
+  .hero__inner {
     position: relative;
-    display: grid;
-    gap: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  /* ---------- Texte ---------- */
+  .hero__copy {
+    display: flex;
+    flex-direction: column;
     align-items: center;
+    max-width: 48rem;
+    margin: 2rem auto 0;
+    text-align: center;
   }
   .hero__eyebrow {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.6rem;
-    margin-bottom: 1.5rem;
-    padding: 0.45rem 0.9rem;
-    border: 1px solid var(--line);
-    border-radius: 999px;
-    background: rgb(255 255 255 / 0.75);
-    color: var(--navy-800);
+    margin-bottom: 1rem;
+    color: var(--blue-300);
     font-size: var(--fs-xs);
     font-weight: 700;
-    letter-spacing: 0.06em;
-    box-shadow: var(--shadow-sm);
+    letter-spacing: 0.08em;
+    line-height: 1.5;
+    text-transform: uppercase;
   }
-  .pulse {
-    position: relative;
-    width: 0.5rem;
-    height: 0.5rem;
-    border-radius: 50%;
-    background: var(--gold-500);
-  }
-  @media (prefers-reduced-motion: no-preference) {
-    .pulse::after {
-      content: '';
-      position: absolute;
-      inset: -4px;
-      border-radius: 50%;
-      border: 2px solid var(--gold-500);
-      animation: pulse 2.4s var(--ease) infinite;
-    }
-  }
-  @keyframes pulse {
-    from {
-      opacity: 0.8;
-      transform: scale(0.6);
-    }
-    to {
-      opacity: 0;
-      transform: scale(1.8);
-    }
-  }
-  h1 .line {
-    display: block;
-  }
-  .underline {
-    text-decoration: underline;
-    text-decoration-color: var(--gold-500);
-    text-decoration-thickness: 0.09em;
-    text-underline-offset: 0.12em;
-    text-decoration-skip-ink: none;
+  h1 {
+    color: #fff;
+    font-size: clamp(2.125rem, 1.45rem + 2.6vw, 3.375rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.08;
+    text-wrap: balance;
   }
   .hero__lead {
-    max-width: 34rem;
-    margin-top: 1.5rem;
-    color: var(--muted);
+    max-width: 37.5rem;
+    margin-top: 1rem;
+    color: #dce6f0;
     font-size: var(--fs-lead);
-    line-height: 1.7;
+    line-height: 1.6;
+    text-wrap: pretty;
   }
   .hero__actions {
     display: flex;
     flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 1.75rem;
+  }
+  .hero__actions .btn--light {
+    --btn-border: rgb(255 255 255 / 0.55);
+  }
+
+  /* ---------- Cartes des deux métiers ---------- */
+  .hero__trades {
+    display: grid;
     gap: 0.75rem;
     margin-top: 2rem;
   }
-  .hero__points {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0.6rem 1.5rem;
-    margin-top: 2.25rem;
-    color: var(--ink-2);
-    font-size: var(--fs-sm);
-    font-weight: 600;
-  }
-  .hero__points li {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.45rem;
-  }
-  .hero__points :global(svg) {
-    color: var(--blue-600);
-  }
-
-  .hero__media {
-    position: relative;
-    padding: 0 0 2.5rem;
-  }
-  .hero__frame {
-    position: relative;
-    overflow: hidden;
-    aspect-ratio: 4 / 3;
-    border-radius: var(--radius-xl);
-    background: var(--surface-3);
-    box-shadow: var(--shadow-lg);
-  }
-  .hero__frame::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.25);
-    background: linear-gradient(180deg, transparent 55%, rgb(6 18 43 / 0.25));
-  }
-  .hero__frame :global(picture) {
-    width: 100%;
-    height: 100%;
-  }
-  .hero__frame :global(img) {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 38% 45%;
-  }
-  .hero__card {
-    position: absolute;
-    left: clamp(-1.5rem, -2vw, 0rem);
-    bottom: 0;
+  .trade {
     display: flex;
     align-items: center;
-    gap: 0.9rem;
-    max-width: min(20rem, 85%);
-    padding: 1rem 1.15rem;
-    border: 1px solid var(--line);
+    gap: 0.875rem;
+    min-height: 4rem;
+    padding: 0.875rem 1.125rem;
     border-radius: var(--radius);
-    background: rgb(255 255 255 / 0.96);
-    box-shadow: var(--shadow-md);
+    background: #fff;
+    color: var(--navy-900);
+    text-decoration: none;
   }
-  .hero__card-label {
-    color: var(--blue-600);
-    font-size: 0.7rem;
-    font-weight: 750;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+  .trade__icon {
+    display: grid;
+    place-items: center;
+    flex: none;
+    width: 2.5rem;
+    height: 2.5rem;
+    border-radius: 0.75rem;
+    background: var(--gold-500);
+    color: var(--navy-950);
   }
-  .hero__card-text {
-    color: var(--ink-2);
-    font-size: var(--fs-sm);
-    line-height: 1.45;
+  .trade--cleaning .trade__icon {
+    background: var(--blue-500);
   }
-  .hero__card-text strong {
+  .trade__icon :global(svg) {
+    width: 1.25rem;
+    height: 1.25rem;
+  }
+  .trade__text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: 0.125rem;
+    min-width: 0;
+  }
+  .trade__label {
+    font-size: 1.0625rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    line-height: 1.25;
+  }
+  .trade__detail {
+    color: var(--muted);
+    font-size: var(--fs-xs);
+    font-weight: 500;
+    line-height: 1.4;
+  }
+  .trade__arrow {
+    display: grid;
+    flex: none;
     color: var(--navy-900);
   }
-  .hero__chip {
-    position: absolute;
-    top: 1rem;
-    right: 1rem;
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    padding: 0.45rem 0.85rem;
-    border-radius: 999px;
-    background: rgb(11 30 66 / 0.78);
-    color: #fff;
-    font-size: var(--fs-xs);
-    font-weight: 700;
-    -webkit-backdrop-filter: blur(8px);
-    backdrop-filter: blur(8px);
+  .trade:hover .trade__label,
+  .trade:focus-visible .trade__label {
+    color: var(--blue-700);
   }
-  .hero__chip :global(svg) {
-    color: var(--gold-500);
+  .trade:focus-visible {
+    outline: 3px solid var(--gold-500);
+    outline-offset: 3px;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .trade {
+      transition:
+        transform 0.3s var(--ease),
+        box-shadow 0.3s var(--ease);
+    }
+    .trade__arrow :global(svg) {
+      transition: transform 0.3s var(--ease);
+    }
+    .trade:hover,
+    .trade:focus-visible {
+      transform: translateY(-2px);
+      box-shadow: 0 18px 36px -14px rgb(0 0 0 / 0.55);
+    }
+    .trade:hover .trade__arrow :global(svg),
+    .trade:focus-visible .trade__arrow :global(svg) {
+      transform: translateX(3px);
+    }
+    .hero__panel::after {
+      transition: opacity 0.35s var(--ease);
+    }
+  }
+
+  @media (max-width: 30em) {
+    .hero__actions {
+      align-self: stretch;
+    }
+    .hero__actions .btn {
+      width: 100%;
+    }
+  }
+
+  @media (min-width: 40em) {
+    .hero {
+      --photo-h: 24rem;
+    }
+    .hero__trades {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1rem;
+    }
   }
 
   @media (min-width: 64em) {
-    .hero__grid {
-      grid-template-columns: 1.08fr 0.92fr;
-    }
-    .hero__frame {
-      aspect-ratio: 4 / 5;
+    .hero {
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      min-height: clamp(36rem, 76svh, 44rem);
+      padding-block: 6rem 2rem;
     }
     .hero__media {
-      padding: 0 0 0 1.5rem;
+      position: absolute;
+      inset: 0;
+      z-index: -2;
+      height: auto;
     }
-    .hero__card {
-      left: -1rem;
-      bottom: 2.5rem;
+    .hero__inner {
+      width: min(var(--container), 100% - 2 * var(--gutter));
     }
-  }
-  @media (max-width: 30em) {
-    .hero__actions .btn {
-      width: 100%;
+    /*
+     * Dégradé marine accroché au bloc de texte, allégé le 28/11/2026 (D34) : 75 % sous le texte,
+     * fondu sur 6rem au-dessus, plus léger derrière les cartes blanches (8rem du bas).
+     * Pire cas (mur blanc) : blanc ≈ 8,5:1, bleu clair du surtitre ≈ 4,9:1, gris de la phrase ≈ 6,7:1.
+     */
+    .hero__inner::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      top: -6rem;
+      bottom: -2rem;
+      left: 50%;
+      width: 100vw;
+      transform: translateX(-50%);
+      background: linear-gradient(
+        to top,
+        rgb(6 18 43 / 0.5) 0%,
+        rgb(6 18 43 / 0.75) 8rem,
+        rgb(6 18 43 / 0.75) calc(100% - 6rem),
+        rgb(6 18 43 / 0) 100%
+      );
+      pointer-events: none;
+    }
+    .hero__copy {
+      margin-top: 0;
+    }
+    .hero__eyebrow {
+      font-size: 0.875rem;
+    }
+    .hero__lead {
+      font-size: 1.125rem;
+    }
+    .hero__trades {
+      margin-top: 1.75rem;
     }
   }
 </style>

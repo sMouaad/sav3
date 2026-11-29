@@ -1,6 +1,11 @@
-# Redirections Netlify.
+# Redirections (format _redirects, appliqué par Cloudflare).
 
 # Anciennes adresses de la version statique (.html) vers les nouvelles.
 /carrieres.html         /carrieres/        301
 /confidentialite.html   /confidentialite/  301
 /merci.html             /merci/            301
+# Page « Services » renommée « Entretien ménager » (28/11/2026). Les ancres (#commercial…) sont conservées par le navigateur.
+/services               /entretien-menager/  301
+/services/              /entretien-menager/  301
+/en/services            /en/cleaning/        301
+/en/services/           /en/cleaning/        301

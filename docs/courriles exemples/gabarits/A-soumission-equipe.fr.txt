@@ -1,0 +1,21 @@
+NOUVELLE DEMANDE DE SOUMISSION
+
+Service : {{service}}
+
+COORDONNÉES
+Nom : {{nom}}
+{{#if entreprise}}Entreprise : {{entreprise}}
+{{/if}}Courriel : {{courriel}}
+{{#if telephone}}Téléphone : {{telephone}}
+{{/if}}
+Répondre : mailto:{{courriel}}
+{{#if telephone}}Appeler : tel:{{telephoneLien}}
+{{/if}}
+DÉTAILS
+{{#each lignes}}{{this.libelle}} : {{this.valeur}}
+{{/each}}
+{{#if message}}MESSAGE
+{{message}}
+
+{{/if}}------------------------------------------------------------
+Envoyé depuis {{site}} le {{date}}. Langue du formulaire : {{langue}}.

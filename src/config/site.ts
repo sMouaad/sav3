@@ -4,7 +4,7 @@
  * ─────────────────────────────────────────────────────────────────────────────
  *  Toutes les informations sensibles ou à confirmer sont regroupées ici.
  *  Une valeur `null` n'est jamais affichée : rien n'est inventé sur le site.
- *  Après modification : `npm run build` (ou un nouveau déploiement Netlify).
+ *  Après modification : `npm run build` (ou un nouveau déploiement Cloudflare).
  */
 
 export interface PostalAddress {
@@ -22,30 +22,60 @@ export interface PrivacyOfficer {
 }
 
 export const site = {
-  legalName: 'SAV3 Corporation Ottawa Ltd',
-  shortName: 'SAV3',
+  /** Nom légal confirmé par le client (D1) : SAV3GROUP, sans autre mention. */
+  legalName: 'SAV3GROUP',
+  shortName: 'SAV3GROUP',
   motto: ['Power', 'Passion', 'Integrity'] as const,
 
-  /** TEMPORARY MAINTENANCE NOTICE - remove after update (src/components/MaintenanceNotice.astro). false = avis masqué. */
-  maintenanceNotice: true,
-  areaServed: ['Ottawa', 'Gatineau'] as const,
+  /** TEMPORARY MAINTENANCE NOTICE - remove after update (src/components/MaintenanceNotice.astro). false = avis masqué (site en ligne, 29/11/2026). */
+  maintenanceNotice: false,
+  /**
+   * Zone desservie (données structurées) : Ottawa, Gatineau et leurs régions environnantes, Québec et Ontario.
+   * Les villes sont rattachées à leur province pour lever toute ambiguïté.
+   */
+  areaServed: [
+    { type: 'City', name: 'Ottawa', province: 'Ontario' },
+    { type: 'City', name: 'Gatineau', province: 'Québec' },
+    { type: 'State', name: 'Ontario' },
+    { type: 'State', name: 'Québec' },
+  ] as const,
 
-  /** Coordonnées publiques — À CONFIRMER (README, point 1). */
+  /** Coordonnées publiques. Téléphone et courriel fournis par le client (D5, 24/11/2026) ; adresse encore à fournir. */
   contact: {
-    /** Format affiché tel quel, ex. '613 555-0123'. */
-    phone: null as string | null,
-    email: null as string | null,
+    /** Format affiché tel quel, ex. '613 555-0123'. Le lien tel: est calculé par `telHref`. */
+    phone: '+1 (647) 914-0426' as string | null,
+    email: 'info@sav3group.com' as string | null,
     address: null as PostalAddress | null,
   },
 
-  /** Références d'expérience (README, points 2 et 3). */
+  /**
+   * Coordonnées directes de membres de l'équipe, affichées sous leur portrait (page À propos).
+   * Clé = clé de la photo dans src/config/team.ts. Fournies par le client le 24/11/2026.
+   */
+  teamContacts: {
+    director: { phone: '+1 (514) 466-5997', email: 'smohamed@sav3group.com' },
+  } as Record<string, { phone: string | null; email: string | null }>,
+
+  /**
+   * Envoi des formulaires par courriel (D29, D39, D41) : Worker Cloudflare (worker/index.ts) et service de
+   * courriel de Cloudflare. `from` doit appartenir au domaine activé dans Cloudflare (Email Sending).
+   * Les réponses des clients vont à `replyTo`.
+   */
+  forms: {
+    from: { name: 'SAV3GROUP', email: 'soumissions@sav3group.com' },
+    replyTo: 'info@sav3group.com',
+    /** Destinataires des demandes de soumission (demande du client, 29/11/2026). */
+    quoteTo: ['smohamed@sav3group.com', 'info@sav3group.com'],
+    /** Destinataires des candidatures. */
+    careersTo: ['info@sav3group.com'],
+  },
+
+  /** Références d'expérience (README, point 2). */
   references: {
-    /** Afficher les collaborations S&I Cleaning et United. */
+    /** Afficher le bandeau des logos collaborateurs (lot 7, src/config/partner-logos.ts). */
     showPartners: true,
-    /** Passer à true une fois l'autorisation écrite obtenue : retire la mention « à confirmer ». */
-    partnersApproved: false,
-    /** false = remplace « Walmart » et « Metro » par des catégories génériques si l'approbation n'est pas obtenue. */
-    showVenueBrands: true,
+    /** Autorisation confirmée par le client pour les 5 logos (D4, D16). false = mention « à confirmer » sous le bandeau. */
+    partnersApproved: true,
   },
 
   /** Politique de confidentialité (README, point 5). */

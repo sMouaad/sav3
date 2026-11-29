@@ -1,0 +1,356 @@
+---
+import { Picture } from 'astro:assets';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PageHero from '../components/PageHero.astro';
+import SectionHeading from '../components/SectionHeading.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import { teamPhoto } from '../config/team';
+import { site, telHref } from '../config/site';
+import { useT } from '../i18n';
+import { path, type Lang } from '../i18n/routes';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+const a = t.about;
+const xp = t.home.whyUs.experience;
+
+/*
+ * Grille de l'équipe : 2 colonnes, puis 4 colonnes à partir de 48em (conteneur max 76rem, écart 0,625rem).
+ * Le directeur (1er membre) occupe 2 × 2 cases ; la tuile Carrières ferme la grille.
+ * Avec 9 membres (D37), les portraits remplissent exactement la grille (4 + 8 = 12 cases) : 4 × 3 en version bureau,
+ * 2 × 6 en mobile. La tuile Carrières forme alors un bandeau sur toute la largeur, sous les portraits.
+ * Si le nombre de membres change, revoir l'étendue de .tile--join pour garder une grille sans trou.
+ *
+ * `sizes` : largeur réellement affichée (les cases gardent le ratio des sources, pas de recadrage notable).
+ * - case simple : (76rem − 3 écarts) / 4 ≈ 18,6rem au maximum, 25vw en dessous ; en mobile, (100vw − 2 gouttières − écart) / 2 < 50vw ;
+ * - directeur : ≈ 37,8rem au maximum, 50vw en dessous ; en mobile, < 100vw.
+ */
+const sizesSingle = '(min-width: 76em) 19rem, (min-width: 48em) 25vw, 50vw';
+const sizesDouble = '(min-width: 76em) 38rem, (min-width: 48em) 50vw, 100vw';
+
+const members = a.team.members.map((m, i) => ({
+  ...m,
+  image: teamPhoto(m.photo),
+  lead: i === 0,
+  contact: site.teamContacts[m.photo] ?? null,
+}));
+---
+
+<BaseLayout
+  lang={lang}
+  routeKey="about"
+  title={a.title}
+  description={a.description}
+  breadcrumbs={[{ name: t.nav.about, href: path('about', lang) }]}
+>
+  <PageHero lang={lang} eyebrow={a.eyebrow} title={a.heading} lead={a.lead} crumb={t.nav.about} />
+
+  <section class="section goal" aria-labelledby="goal-title">
+    <div class="container goal__grid">
+      <div class="goal__copy">
+        <h2 id="goal-title">{a.goal.title}</h2>
+        <p>{a.goal.text}</p>
+        <a class="text-link" href={path('services', lang)}>
+          {t.home.hero.secondary}
+          <Icon name="arrowRight" />
+        </a>
+      </div>
+
+      {/* Chiffre fourni par le client (D23), lu comme une phrase complète. */}
+      <p class="goal__xp">
+        <span class="visually-hidden">{xp.label}</span>
+        <span class="goal__xp-value" aria-hidden="true">{xp.value}</span>
+        <span class="goal__xp-text" aria-hidden="true">
+          <strong>{xp.unit}</strong>
+          <span>{xp.detail}</span>
+        </span>
+      </p>
+    </div>
+  </section>
+
+  <section class="section section--dark team" aria-labelledby="team-title">
+    <div class="container">
+      <SectionHeading id="team-title" title={[a.team.title]} />
+
+      <ul class="team__grid" role="list" data-reveal>
+        {
+          members.map((m) => (
+            <li class:list={['tile', { 'tile--lead': m.lead }]}>
+              <figure>
+                <Picture
+                  src={m.image}
+                  alt={m.imageAlt}
+                  widths={m.lead ? [480, 720, 1088] : [240, 360, 480, 720]}
+                  sizes={m.lead ? sizesDouble : sizesSingle}
+                  formats={['avif', 'webp']}
+                  loading="lazy"
+                  decoding="async"
+                />
+                {(m.name || m.role) && (
+                  <figcaption>
+                    {m.name && <span class="tile__name">{m.name}</span>}
+                    {m.role && <span class="tile__role">{m.role}</span>}
+                    {m.contact && (m.contact.phone || m.contact.email) && (
+                      <ul class="tile__contact" role="list">
+                        {m.contact.phone && (
+                          <li>
+                            <a href={telHref(m.contact.phone)}>
+                              <Icon name="phone" size={16} />
+                              {m.contact.phone}
+                            </a>
+                          </li>
+                        )}
+                        {m.contact.email && (
+                          <li>
+                            <a href={`mailto:${m.contact.email}`}>
+                              <Icon name="mail" size={16} />
+                              {m.contact.email}
+                            </a>
+                          </li>
+                        )}
+                      </ul>
+                    )}
+                  </figcaption>
+                )}
+              </figure>
+            </li>
+          ))
+        }
+        <li class="tile tile--join">
+          <a href={path('careers', lang)}>
+            <span class="join__title">{t.home.careers.title}</span>
+            <span class="join__cta">
+              {t.home.careers.cta}
+              <Icon name="arrowRight" />
+            </span>
+          </a>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand lang={lang} />
+</BaseLayout>
+
+<style>
+  /* ---------- Notre objectif ---------- */
+  .goal {
+    padding-block: clamp(3rem, 6vw, 5.5rem);
+  }
+  .goal__grid {
+    display: grid;
+    gap: 2.5rem;
+  }
+  .goal__copy {
+    display: grid;
+    justify-items: start;
+    gap: 1.25rem;
+  }
+  .goal__copy p {
+    max-width: 38rem;
+    color: var(--ink-2);
+    font-size: var(--fs-lead);
+  }
+  .goal__xp {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding-top: 2rem;
+    border-top: 2px solid var(--navy-800);
+  }
+  .goal__xp-value {
+    color: var(--blue-600);
+    font-size: clamp(3.5rem, 2.6rem + 3.6vw, 5.5rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.05em;
+  }
+  .goal__xp-text {
+    display: grid;
+    line-height: 1.25;
+  }
+  .goal__xp-text strong {
+    color: var(--ink);
+    font-size: var(--fs-h3);
+    font-weight: 700;
+  }
+  .goal__xp-text span {
+    color: var(--ink-2);
+  }
+  @media (min-width: 60em) {
+    .goal__grid {
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+      align-items: center;
+      gap: clamp(3rem, 6vw, 6rem);
+    }
+    .goal__xp {
+      padding: 1rem 0 1rem clamp(2rem, 4vw, 3.5rem);
+      border-top: 0;
+      border-left: 2px solid var(--navy-800);
+    }
+  }
+
+  /* ---------- Notre équipe ---------- */
+  .team__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.5rem;
+  }
+  .tile {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 3 / 4;
+    border-radius: var(--radius-sm);
+    background: #2e3034; /* gris du fond studio des portraits, visible avant le chargement */
+  }
+  .tile--lead {
+    grid-column: span 2;
+    grid-row: span 2;
+  }
+  .tile figure {
+    height: 100%;
+  }
+  .tile :global(picture) {
+    height: 100%;
+  }
+  /* En absolu : la hauteur de la tuile vient de la grille, jamais du ratio de la photo. */
+  .tile :global(img) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  figcaption {
+    position: absolute;
+    inset: auto 0 0;
+    display: grid;
+    gap: 0.15rem;
+    padding: 3rem 1rem 1rem;
+    background: linear-gradient(to top, rgb(6 18 43 / 0.94), rgb(6 18 43 / 0.82) 55%, rgb(6 18 43 / 0));
+    line-height: 1.25;
+  }
+  .tile__name {
+    color: #fff;
+    font-size: var(--fs-base);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+  }
+  .tile__role {
+    color: var(--blue-300);
+    font-size: var(--fs-xs);
+    font-weight: 600;
+  }
+  .tile--lead figcaption {
+    padding: 5rem clamp(1.25rem, 3vw, 2rem) clamp(1.25rem, 3vw, 2rem);
+  }
+  .tile--lead .tile__name {
+    font-size: clamp(1.25rem, 1rem + 1.2vw, 1.75rem);
+  }
+  .tile--lead .tile__role {
+    font-size: var(--fs-sm);
+  }
+  .tile__contact {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    margin-top: 0.65rem;
+  }
+  .tile__contact a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    min-height: 1.75rem;
+    color: #fff;
+    font-size: var(--fs-sm);
+    font-weight: 600;
+    text-decoration: none;
+    overflow-wrap: anywhere;
+  }
+  .tile__contact a:hover {
+    text-decoration: underline;
+  }
+  .tile__contact :global(svg) {
+    flex: none;
+    color: var(--gold-500);
+  }
+
+  .tile--join {
+    grid-column: 1 / -1;
+    aspect-ratio: auto;
+    min-height: 8rem;
+    background: var(--gold-500);
+    transition: background-color 0.2s var(--ease);
+  }
+  .tile--join:hover {
+    background: #f6c15e;
+  }
+  .tile--join a {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 1rem;
+    height: 100%;
+    padding: clamp(1rem, 2.5vw, 1.5rem);
+    color: var(--navy-950);
+    text-decoration: none;
+  }
+  .join__title {
+    font-size: clamp(1.05rem, 0.85rem + 1vw, 1.5rem);
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    text-wrap: balance;
+  }
+  .join__cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    line-height: 1.3;
+  }
+  .join__cta :global(svg) {
+    flex: none;
+    width: 1.05em;
+    height: 1.05em;
+    transition: transform 0.25s var(--ease);
+  }
+  .tile--join a:hover .join__cta {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+  .tile--join a:hover :global(svg) {
+    transform: translateX(3px);
+  }
+  .tile--join a:focus-visible {
+    outline-offset: -6px;
+    outline-color: var(--navy-950);
+  }
+
+  @media (min-width: 48em) {
+    .team__grid {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 0.625rem;
+    }
+    /* Le directeur partage ses rangées avec des portraits 3:4 : il en prend la hauteur exacte. */
+    .tile--lead {
+      aspect-ratio: auto;
+    }
+    /* Bandeau Carrières : titre à gauche, lien à droite */
+    .tile--join a {
+      flex-direction: row;
+      align-items: flex-end;
+      padding: clamp(1.5rem, 3vw, 2.25rem);
+    }
+    .join__title {
+      max-width: 16ch;
+      font-size: clamp(1.5rem, 1rem + 1.6vw, 2.25rem);
+    }
+  }
+</style>

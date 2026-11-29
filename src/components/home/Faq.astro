@@ -1,21 +1,40 @@
 ---
 import Icon from '../Icon.astro';
 import { useT } from '../../i18n';
-import { path, type Lang } from '../../i18n/routes';
+import { path, type Lang, type RouteKey } from '../../i18n/routes';
+
+/** Question : `link` (facultatif) ajoute un lien vers une page du site sous la réponse. */
+export interface FaqItem {
+  q: string;
+  a: string;
+  link?: { label: string; route: string };
+}
+/** Textes de la section. Par défaut : FAQ de l'accueil (`home.faq`). */
+export interface FaqContent {
+  eyebrow: string;
+  title: readonly string[];
+  intro: string;
+  items: readonly FaqItem[];
+}
 
 interface Props {
   lang: Lang;
+  content?: FaqContent;
+  /** Ancre de la section (par défaut `anchors.faq`). */
+  id?: string;
 }
-const { lang } = Astro.props;
+const { lang, content, id } = Astro.props;
 const t = useT(lang);
-const f = t.home.faq;
+const f: FaqContent = content ?? t.home.faq;
+const sectionId = id ?? t.anchors.faq;
+const titleId = `${sectionId}-title`;
 ---
 
-<section id={t.anchors.faq} class="section" aria-labelledby="faq-title">
+<section id={sectionId} class="section section--tint" aria-labelledby={titleId}>
   <div class="container faq">
     <div class="faq__head">
       <p class="eyebrow">{f.eyebrow}</p>
-      <h2 id="faq-title">{f.title[0]}<br /><span class="accent">{f.title[1]}</span></h2>
+      <h2 id={titleId}>{f.title[0]}<br /><span class="accent">{f.title[1]}</span></h2>
       <p>{f.intro}</p>
       <a class="text-link" href={path('quote', lang)}>
         {t.common.requestQuote}
@@ -26,12 +45,18 @@ const f = t.home.faq;
     <div class="faq__list">
       {
         f.items.map((item, i) => (
-          <details name="faq" open={i === 0}>
+          <details name={sectionId} open={i === 0}>
             <summary>
               <span>{item.q}</span>
               <span class="faq__icon" aria-hidden="true" />
             </summary>
             <p>{item.a}</p>
+            {item.link && (
+              <a class="text-link faq__link" href={path(item.link.route as RouteKey, lang)}>
+                {item.link.label}
+                <Icon name="arrowRight" />
+              </a>
+            )}
           </details>
         ))
       }
@@ -113,6 +138,13 @@ const f = t.home.faq;
     max-width: 44rem;
     padding: 0 3.5rem 1.5rem 0;
     color: var(--muted);
+  }
+  /* Lien sous la réponse : la réponse perd sa marge du bas, le lien la reprend */
+  details p:has(+ .faq__link) {
+    padding-bottom: 0.75rem;
+  }
+  .faq__link {
+    margin-bottom: 1.5rem;
   }
   /* Ouverture fluide là où c'est pris en charge */
   @media (prefers-reduced-motion: no-preference) {

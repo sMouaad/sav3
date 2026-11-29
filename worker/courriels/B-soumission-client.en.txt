@@ -1,0 +1,28 @@
+Thank you, {{prenom}}!
+
+Your quote request has been sent to our team.
+
+WHAT HAPPENS NEXT
+
+1. We review your request
+   Depending on the type of site, we may contact you to clarify certain points.
+
+2. Assessment visit if needed
+   For a commercial site or a specific project, a visit lets us assess the surfaces and access.
+
+3. You receive a proposal
+   The quote sets out the scope of work, the frequency and the terms.
+
+SUMMARY OF YOUR REQUEST
+{{#each lignes}}{{this.libelle}} : {{this.valeur}}
+{{/each}}
+{{#if message}}YOUR MESSAGE
+{{message}}
+
+{{/if}}Any questions? Simply reply to this email or write to us at info@sav3group.com.
+Phone: {{telephoneEntreprise}}
+
+------------------------------------------------------------
+SAV3GROUP · Cleaning and painting in Ottawa, Gatineau and the surrounding areas.
+You are receiving this email because you sent a quote request on our website.
+{{siteUrl}}

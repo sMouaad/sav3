@@ -1,0 +1,708 @@
+/* Section « Avis clients » (D40) — design Claude Design (docs/sav3-avis-clients/), intégré le 29/11/2026.
+   Classes génériques (.review…) préfixées par .sav3-reviews pour ne pas toucher
+   aux formulaires du site (forms.css). */
+/* ==========================================================================
+   SAV3GROUP — Section « Avis clients » / "Customer reviews"
+   CSS natif, sans dépendance. Compatible CSP stricte (aucun style en ligne).
+   Mobile d'abord ; la mise en page s'adapte à la largeur de la section
+   (container queries), pas seulement à celle de l'écran.
+   ========================================================================== */
+
+.sav3-reviews {
+  /* Couleurs de la marque */
+  --rv-navy: #0B1E42;
+  --rv-navy-deep: #06122B;
+  --rv-navy-btn: #142C5F;
+  --rv-blue: #136D9D;
+  --rv-sky: #46ACDA;
+  --rv-ice: #E2F3FA;
+  --rv-ice-2: #F1F9FD;
+  --rv-gold: #F2B13C;
+  --rv-gold-hover: #E9A322;
+  --rv-gold-pale: #FDF0D5;
+  --rv-text: #0F1E36;
+  --rv-muted: #4A5B74;
+  --rv-line: #DDE6EF;
+  --rv-line-2: #C6D3E0;
+  --rv-bg: #F3F8FB;
+  --rv-bg-2: #EAF2F8;
+  /* Bordure des champs : 3,9:1 sur blanc (WCAG 1.4.11 demande 3:1 ;
+     les filets #C6D3E0 de la charte n'atteignent que 1,5:1) */
+  --rv-field: #6E829B;
+  --rv-error: #B42318;
+  /* Texte sur le panneau marine */
+  --rv-on-navy: #FFFFFF;
+  --rv-on-navy-soft: #C3D2E3;
+
+  --rv-r-sm: 0.625rem;
+  --rv-r-md: 1rem;
+  --rv-r-lg: 1.5rem;
+  --rv-shadow: 0 1.5rem 3rem -1.5rem rgb(11 30 66 / 0.18), 0 0.25rem 0.75rem rgb(11 30 66 / 0.06);
+  --rv-hex: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+
+  font-family: "Plus Jakarta Sans Variable", "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color: var(--rv-text);
+  background: var(--rv-bg);
+  padding-block: clamp(4rem, 3rem + 5vw, 7rem);
+  overflow-x: clip;
+}
+
+.sav3-reviews *, .sav3-reviews *::before, .sav3-reviews *::after {
+  box-sizing: border-box;
+}
+
+.sav3-reviews__inner {
+  container: sav3-reviews / inline-size;
+  /* Aligné sur les autres sections du site (.container) */
+  max-width: calc(var(--container, 76rem) + 2 * var(--gutter, 1.25rem));
+  margin-inline: auto;
+  padding-inline: var(--gutter, clamp(1.25rem, 0.5rem + 3vw, 2.5rem));
+}
+
+/* ---------- Utilitaires ---------- */
+
+.sav3-sr {
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.sav3-sprite {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.sav3-icon {
+  width: 1.25rem;
+  height: 1.25rem;
+  flex: none;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+/* ---------- En-tête de section ---------- */
+
+.sav3-reviews__head {
+  display: grid;
+  gap: 1rem;
+}
+
+.sav3-reviews__titles {
+  display: grid;
+  gap: 0.875rem;
+}
+
+.sav3-reviews__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--rv-blue);
+}
+
+.sav3-reviews__eyebrow::before {
+  content: "";
+  width: 0.625rem;
+  height: 0.72rem;
+  background: var(--rv-gold);
+  clip-path: var(--rv-hex);
+}
+
+.sav3-reviews__title {
+  margin: 0;
+  font-size: clamp(2rem, 1.35rem + 2.7vw, 3.25rem);
+  line-height: 1.05;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--rv-navy);
+}
+
+.sav3-reviews__title-accent {
+  display: block;
+  color: var(--rv-blue);
+}
+
+.sav3-reviews__lead {
+  margin: 0;
+  max-width: 34rem;
+  font-size: clamp(1rem, 0.95rem + 0.3vw, 1.125rem);
+  line-height: 1.6;
+  color: var(--rv-muted);
+}
+
+/* ---------- Panneau marine (« le registre ») ---------- */
+
+.sav3-wall {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  min-width: 0;
+  padding: clamp(1.5rem, 1rem + 2.5vw, 3rem);
+  border-radius: var(--rv-r-lg);
+  background: var(--rv-navy);
+  color: var(--rv-on-navy);
+  box-shadow: var(--rv-shadow);
+}
+
+
+.sav3-wall :focus-visible {
+  outline: 3px solid var(--rv-gold);
+  outline-offset: 3px;
+}
+
+.sav3-wall__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+  margin-block-end: clamp(1.25rem, 1rem + 1vw, 2rem);
+}
+
+.sav3-wall__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: var(--rv-on-navy-soft);
+}
+
+.sav3-wall__label .sav3-icon {
+  color: var(--rv-sky);
+}
+
+/* Note moyenne : rendue par le serveur seulement à partir de 5 avis publiés */
+.sav3-wall__summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.25rem 0.75rem;
+  margin: 0;
+  font-size: 0.9375rem;
+  color: var(--rv-on-navy-soft);
+}
+
+.sav3-wall__summary-score {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--rv-on-navy);
+}
+
+.sav3-wall__nav {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sav3-wall__nav[hidden] {
+  display: none;
+}
+
+.sav3-wall__btn {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 1px solid rgb(255 255 255 / 0.4);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--rv-on-navy);
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.sav3-wall__btn:hover {
+  background: rgb(255 255 255 / 0.1);
+  border-color: rgb(255 255 255 / 0.7);
+}
+
+.sav3-wall__btn:disabled {
+  opacity: 0.4;
+  cursor: default;
+  background: transparent;
+}
+
+.sav3-wall__count {
+  min-width: 3.25rem;
+  margin: 0;
+  text-align: center;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--rv-on-navy);
+}
+
+/* Zone de défilement : utilisable au clavier (tabindex="0") même sans JS */
+.sav3-wall__viewport {
+  display: flex;
+  align-items: center;
+  flex: 1 1 auto;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: thin;
+  scrollbar-color: rgb(70 172 218 / 0.6) transparent;
+  padding-block-end: 1rem;
+  border-radius: var(--rv-r-sm);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .sav3-wall__viewport {
+    scroll-behavior: smooth;
+  }
+}
+
+.sav3-wall__list {
+  flex: 1 1 auto;
+  min-width: 0;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 100%;
+  gap: 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+/* ---------- Un avis ---------- */
+
+.sav3-reviews .review {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  min-width: 0;
+  scroll-snap-align: start;
+}
+
+.sav3-reviews .review__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.sav3-reviews .review__mark {
+  display: grid;
+  place-items: center;
+  width: 3rem;
+  height: 3.45rem;
+  background: var(--rv-gold);
+  clip-path: var(--rv-hex);
+  color: var(--rv-navy-deep);
+}
+
+.sav3-reviews .review__mark .sav3-icon {
+  width: 1.375rem;
+  height: 1.375rem;
+  fill: currentColor;
+  stroke: none;
+}
+
+.sav3-reviews .review__rating {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0;
+}
+
+.sav3-reviews .review__stars {
+  display: inline-flex;
+  gap: 0.2rem;
+}
+
+.sav3-reviews .review__stars svg {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.sav3-reviews .star--on {
+  fill: var(--rv-gold);
+  stroke: var(--rv-gold);
+  stroke-width: 1;
+  stroke-linejoin: round;
+}
+
+.sav3-reviews .star--off {
+  fill: none;
+  stroke: #8DA2BC;
+  stroke-width: 1.5;
+  stroke-linejoin: round;
+}
+
+.sav3-reviews .review__score {
+  font-size: 0.9375rem;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  color: var(--rv-on-navy);
+}
+
+.sav3-reviews .review__quote {
+  margin: 0;
+}
+
+.sav3-reviews .review__text {
+  margin: 0;
+  font-size: clamp(1.125rem, 0.9rem + 1.4cqi, 1.75rem);
+  line-height: 1.5;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  color: var(--rv-on-navy);
+  overflow-wrap: anywhere;
+  text-wrap: pretty;
+}
+
+/* Avis longs (plus de ~280 caractères) : le serveur ajoute .review--long */
+.sav3-reviews .review--long .review__text {
+  font-size: clamp(1rem, 0.95rem + 0.4cqi, 1.125rem);
+  line-height: 1.65;
+}
+
+.sav3-reviews .review__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 1rem 1.25rem;
+  margin-block-start: auto;
+  padding-block-start: 1.25rem;
+  border-top: 1px solid rgb(255 255 255 / 0.14);
+}
+
+.sav3-reviews .review__who {
+  display: flex;
+  align-items: center;
+  gap: 0.875rem;
+  min-width: 0;
+  margin-inline-end: auto;
+}
+
+.sav3-reviews .review__avatar {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 3rem;
+  height: 3.45rem;
+  background: var(--rv-ice);
+  clip-path: var(--rv-hex);
+  color: var(--rv-navy);
+  font-size: 1rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+}
+
+.sav3-reviews .review__name {
+  display: block;
+  font-size: 1rem;
+  font-weight: 700;
+  font-style: normal;
+  color: var(--rv-on-navy);
+}
+
+.sav3-reviews .review__place {
+  display: block;
+  font-size: 0.875rem;
+  color: var(--rv-on-navy-soft);
+}
+
+.sav3-reviews .review__tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.875rem;
+}
+
+.sav3-reviews .review__service {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  background: rgb(70 172 218 / 0.18);
+  color: #D3ECF8;
+  font-size: 0.8125rem;
+  font-weight: 600;
+}
+
+.sav3-reviews .review__service--peinture {
+  background: rgb(242 177 60 / 0.18);
+  color: #FBE0AA;
+}
+
+.sav3-reviews .review__date {
+  font-size: 0.875rem;
+  color: var(--rv-on-navy-soft);
+}
+
+/* ==========================================================================
+   Disposition validée le 29/11/2026 (demande du client) :
+   1. avis en haut, sur fond clair : cartes blanches, 3 par rangée sur ordinateur,
+      2 sur tablette, 1 (et le début de la suivante) sur mobile ;
+   2. (formulaire « Laisser un avis » retiré le 29/11/2026 : seuls les avis ajoutés par l'équipe sont affichés).
+   Ces règles remplacent celles du design d'origine (panneau marine à gauche, formulaire blanc à droite).
+   ========================================================================== */
+
+.sav3-reviews__inner {
+  display: grid;
+  gap: clamp(2rem, 1.5rem + 2vw, 3rem);
+}
+
+/* En-tête : titre à gauche, texte d'introduction à droite (ordinateur) */
+@container sav3-reviews (min-width: 58rem) {
+  .sav3-reviews__head {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: end;
+    column-gap: clamp(2rem, 1rem + 3vw, 4rem);
+    margin: 0;
+  }
+  .sav3-reviews__lead {
+    max-width: 34rem;
+    justify-self: end;
+  }
+}
+
+/* ---------- Avis : fond clair ---------- */
+
+.sav3-wall {
+  padding: 0;
+  overflow: visible;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  color: var(--rv-text);
+}
+
+.sav3-wall :focus-visible {
+  outline-color: var(--rv-blue);
+}
+
+.sav3-wall__bar {
+  margin-block-end: 1.25rem;
+}
+
+.sav3-wall__label,
+.sav3-wall__summary {
+  color: var(--rv-muted);
+}
+
+.sav3-wall__label .sav3-icon {
+  color: var(--rv-blue);
+}
+
+.sav3-wall__summary-score,
+.sav3-wall__count {
+  color: var(--rv-navy);
+}
+
+.sav3-wall__nav {
+  margin-inline-start: auto;
+}
+
+.sav3-wall__btn {
+  border-color: var(--rv-line-2);
+  background: #FFFFFF;
+  color: var(--rv-navy);
+}
+
+.sav3-wall__btn:hover {
+  border-color: var(--rv-navy);
+  background: var(--rv-ice-2);
+}
+
+.sav3-wall__btn:disabled {
+  background: #FFFFFF;
+}
+
+.sav3-wall__count {
+  min-width: 4rem;
+}
+
+/* Marge intérieure : l'ombre des cartes et le contour de focus ne sont pas coupés par le défilement */
+.sav3-wall__viewport {
+  align-items: flex-start;
+  margin: -0.5rem;
+  padding: 0.5rem 0.5rem 1rem;
+  scrollbar-color: var(--rv-line-2) transparent;
+}
+
+/* Chaque carte garde sa hauteur : un avis long (jusqu'à 1000 caractères) n'étire pas les autres. */
+.sav3-wall__list {
+  grid-auto-columns: 88%;
+  align-items: start;
+  gap: 1.25rem;
+}
+
+@container sav3-reviews (min-width: 40rem) {
+  .sav3-wall__list {
+    grid-auto-columns: calc((100% - 1.25rem) / 2);
+  }
+}
+
+@container sav3-reviews (min-width: 58rem) {
+  .sav3-wall__list {
+    grid-auto-columns: calc((100% - 2 * 1.5rem) / 3);
+    gap: 1.5rem;
+  }
+}
+
+/* Une carte d'avis */
+.sav3-reviews .review {
+  gap: 1.25rem;
+  padding: clamp(1.5rem, 1.25rem + 0.75vw, 1.875rem);
+  border: 1px solid var(--rv-line);
+  border-radius: var(--rv-r-lg);
+  background: #FFFFFF;
+  box-shadow: 0 0.75rem 2rem -1.25rem rgb(11 30 66 / 0.28);
+}
+
+.sav3-reviews .review__mark {
+  width: 2.5rem;
+  height: 2.875rem;
+}
+
+.sav3-reviews .review__mark .sav3-icon {
+  width: 1.125rem;
+  height: 1.125rem;
+}
+
+.sav3-reviews .review__score {
+  color: var(--rv-navy);
+}
+
+.sav3-reviews .review__text,
+.sav3-reviews .review--long .review__text {
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  font-weight: 500;
+  color: var(--rv-text);
+}
+
+.sav3-reviews .review--long .review__text {
+  font-size: 1rem;
+}
+
+.sav3-reviews .review__foot {
+  border-top-color: var(--rv-line);
+}
+
+/* Avis long : début + « Lire la suite » (<details>, ajouté par worker/reviews.ts) */
+.sav3-reviews .review__more {
+  margin-block-start: 0.25rem;
+}
+
+.sav3-reviews .review__more summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: 2.75rem;
+  color: var(--rv-blue);
+  font-size: 0.9375rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+  list-style: none;
+}
+
+.sav3-reviews .review__more summary::-webkit-details-marker {
+  display: none;
+}
+
+.sav3-reviews .review__more summary::after {
+  content: '';
+  width: 0.45rem;
+  height: 0.45rem;
+  border-right: 2px solid currentColor;
+  border-bottom: 2px solid currentColor;
+  rotate: 45deg;
+  translate: 0 -0.15rem;
+}
+
+.sav3-reviews .review__more[open] summary::after {
+  rotate: 225deg;
+  translate: 0 0.1rem;
+}
+
+.sav3-reviews .review__more-close,
+.sav3-reviews .review__more[open] .review__more-open {
+  display: none;
+}
+
+.sav3-reviews .review__more[open] .review__more-close {
+  display: inline;
+}
+
+/* Déplié : la suite du texte vient avant le bouton « Réduire » */
+.sav3-reviews .review__more[open] {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: flex-start;
+}
+
+/* Déplié : le texte complet remplace l'extrait */
+.sav3-reviews .review__quote:has(.review__more[open]) > .review__text {
+  display: none;
+}
+
+.sav3-reviews .review__avatar {
+  width: 2.625rem;
+  height: 3rem;
+  font-size: 0.9375rem;
+}
+
+.sav3-reviews .review__name {
+  color: var(--rv-navy);
+}
+
+.sav3-reviews .review__place,
+.sav3-reviews .review__date {
+  color: var(--rv-muted);
+}
+
+.sav3-reviews .review__service {
+  background: var(--rv-ice);
+  color: var(--rv-navy);
+}
+
+.sav3-reviews .review__service--peinture {
+  background: var(--rv-gold-pale);
+  color: #6E4700;
+}
+
+/* ---------- Mouvement réduit ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .sav3-reviews *, .sav3-reviews *::before, .sav3-reviews *::after {
+    transition: none !important;
+    animation: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---------- Mode contraste forcé (Windows) ---------- */
+
+@media (forced-colors: active) {
+  .sav3-reviews .review__avatar, .sav3-reviews .review__mark {
+    clip-path: none;
+    border: 1px solid CanvasText;
+  }
+}

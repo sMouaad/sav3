@@ -1,8 +1,10 @@
 /**
- * Amélioration progressive des formulaires Netlify Forms.
+ * Amélioration progressive des formulaires (envoi au Worker Cloudflare, worker/index.ts).
  * - Validation avec messages localisés (au lieu des bulles natives du navigateur).
  * - Formulaire en étapes (attribut data-step) avec barre de progression et gestion du focus.
- * - Envoi en arrière-plan (fetch) puis redirection vers la page de remerciement.
+ * - Envoi en arrière-plan (fetch sur l'attribut action) puis redirection vers la page de remerciement (data-thanks).
+ * - Groupes conditionnels (fieldset[data-show-when][data-show-value]) : affichés seulement quand le champ nommé
+ *   par data-show-when a la valeur data-show-value. Masqués, ils sont désactivés : ni validés ni envoyés.
  * Sans JavaScript, le formulaire reste entièrement fonctionnel (validation native + envoi classique).
  */
 
@@ -15,6 +17,7 @@ type Messages = {
   summary: string;
   submit: string;
   local: string;
+  failed: string;
   sending: string;
   stepOf: string;
 };
@@ -22,13 +25,8 @@ type Messages = {
 type Control = HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement;
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
-/** Aperçu hors Netlify (serveur local ou tunnel) : on valide, mais on n'envoie rien. */
-const isLocalPreview =
-  import.meta.env.DEV ||
-  import.meta.env.PUBLIC_FORMS_PREVIEW === 'true' || // build d'aperçu hors Netlify (ex. VPS)
-  location.protocol === 'file:' ||
-  ['localhost', '127.0.0.1', '[::1]', '::1'].includes(location.hostname) ||
-  /\.(trycloudflare\.com|ngrok-free\.app|ngrok\.app)$/.test(location.hostname);
+/** Serveur de développement Astro (sans Worker) : on valide, mais on n'envoie rien. Pour tester l'envoi : npm run dev:worker. */
+const isLocalPreview = import.meta.env.DEV || location.protocol === 'file:';
 
 function errorElementFor(el: Element): HTMLElement | null {
   const scope = el.closest('[data-choice-group], [data-field]');
@@ -69,7 +67,7 @@ function validate(container: ParentNode, msg: Messages): Control | null {
   const controls = container.querySelectorAll<Control>('input:not([type="hidden"]), select, textarea');
 
   for (const el of controls) {
-    if (!el.name || el.closest('.form__hp')) continue;
+    if (!el.name || el.matches(':disabled') || el.closest('.form__hp')) continue;
     const group = el.closest<HTMLElement>('[data-choice-group]');
     if (group) {
       groups.add(group);
@@ -116,6 +114,28 @@ function initForm(form: HTMLFormElement) {
   let current = 0;
 
   form.noValidate = true;
+
+  // Groupes conditionnels : sans JavaScript, ils restent visibles avec une consigne (data-nojs-only).
+  const conditionals = [...form.querySelectorAll<HTMLFieldSetElement>('fieldset[data-show-when]')];
+  const syncConditionals = () => {
+    for (const group of conditionals) {
+      const control = form.elements.namedItem(group.dataset.showWhen ?? '');
+      const value = control instanceof HTMLSelectElement || control instanceof HTMLInputElement ? control.value : '';
+      const show = value === group.dataset.showValue;
+      group.hidden = !show;
+      group.disabled = !show;
+    }
+  };
+  if (conditionals.length) {
+    form.querySelectorAll<HTMLElement>('[data-nojs-only]').forEach((el) => (el.hidden = true));
+    syncConditionals();
+    // Valeur restaurée par le navigateur (retour arrière) : resynchroniser.
+    window.addEventListener('pageshow', syncConditionals);
+    form.addEventListener('change', (event) => {
+      const name = (event.target as Control).name;
+      if (conditionals.some((group) => group.dataset.showWhen === name)) syncConditionals();
+    });
+  }
 
   const showStatus = (text: string, tone: 'error' | 'info' = 'error') => {
     if (!status) return;
@@ -213,17 +233,22 @@ function initForm(form: HTMLFormElement) {
       submit.disabled = true;
       submit.replaceChildren(spinner, document.createTextNode(` ${msg.sending}`));
     }
+    let failure = msg.submit; // par défaut : problème de connexion
     try {
       const body = new URLSearchParams(new FormData(form) as unknown as Record<string, string>).toString();
-      const response = await fetch('/', {
+      const response = await fetch(form.getAttribute('action') || '/', {
         method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+        headers: { 'Content-Type': 'application/x-www-form-urlencoded', Accept: 'application/json' },
         body,
       });
-      if (!response.ok) throw new Error(`HTTP ${response.status}`);
-      window.location.assign(form.getAttribute('action') || '/');
+      if (!response.ok) {
+        // Réponse du Worker : la demande a été refusée ou n'a pas pu être transmise.
+        failure = response.headers.get('Content-Type')?.includes('json') ? msg.failed : msg.submit;
+        throw new Error(`HTTP ${response.status}`);
+      }
+      window.location.assign(form.dataset.thanks || '/');
     } catch {
-      showStatus(msg.submit);
+      showStatus(failure);
       if (submit) {
         submit.disabled = false;
         submit.replaceChildren(...submitContent.map((n) => n.cloneNode(true)));

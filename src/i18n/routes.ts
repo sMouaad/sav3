@@ -8,8 +8,12 @@ export const ogLocale: Record<Lang, string> = { fr: 'fr_CA', en: 'en_CA' };
 /** Chemins de chaque page dans chaque langue. Les pages FR sont à la racine, les pages EN sous /en/. */
 export const routes = {
   home: { fr: '/', en: '/en/' },
-  services: { fr: '/services/', en: '/en/services/' },
+  /** Entretien ménager (ancienne adresse /services/, redirigée en 301 dans public/_redirects). */
+  services: { fr: '/entretien-menager/', en: '/en/cleaning/' },
+  painting: { fr: '/peinture/', en: '/en/painting/' },
+  method: { fr: '/notre-methode/', en: '/en/our-approach/' },
   quote: { fr: '/soumission/', en: '/en/quote/' },
+  about: { fr: '/a-propos/', en: '/en/about/' },
   careers: { fr: '/carrieres/', en: '/en/careers/' },
   privacy: { fr: '/confidentialite/', en: '/en/privacy/' },
   thanks: { fr: '/merci/', en: '/en/thank-you/' },

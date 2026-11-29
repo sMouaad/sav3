@@ -1,0 +1,119 @@
+---
+import Icon from '../Icon.astro';
+import { useT } from '../../i18n';
+import { path, type Lang } from '../../i18n/routes';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+const w = t.home.whyUs;
+---
+
+{/* Remplace « Expérience terrain » (D20). Raisons du client, titres seuls ; elles ne forment pas une suite : pas de numéros. */}
+<section class="section why" aria-labelledby="why-title">
+  <div class="container why__grid">
+    <h2 id="why-title" class="why__title">{w.title[0]}<br /><span class="accent">{w.title[1]}</span></h2>
+
+    {/* Chiffre fourni par le client (D23). Lu comme une phrase complète ; la version visuelle est masquée aux lecteurs d'écran. */}
+    <p class="why__xp">
+      <span class="visually-hidden">{w.experience.label}</span>
+      <span class="why__xp-value" aria-hidden="true">{w.experience.value}</span>
+      <span class="why__xp-text" aria-hidden="true">
+        <strong>{w.experience.unit}</strong>
+        <span>{w.experience.detail}</span>
+      </span>
+    </p>
+
+    <ul class="reasons" role="list" data-reveal>
+      {
+        w.items.map((item) => (
+          <li class="reason">
+            <span class="hex-badge hex-badge--sm" aria-hidden="true">
+              <Icon name={item.icon} />
+            </span>
+            <h3>{item.title}</h3>
+          </li>
+        ))
+      }
+    </ul>
+
+    <a class="btn btn--lg why__cta" href={path('quote', lang)}>
+      {t.common.requestQuote}
+      <Icon name="arrowRight" />
+    </a>
+  </div>
+</section>
+
+<style>
+  .why__grid {
+    display: grid;
+    justify-items: center;
+    gap: clamp(2rem, 4vw, 3rem);
+  }
+  .why__title {
+    text-align: center;
+    max-width: 22ch;
+  }
+  .why__xp {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    margin: calc(-1 * clamp(0.5rem, 1.5vw, 1rem)) 0 0;
+  }
+  .why__xp-value {
+    font-size: clamp(3rem, 2.2rem + 3.4vw, 4.5rem);
+    font-weight: 800;
+    line-height: 1;
+    letter-spacing: -0.045em;
+    color: var(--blue-600);
+  }
+  .why__xp-text {
+    display: grid;
+    line-height: 1.25;
+    text-align: start;
+  }
+  .why__xp-text strong {
+    font-size: var(--fs-h3);
+    font-weight: 700;
+    color: var(--ink);
+  }
+  .why__xp-text span {
+    font-size: var(--fs-base);
+    color: var(--ink-2);
+  }
+  .why__cta {
+    margin-top: clamp(0.5rem, 1.5vw, 1rem);
+  }
+  .reasons {
+    display: grid;
+    width: 100%;
+    max-width: 60rem;
+    margin: 0;
+    border-top: 2px solid var(--navy-800);
+  }
+  .reason {
+    display: flex;
+    align-items: center;
+    gap: 1.1rem;
+    padding-block: 1.1rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .reason h3 {
+    font-size: var(--fs-h3);
+    line-height: 1.3;
+    letter-spacing: -0.02em;
+  }
+
+  @media (min-width: 40em) {
+    .reasons {
+      grid-template-columns: 1fr 1fr;
+      column-gap: clamp(1.5rem, 3vw, 2.5rem);
+    }
+    /* Nombre impair de raisons : la dernière occupe toute la ligne (pas de case vide). */
+    .reason:last-child:nth-child(odd) {
+      grid-column: 1 / -1;
+    }
+  }
+</style>

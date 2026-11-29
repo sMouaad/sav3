@@ -1,18 +1,16 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import Hero from '../components/home/Hero.astro';
-import TrustStrip from '../components/home/TrustStrip.astro';
-import ServicesOverview from '../components/home/ServicesOverview.astro';
+import Reviews from '../components/home/Reviews.astro';
 import Sectors from '../components/home/Sectors.astro';
-import Method from '../components/home/Method.astro';
-import Experience from '../components/home/Experience.astro';
-import About from '../components/home/About.astro';
+import WhyUs from '../components/home/WhyUs.astro';
+import PartnerLogos from '../components/home/PartnerLogos.astro';
 import Faq from '../components/home/Faq.astro';
 import CtaBand from '../components/CtaBand.astro';
 import CareersTeaser from '../components/CareersTeaser.astro';
 import { useT } from '../i18n';
-import type { Lang } from '../i18n/routes';
-import { faqLd, organizationLd, websiteLd } from '../lib/seo';
+import { path, type Lang } from '../i18n/routes';
+import { faqLd, organizationLd, websiteLd, type CatalogService } from '../lib/seo';
 
 interface Props {
   lang: Lang;
@@ -20,17 +18,24 @@ interface Props {
 const { lang } = Astro.props;
 const t = useT(lang);
 const origin = (Astro.site ?? new URL('http://localhost:4321')).origin;
-const jsonLd = [organizationLd(lang, origin, t.home.description), websiteLd(lang, origin), faqLd(t.home.faq.items)];
+/** Catalogue des services (hasOfferCatalog) : les 3 catégories d'entretien, puis la peinture (lot 9). */
+const catalog: CatalogService[] = [
+  ...t.categories.map((cat) => ({ name: cat.name, href: path('services', lang, t.anchors[cat.key as 'commercial' | 'residential' | 'industrial']) })),
+  { name: t.nav.painting, href: path('painting', lang) },
+];
+const jsonLd = [
+  organizationLd(lang, origin, t.home.description, { name: t.footer.servicesTitle, services: catalog }),
+  websiteLd(lang, origin),
+  faqLd(t.home.faq.items),
+];
 ---
 
 <BaseLayout lang={lang} routeKey="home" title={t.home.title} description={t.home.description} jsonLd={jsonLd}>
   <Hero lang={lang} />
-  <TrustStrip lang={lang} />
-  <ServicesOverview lang={lang} />
+  <Reviews lang={lang} />
   <Sectors lang={lang} />
-  <Method lang={lang} />
-  <Experience lang={lang} />
-  <About lang={lang} />
+  <WhyUs lang={lang} />
+  <PartnerLogos lang={lang} />
   <Faq lang={lang} />
   <CtaBand lang={lang} />
   <CareersTeaser lang={lang} />

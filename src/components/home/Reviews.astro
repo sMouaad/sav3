@@ -1,0 +1,136 @@
+---
+/**
+ * Section « Avis clients » de l'accueil (D40). Design : docs/sav3-avis-clients/ (Claude Design).
+ *
+ * Avis publiés : src/data/avis.json (lu au build, voir src/data/avis.ts), ajoutés par l'équipe.
+ * Pas de formulaire sur le site (retiré le 29/11/2026 : n'importe qui pourrait laisser un avis).
+ * Sans avis, la section n'est pas affichée du tout.
+ */
+import '../../styles/reviews.css';
+import { useT } from '../../i18n';
+import type { Lang } from '../../i18n/routes';
+import { loadReviews } from '../../data/avis';
+
+interface Props {
+  lang: Lang;
+}
+const { lang } = Astro.props;
+const t = useT(lang);
+const r = t.reviews;
+
+/** Avis affichés : les 30 plus récents ; la note moyenne porte sur tous les avis (à partir de 5). */
+const SHOWN = 30;
+const all = await loadReviews();
+const reviews = all.slice(0, SHOWN);
+const average = all.length ? all.reduce((sum, rv) => sum + rv.note, 0) / all.length : 0;
+const score = lang === 'fr' ? average.toFixed(1).replace('.', ',') : average.toFixed(1);
+const [summaryBefore, summaryAfter] = r.summary.replace('{total}', all.length.toLocaleString(lang === 'fr' ? 'fr-CA' : 'en-CA')).split('{note}');
+
+/** Avis long : début affiché, texte complet dans « Lire la suite » (<details>, sans JavaScript). */
+const EXCERPT = 140;
+const excerptOf = (text: string) => {
+  if (text.length <= EXCERPT + 40) return null;
+  const cut = text.lastIndexOf(' ', EXCERPT);
+  return text.slice(0, cut > EXCERPT * 0.6 ? cut : EXCERPT);
+};
+const monthOf = (date: string) => `${r.months[Number(date.slice(5, 7)) - 1]} ${date.slice(0, 4)}`;
+const publicName = (rv: { prenom: string; initialeNom: string }) => `${rv.prenom} ${rv.initialeNom}.`;
+const initials = (rv: { prenom: string; initialeNom: string }) => `${rv.prenom.trim()[0] ?? ''}${rv.initialeNom}`.toLocaleUpperCase('fr-CA');
+---
+
+{
+  reviews.length > 0 && (
+<section class="sav3-reviews" id="avis" aria-labelledby="avis-titre">
+  <svg class="sav3-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="sav3-i-star" viewBox="0 0 24 24"><path d="M12 2.8l2.75 5.9 6.45.75-4.78 4.4 1.27 6.37L12 17.05 6.31 20.22l1.27-6.37L2.8 9.45l6.45-.75z"></path></symbol>
+    <symbol id="sav3-i-quote" viewBox="0 0 24 24"><path d="M4 11.5C4 7.9 6.1 5.4 9.6 4.5l.7 1.6C8.3 6.9 7.3 8.2 7.1 10H10v8H4zm10 0c0-3.6 2.1-6.1 5.6-7l.7 1.6c-2 .8-3 2.1-3.2 3.9H20v8h-6z"></path></symbol>
+    <symbol id="sav3-i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"></path></symbol>
+    <symbol id="sav3-i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"></path></symbol>
+    <symbol id="sav3-i-shield" viewBox="0 0 24 24"><path d="M12 3l7.5 3v5.6c0 4.4-3.1 8.2-7.5 9.4-4.4-1.2-7.5-5-7.5-9.4V6z"></path><path d="M8.7 12.2l2.3 2.3 4.4-4.6"></path></symbol>
+  </svg>
+  <div class="sav3-reviews__inner">
+    {/* Avis sur fond clair : 3 cartes par rangée sur ordinateur, défilement horizontal au-delà. */}
+    <header class="sav3-reviews__head">
+      <div class="sav3-reviews__titles">
+        <p class="sav3-reviews__eyebrow">{r.eyebrow}</p>
+        <h2 class="sav3-reviews__title" id="avis-titre">{r.title1} <span class="sav3-reviews__title-accent">{r.title2}</span></h2>
+      </div>
+      <p class="sav3-reviews__lead">{r.lead}</p>
+    </header>
+
+    <div class="sav3-wall" data-reviews-wall>
+      {
+        (
+          <Fragment>
+            <div class="sav3-wall__bar">
+              <p class="sav3-wall__label"><svg class="sav3-icon" aria-hidden="true" focusable="false"><use href="#sav3-i-shield"></use></svg>{r.wallLabel}</p>
+              {all.length >= 5 && (
+                <p class="sav3-wall__summary">{summaryBefore}<span class="sav3-wall__summary-score">{score}</span>{summaryAfter}</p>
+              )}
+              <div class="sav3-wall__nav" role="group" aria-label={r.navLabel} data-reviews-nav hidden>
+                <button class="sav3-wall__btn" type="button" data-reviews-prev aria-label={r.prev}><svg class="sav3-icon" aria-hidden="true" focusable="false"><use href="#sav3-i-left"></use></svg></button>
+                <p class="sav3-wall__count" aria-live="polite"><span class="sav3-sr">{r.countSrPrefix} </span><span data-reviews-current>1</span><span aria-hidden="true"> / </span><span class="sav3-sr"> {r.countSrOf} </span><span data-reviews-total>{reviews.length}</span></p>
+                <button class="sav3-wall__btn" type="button" data-reviews-next aria-label={r.next}><svg class="sav3-icon" aria-hidden="true" focusable="false"><use href="#sav3-i-right"></use></svg></button>
+              </div>
+            </div>
+            <div class="sav3-wall__viewport" tabindex="0" role="region" aria-label={r.viewportLabel} data-reviews-viewport>
+              <ol class="sav3-wall__list">
+                {reviews.map((rv, i) => {
+                  const excerpt = excerptOf(rv.commentaire);
+                  return (
+                    <li class="review" id={`avis-${i + 1}`} data-review lang={rv.langue === lang ? undefined : rv.langue}>
+                      <div class="review__top">
+                        <span class="review__mark"><svg class="sav3-icon" aria-hidden="true" focusable="false"><use href="#sav3-i-quote"></use></svg></span>
+                        <p class="review__rating">
+                          <span class="review__stars">
+                            {[1, 2, 3, 4, 5].map((n) => (
+                              <svg class={n <= rv.note ? 'star--on' : 'star--off'} aria-hidden="true" focusable="false"><use href="#sav3-i-star"></use></svg>
+                            ))}
+                          </span>
+                          <span class="review__score" aria-hidden="true">{r.score.replace('{n}', String(rv.note))}</span>
+                          <span class="sav3-sr">{r.ratingSr.replace('{n}', String(rv.note))}</span>
+                        </p>
+                      </div>
+                      <blockquote class="review__quote">
+                        {excerpt ? (
+                          <Fragment>
+                            <p class="review__text">{excerpt}<span class="review__ellipsis" aria-hidden="true">…</span></p>
+                            <details class="review__more">
+                              <summary><span class="review__more-open">{r.readMore}</span><span class="review__more-close">{r.readLess}</span></summary>
+                              <p class="review__text">{rv.commentaire}</p>
+                            </details>
+                          </Fragment>
+                        ) : (
+                          <p class="review__text">{rv.commentaire}</p>
+                        )}
+                      </blockquote>
+                      <footer class="review__foot">
+                        <div class="review__who">
+                          <span class="review__avatar" aria-hidden="true">{initials(rv)}</span>
+                          <span>
+                            <cite class="review__name">{publicName(rv)}</cite>
+                            {rv.ville && <span class="review__place">{rv.ville}</span>}
+                          </span>
+                        </div>
+                        <div class="review__tags">
+                          <span class:list={['review__service', { 'review__service--peinture': rv.service === 'peinture' }]}>{r.services[rv.service]}</span>
+                          <time class="review__date" datetime={rv.date}>{monthOf(rv.date)}</time>
+                        </div>
+                      </footer>
+                    </li>
+                  );
+                })}
+              </ol>
+            </div>
+          </Fragment>
+        )
+      }
+    </div>
+  </div>
+</section>
+  )
+}
+
+<script>
+  import '../../scripts/reviews.js';
+</script>

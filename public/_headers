@@ -1,4 +1,5 @@
-# En-têtes HTTP appliqués par Netlify (déploiement Git, CLI ou glisser-déposer du dossier dist/).
+# En-têtes HTTP des fichiers statiques, appliqués par Cloudflare Workers (ressources statiques).
+# Les réponses du Worker (/api/*) fixent leurs propres en-têtes (worker/index.ts).
 #
 # Content-Security-Policy stricte : le site ne charge AUCUNE ressource externe.
 # Si vous ajoutez un outil tiers (analytics, carte, vidéo, police Web…), ajoutez son domaine
