@@ -189,6 +189,7 @@ Décisions liées : D37, D38, D39, D40
 - [x] Politique de confidentialité : Cloudflare + Resend (à valider avec le reste)
 - [x] Vérifier : `check` et `build` OK ; `wrangler dev` : envoi JSON et sans JS, valeurs refusées, champ piège, origine ; parcours navigateur des deux formulaires et message d'échec ; rendu des courriels 760/390 px
 - [x] Resend remplacé par le service de courriel intégré à Cloudflare (liaison `EMAIL`, sans clé ni secret, D41)
+- [x] Site mis en ligne en production (29/11/2026) : `dev` fusionnée dans `main`, page de maintenance désactivée
 - [ ] Mise en service : activer `sav3group.com` dans Cloudflare → Email Sending, vérifier `smohamed@` et `info@` (plan gratuit : pas de confirmation au client) (docs/envoi-courriels.md), puis test réel sur l'aperçu
 - [x] Courriels Claude Design intégrés (gabarits A à D, worker/courriels/, rendus par worker/templates.ts ; E et F retirés avec le formulaire d'avis) ; vérifiés : aucune variable oubliée, pas de double échappement, texte des clients jamais interprété
 - [ ] Tester chaque courriel dans les vraies messageries (Outlook bureau et web, Gmail, Apple Mail) une fois l'envoi en service

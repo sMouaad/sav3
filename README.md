@@ -53,6 +53,8 @@ Rien n'est inventé sur le site : une valeur `null` n'est jamais affichée.
 
 - `contact.phone`, `contact.email`, `contact.address` — dès qu'ils sont renseignés, ils apparaissent dans l'en-tête, le pied de page, la page de soumission et les données structurées Google.
 - `references.partnersApproved` — passer à `true` après l'autorisation écrite de S&I Cleaning et United (retire la mention « à confirmer »). `showPartners: false` masque complètement le bloc.
+- `maintenanceNotice` — `true` remplace tout le site par la page de maintenance (`src/components/MaintenanceNotice.astro`). `false` depuis la mise en ligne du 29/11/2026.
+- `forms.sendConfirmation` — `false` : pas de courriel de confirmation au client (plan Workers gratuit, D41). Passer à `true` seulement avec le plan Workers Paid, et remettre la mention de la confirmation dans la politique de confidentialité.
 - `privacy.finalized` — passer à `true` quand la politique est validée (retire l'avertissement, autorise l'indexation, ajoute la page au sitemap). Renseigner aussi `privacy.officer` et `privacy.lastUpdated`.
 
 ---

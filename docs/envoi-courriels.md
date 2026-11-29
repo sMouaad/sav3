@@ -9,11 +9,32 @@ Les formulaires **Demande de soumission** et **Carrières** sont envoyés à un 
 | Soumission | `smohamed@sav3group.com` et `info@sav3group.com` (répondre = écrire au client) | au client, en FR ou EN selon la langue du formulaire |
 | Candidature | `info@sav3group.com` (répondre = écrire au candidat) | au candidat, en FR ou EN |
 
-Expéditeur : `SAV3GROUP <soumissions@sav3group.com>`. Les réponses aux confirmations arrivent à `info@sav3group.com`.
-Ces adresses se changent dans `src/config/site.ts` (`forms`).
+Expéditeur : `SAV3GROUP <soumissions@sav3group.com>`. « Répondre » à un courriel de l'équipe écrit directement au client
+ou au candidat. Ces adresses se changent dans `src/config/site.ts` (`forms`).
 
-**Tant que l'étape 1 n'est pas faite, le formulaire affiche une erreur** (avec le téléphone et le courriel
-de l'entreprise) : aucune demande n'est perdue en silence.
+## État au 29/11/2026
+
+| | |
+|---|---|
+| Site | **En ligne en production** (branche `main`, page de maintenance désactivée : `site.maintenanceNotice: false`) |
+| Code | Fait : liaison `EMAIL` dans `wrangler.jsonc`, envoi dans `worker/mail.ts` (D41) |
+| Plan Cloudflare | **Workers gratuit** → envoi aux adresses de l'équipe seulement, confirmation au client désactivée |
+| Cloudflare (étapes 1 et 2) | **À faire** par la personne qui gère le compte Cloudflare |
+
+**Tant que les étapes 1 et 2 ne sont pas faites, les formulaires affichent une erreur** (avec le téléphone et le
+courriel de l'entreprise) : aucune demande n'est perdue en silence.
+
+### Message prêt à envoyer à la personne qui gère Cloudflare
+
+> Bonjour, pour que les formulaires du site (soumission et carrières) envoient leurs courriels, il reste deux réglages
+> à faire une seule fois dans Cloudflare (aucune clé, aucun secret, rien à redéployer) :
+> 1. **Compute → Email Service → Email Sending → Onboard Domain** → choisir `sav3group.com` → **Done**.
+>    Cloudflare ajoute lui-même les enregistrements DNS (sous-domaine `cf-bounce`) ; les courriels Microsoft 365 ne sont pas touchés.
+> 2. **Compute → Email Service → Email Routing → Destination Addresses** → ajouter `smohamed@sav3group.com` et
+>    `info@sav3group.com`, puis cliquer sur le lien de vérification reçu dans chaque boîte.
+>
+> Ensuite, envoyer une demande d'essai sur la page Soumission du site en production et vérifier la réception (et les indésirables).
+> En cas d'erreur : Workers → sav3 → Logs (le code d'erreur indique l'étape manquante).
 
 ---
 
@@ -40,7 +61,8 @@ peuvent pas être vérifiés à l'avance. Pour la réactiver : passer au plan **
 Rien à redéployer : la liaison `EMAIL` est déjà dans `wrangler.jsonc`.
 
 ### 3. Test
-1. Sur l'aperçu https://dev-sav3.mouaadsdi-usthb.workers.dev/soumission/, envoyer une demande avec sa propre adresse.
+1. Sur la page Soumission du site en production ou de l'aperçu (https://dev-sav3.mouaadsdi-usthb.workers.dev/soumission/),
+   envoyer une demande avec sa propre adresse.
 2. Vérifier : courriel reçu par `smohamed@` et `info@` (regarder aussi les indésirables) ; « Répondre » écrit bien à l'adresse saisie.
 3. En cas d'échec : Cloudflare → Workers → sav3 → **Logs** (messages « Envoi à l'équipe impossible… » avec un code) :
    - `E_SENDER_DOMAIN_NOT_CONFIGURED` / `E_EMAIL_SENDING_NOT_READY` : étape 1 pas faite ou pas terminée ;
