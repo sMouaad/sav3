@@ -81,7 +81,7 @@ legacy/                   ← ancienne version HTML statique, conservée pour r�
 
 ## Formulaires
 
-> Envoyés en POST sur `/api/soumission` et `/api/candidature`, reçus par le Worker (`worker/index.ts`), qui valide les champs puis envoie, par le service de courriel de Cloudflare, un courriel à l'équipe et une confirmation à la personne (D39). Destinataires : `site.forms` dans `src/config/site.ts`. Mise en service et tests : `docs/envoi-courriels.md`.
+> Envoyés en POST sur `/api/soumission` et `/api/candidature`, reçus par le Worker (`worker/index.ts`), qui valide les champs puis envoie, par le service de courriel de Cloudflare, un courriel à l'équipe (D39, D41 ; la confirmation à la personne est désactivée sur le plan gratuit : `site.forms.sendConfirmation`). Destinataires : `site.forms` dans `src/config/site.ts`. Mise en service et tests : `docs/envoi-courriels.md`.
 
 Deux formulaires, **partagés par les versions française et anglaise** :
 

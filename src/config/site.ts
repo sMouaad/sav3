@@ -68,6 +68,12 @@ export const site = {
     quoteTo: ['smohamed@sav3group.com', 'info@sav3group.com'],
     /** Destinataires des candidatures. */
     careersTo: ['info@sav3group.com'],
+    /**
+     * Courriel de confirmation à la personne qui remplit le formulaire. Désactivé : plan Workers gratuit choisi
+     * (29/11/2026, D41), qui n'envoie qu'aux adresses vérifiées du compte. Passer à true avec le plan Workers Paid,
+     * et remettre la mention de la confirmation dans la politique de confidentialité (privacy, fr.ts et en.ts).
+     */
+    sendConfirmation: false,
   },
 
   /** Références d'expérience (README, point 2). */

@@ -4,7 +4,7 @@ Les formulaires **Demande de soumission** et **Carrières** sont envoyés à un 
 (`worker/index.ts`), qui expédie les courriels par le **service de courriel intégré à Cloudflare**
 (*Email Service → Email Sending*, liaison `EMAIL` déclarée dans `wrangler.jsonc`). Aucun compte externe, aucune clé API, aucun secret.
 
-| Formulaire | Courriel à l'équipe | Confirmation |
+| Formulaire | Courriel à l'équipe | Confirmation (désactivée, voir l'étape 2) |
 |---|---|---|
 | Soumission | `smohamed@sav3group.com` et `info@sav3group.com` (répondre = écrire au client) | au client, en FR ou EN selon la langue du formulaire |
 | Candidature | `info@sav3group.com` (répondre = écrire au candidat) | au candidat, en FR ou EN |
@@ -27,22 +27,24 @@ de l'entreprise) : aucune demande n'est perdue en silence.
    - Si un enregistrement `_dmarc` existe déjà, le garder tel quel.
 3. Attendre que le domaine soit prêt (5 à 15 minutes en général).
 
-### 2. Plan Workers : qui peut recevoir les courriels ?
-- **Plan Workers Paid** (5 $ US/mois) : envoi à n'importe quelle adresse → courriel à l'équipe **et** confirmation au client.
-- **Plan gratuit** : envoi **seulement aux adresses vérifiées** du compte. Dans ce cas :
-  Cloudflare → **Email Service → Email Routing → Destination Addresses** : ajouter `smohamed@sav3group.com` et
-  `info@sav3group.com`, puis cliquer sur le lien de vérification reçu par chacune.
-  L'équipe reçoit alors les demandes, mais **la confirmation au client n'est pas envoyée** (l'échec est seulement
-  noté dans les journaux ; la demande, elle, est bien transmise).
+### 2. Vérifier les adresses de l'équipe (plan Workers gratuit, choisi le 29/11/2026)
+Sur le plan gratuit, Cloudflare n'envoie qu'aux **adresses vérifiées** du compte.
+1. Cloudflare → **Compute → Email Service → Email Routing → Destination Addresses**.
+2. Ajouter `smohamed@sav3group.com` et `info@sav3group.com`, puis cliquer sur le lien de vérification reçu par chacune.
+   (Si un destinataire est ajouté dans `site.forms`, il faut aussi le vérifier ici.)
+
+La **confirmation au client est donc désactivée** (`site.forms.sendConfirmation: false`), car ses destinataires ne
+peuvent pas être vérifiés à l'avance. Pour la réactiver : passer au plan **Workers Paid** (5 $ US/mois), mettre
+`sendConfirmation: true` et remettre la mention de la confirmation dans la politique de confidentialité.
 
 Rien à redéployer : la liaison `EMAIL` est déjà dans `wrangler.jsonc`.
 
 ### 3. Test
 1. Sur l'aperçu https://dev-sav3.mouaadsdi-usthb.workers.dev/soumission/, envoyer une demande avec sa propre adresse.
-2. Vérifier : courriel reçu par `smohamed@` et `info@`, confirmation reçue par l'adresse saisie (regarder aussi les indésirables).
+2. Vérifier : courriel reçu par `smohamed@` et `info@` (regarder aussi les indésirables) ; « Répondre » écrit bien à l'adresse saisie.
 3. En cas d'échec : Cloudflare → Workers → sav3 → **Logs** (messages « Envoi à l'équipe impossible… » avec un code) :
    - `E_SENDER_DOMAIN_NOT_CONFIGURED` / `E_EMAIL_SENDING_NOT_READY` : étape 1 pas faite ou pas terminée ;
-   - `E_RECIPIENT_NOT_ALLOWED` / `E_RECIPIENT_PLAN_RESTRICTED` : adresse non vérifiée sur le plan gratuit (étape 2).
+   - `E_RECIPIENT_NOT_ALLOWED` / `E_RECIPIENT_PLAN_RESTRICTED` : adresse de l'équipe pas encore vérifiée (étape 2).
 
 ---
 
@@ -58,7 +60,7 @@ fichiers temporaires), rien n'est envoyé. Pour un vrai envoi en local, ajouter 
 
 ## Limites connues
 - Le service d'envoi de Cloudflare est en **bêta** ; quota quotidien prudent pour un nouveau compte, relevé avec le temps
-  (chaque demande envoie 2 courriels). Si le quota est atteint : code `E_DAILY_LIMIT_EXCEEDED` dans les journaux.
+  (les envois aux adresses vérifiées ne sont pas décomptés). Si le quota est atteint : code `E_DAILY_LIMIT_EXCEEDED` dans les journaux.
 - Anti-pourriel : champ piège invisible et vérification des valeurs. Si des pourriels arrivent, ajouter Cloudflare Turnstile.
 - Politique de confidentialité : mentionne Cloudflare (hébergement et envoi des courriels, données possiblement traitées
   aux États-Unis), **à valider** avec le reste de la politique.

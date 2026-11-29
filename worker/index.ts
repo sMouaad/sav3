@@ -2,8 +2,9 @@
  * Worker Cloudflare du site (D39). Le site reste statique : ce script ne reçoit que /api/*
  * (voir `run_worker_first` dans wrangler.jsonc) ; tout le reste est servi par ASSETS.
  *
- * POST /api/soumission  → courriel à l'équipe (site.forms.quoteTo) + confirmation au client
- * POST /api/candidature → courriel à l'équipe (site.forms.careersTo) + confirmation au candidat
+ * POST /api/soumission  → courriel à l'équipe (site.forms.quoteTo) [+ confirmation au client]
+ * POST /api/candidature → courriel à l'équipe (site.forms.careersTo) [+ confirmation au candidat]
+ * La confirmation n'est envoyée que si site.forms.sendConfirmation est vrai (désactivée : plan gratuit, D41).
  *
  * Envoi par le service de courriel de Cloudflare (liaison EMAIL, worker/mail.ts ; D41). Si l'envoi à l'équipe
  * échoue (domaine pas encore activé, par exemple), le formulaire affiche un autre moyen de joindre l'entreprise.
@@ -79,8 +80,9 @@ async function handleForm(request: Request, env: Env, ctx: Ctx, form: FormName):
     return wantsJson ? json(502, { ok: false, error: 'send' }) : errorPage(lang, 502, form);
   }
 
-  // 2. Confirmation au client : en arrière-plan ; un échec ne remet pas en cause la demande, déjà transmise.
-  ctx.waitUntil(
+  // 2. Confirmation au client (si activée, site.forms.sendConfirmation) : en arrière-plan ;
+  //    un échec ne remet pas en cause la demande, déjà transmise.
+  if (site.forms.sendConfirmation) ctx.waitUntil(
     send(env, { ...clientEmail(submission, origin), to: [submission.email], replyTo: site.forms.replyTo }).catch((error) =>
       console.error(`Confirmation au client impossible (${form}) :`, error instanceof Error ? error.message : error),
     ),
