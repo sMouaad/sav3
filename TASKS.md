@@ -54,10 +54,10 @@ Dépend de : Lot 2 · Bloqué par : D1 (nom), D5 (coordonnées)
 - [x] Zone desservie « Ottawa, Gatineau et leurs régions environnantes · Québec et Ontario » (D15) : pied de page, FAQ, manifeste, `areaServed` du JSON-LD
 - [x] Images Open Graph FR/EN refaites (1200×630, 74 et 61 Ko) : logo SAV3GROUP, « commercial, résidentiel et industriel », nouvelle zone desservie. Texte alternatif `ogImageAlt` mis à jour
 - [x] `public/en/404.html` supprimé (vestige de l'ancien site HTML, ancien nom). La page 404 EN est `/en/404/`
-- [ ] Données structurées `LocalBusiness` / `CleaningService` (NAP, zones desservies : Ottawa, Gatineau)
-- [ ] Liens `tel:` cliquables (header mobile, footer, page soumission)
-- [ ] Meta title/description par page, Open Graph
-- [ ] Audit avec le skill `seo-local`
+- [x] Données structurées `CleaningService` + `HousePainter` (nom, téléphone, courriel, zones desservies, catalogue), `Service`, `FAQPage`, `BreadcrumbList`, `WebSite` : 24 blocs JSON-LD valides (vérifié le 29/11/2026). L'adresse s'ajoutera d'elle-même une fois fournie (D5)
+- [x] Liens `tel:` cliquables (en-tête, menu mobile, hero, bandeau d'appel à l'action, soumission, À propos, pied de page) via `telHref`
+- [x] Title, description, canonical, hreflang et Open Graph par page (aucun title en double). Descriptions de plus de 160 caractères (accueil 199, Entretien ménager 217, Notre méthode 196, Peinture 173, À propos 163) : à raccourcir avec l'accord du client
+- [~] Audit SEO du site fait le 29/11/2026 (liens internes, H1, JSON-LD, images, Lighthouse SEO 100). Reste l'audit `seo-local` complet (profil d'entreprise Google, annuaires), une fois l'adresse (D5) et le profil Google disponibles
 
 ## Lot 4 — Conformité  `[!]`  → `/lot-4`
 Dépend de : Lot 3 · Bloqué par : D8 (statistiques)
@@ -197,9 +197,11 @@ Décisions liées : D37, D38, D39, D40
 
 ## Lot 6 — Vérification finale et mise en ligne  `[ ]`  → `/lot-6`
 Dépend de : tous les lots
-- [ ] Corriger le débordement horizontal de l'en-tête (`.site-header__actions`) : +13 px à 360 px, +20 px à 1024 px. Constaté au lot 1, antérieur au lot 1 (en-tête non modifié)
-- [ ] Build de production, aucune erreur console
-- [ ] Lighthouse mobile (objectif ≥ 90 en performance, accessibilité, SEO)
+- [x] Débordement horizontal de l'en-tête : disparu avec la refonte de l'en-tête (lots 12 et 13). Remesuré le 29/11/2026 : 0 débordement sur 12 pages × 9 largeurs (360 à 1920 px), aucun élément de l'en-tête hors de l'écran
+- [x] Build de production (`SITE_URL=https://sav3group.com`), `check` OK, aucune erreur de console sur 20 pages FR/EN en 1440 et 390 px avec la vraie CSP (`wrangler dev`, 29/11/2026). Redirections `/services/` OK
+- [x] Page 404 anglaise : `/en/xyz/` affichait la 404 française (Cloudflare cherche `en/404.html`). Intégration `sav3-en-404` dans `astro.config.mjs` qui copie `en/404/index.html` en `en/404.html` (29/11/2026)
+- [x] `netlify.toml` supprimé (vestige de Netlify)
+- [x] Lighthouse mobile en local (29/11/2026) : performance 94 à 100, accessibilité, bonnes pratiques et SEO 100 (accueil, Entretien ménager, Peinture, Soumission, À propos, /en/). À refaire sur le domaine définitif
 - [ ] Parcours complet : accueil → service → soumission → merci (courriels réellement reçus, D39)
 - [ ] Captures finales FR/EN, desktop/mobile
 - [ ] Checklist avant publication (voir `docs/decisions.md`)
