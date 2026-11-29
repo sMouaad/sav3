@@ -108,7 +108,7 @@ Le site est un Worker Cloudflare qui ne sert que des ressources statiques (`wran
 1. **Build** (Workers Builds, depuis le dépôt Git) : commande `npm run build`, Node 22.23.4.
    - Production (branche `main`) : `npx wrangler deploy`.
    - Aperçus (autres branches, ex. `dev`) : `npx wrangler preview`.
-2. **Variable de build `SITE_URL`** (ex. `https://www.votre-domaine.ca`) : **obligatoire**. Cloudflare ne fournit pas l'adresse du site ; sans elle, les balises canonical, hreflang, le sitemap et les images de partage pointent vers `http://localhost:4321`.
+2. **Adresse du site** : un build de la branche `main` sur Cloudflare utilise automatiquement `https://sav3group.com` (`PRODUCTION_URL` dans `astro.config.mjs`, d'après la variable `WORKERS_CI_BRANCH` fournie par Cloudflare). La variable de build `SITE_URL`, si elle est définie, a la priorité. Les autres branches (aperçus) pointent vers `http://localhost:4321` ; elles ne sont pas indexées. L'adresse principale est **sav3group.com** sans www : rediriger `www.sav3group.com` vers `sav3group.com` en 301 (règle de redirection Cloudflare).
 3. `public/_headers` (CSP, cache) et `public/_redirects` sont copiés dans `dist/` et appliqués par Cloudflare.
 4. **Formulaires** : à rebrancher sur un service compatible avec Cloudflare avant la mise en ligne (D29).
 5. **Après déploiement**, vérifier :

@@ -5,13 +5,20 @@ import { defineConfig } from 'astro/config';
 /**
  * Adresse publique du site, utilisée pour les URL canoniques, les balises hreflang,
  * les images de partage (Open Graph) et le sitemap.
- * - Sur Cloudflare (Workers Builds), définissez SITE_URL dans les variables de build : Cloudflare ne la fournit pas.
- * - Pour un build local destiné à la production : SITE_URL=https://www.exemple.ca npm run build.
+ * - SITE_URL (variable de build) a toujours la priorité.
+ * - Sinon, un build Cloudflare (Workers Builds) de la branche main utilise PRODUCTION_URL : Cloudflare fournit
+ *   WORKERS_CI_BRANCH mais pas l'adresse du site (le SITE_URL manquant faisait pointer la production vers localhost).
+ * - Pour un build local destiné à la production : SITE_URL=https://sav3group.com npm run build.
  * - (URL est la variable fournie par Netlify, ancien hébergeur : conservée sans effet sur Cloudflare.)
  */
-const site = process.env.SITE_URL || process.env.URL || 'http://localhost:4321';
+const PRODUCTION_URL = 'https://sav3group.com';
+const site =
+  process.env.SITE_URL ||
+  (process.env.WORKERS_CI_BRANCH === 'main' ? PRODUCTION_URL : undefined) ||
+  process.env.URL ||
+  'http://localhost:4321';
 
-if (!process.env.SITE_URL && !process.env.URL && process.argv.includes('build')) {
+if (site === 'http://localhost:4321' && process.argv.includes('build')) {
   console.warn('\n⚠  SITE_URL non défini : les URL canoniques et le sitemap pointeront vers http://localhost:4321.\n');
 }
 
