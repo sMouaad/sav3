@@ -14,7 +14,15 @@ const t = useT(lang);
 const alt = otherLang(lang);
 const switchHref = routes[routeKey][alt];
 
-// Entretien ménager et Peinture retirés du menu le 28/11/2026 (D34) : on y accède par les cartes du hero et le pied de page.
+/*
+ * Menu « Services » (D36, 29/11/2026) : Entretien ménager et Peinture reviennent dans l'en-tête,
+ * regroupés dans un menu déroulant (bureau) ou une liste en retrait (menu mobile).
+ */
+const serviceLinks = [
+  { label: t.nav.services, href: path('services', lang), icon: 'sparkles', tone: 'hex-badge--navy', current: routeKey === 'services' },
+  { label: t.nav.painting, href: path('painting', lang), icon: 'paintRoller', tone: 'hex-badge--gold', current: routeKey === 'painting' },
+];
+const servicesCurrent = serviceLinks.some((link) => link.current);
 const links = [
   { label: t.nav.sectors, href: path('home', lang, t.anchors.sectors) },
   { label: t.nav.method, href: path('method', lang), current: routeKey === 'method' },
@@ -39,6 +47,33 @@ const phone = site.contact.phone;
         </button>
       </div>
       <ul class="site-nav__list" role="list">
+        <li class="subnav" data-subnav>
+          {/* Mobile : simple intitulé ; bureau : bouton qui ouvre le panneau (scripts/nav.ts). */}
+          <span class="subnav__label" aria-hidden="true">{t.nav.servicesMenu}</span>
+          <button
+            class:list={['subnav__toggle', { 'is-current': servicesCurrent }]}
+            type="button"
+            aria-expanded="false"
+            aria-controls="subnav-services"
+          >
+            {t.nav.servicesMenu}
+            <Icon name="chevronDown" size={16} class="subnav__chevron" />
+          </button>
+          <ul id="subnav-services" class="subnav__panel" role="list" aria-label={t.nav.servicesMenu}>
+            {
+              serviceLinks.map((link) => (
+                <li>
+                  <a href={link.href} aria-current={link.current ? 'page' : undefined}>
+                    <span class:list={['hex-badge', 'hex-badge--sm', link.tone]} aria-hidden="true">
+                      <Icon name={link.icon} />
+                    </span>
+                    {link.label}
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </li>
         {
           links.map((link) => (
             <li>
@@ -272,6 +307,28 @@ const phone = site.contact.phone;
   .site-nav__list a[aria-current='page'] {
     color: var(--blue-600);
   }
+  /* ----- Menu « Services » (D36) ----- */
+  /* Mobile : intitulé « Services » puis les deux liens en retrait, toujours visibles. */
+  .subnav {
+    padding-block: 1rem 0.5rem;
+    border-bottom: 1px solid var(--line);
+  }
+  .subnav__label {
+    display: block;
+    padding-inline: 0.25rem;
+    color: var(--muted);
+    font-size: var(--fs-sm);
+    font-weight: 700;
+  }
+  .subnav__toggle {
+    display: none;
+  }
+  .site-nav__list .subnav__panel a {
+    gap: 0.85rem;
+    padding: 0.6rem 0.25rem;
+    border-bottom: 0;
+    font-size: 1.2rem;
+  }
   .site-nav__extra {
     display: grid;
     gap: 0.75rem;
@@ -327,6 +384,7 @@ const phone = site.contact.phone;
     .site-nav__list {
       display: flex;
       gap: 0.125rem;
+      align-items: center;
     }
     .site-nav__list a {
       position: relative;
@@ -352,6 +410,108 @@ const phone = site.contact.phone;
     }
     .site-header__actions {
       margin-left: 0.5rem;
+    }
+
+    /* Bureau : bouton marine « Services » qui ouvre un panneau sous l'en-tête. */
+    .subnav {
+      position: relative;
+      padding: 0;
+      border: 0;
+    }
+    .subnav__label {
+      display: none;
+    }
+    .subnav__toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      padding: 0.55rem 0.8rem 0.55rem 0.95rem;
+      border: 0;
+      border-radius: 999px;
+      background: var(--navy-800);
+      color: #fff;
+      font: inherit;
+      font-size: var(--fs-sm);
+      font-weight: 700;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: background-color 0.2s var(--ease);
+    }
+    .subnav__toggle:hover,
+    .subnav__toggle[aria-expanded='true'] {
+      background: var(--navy-700);
+    }
+    /* Page Entretien ménager ou Peinture en cours : liseré or */
+    .subnav__toggle.is-current {
+      box-shadow: inset 0 0 0 2px var(--gold-500);
+    }
+    .subnav__toggle :global(.subnav__chevron) {
+      transition: rotate 0.2s var(--ease);
+    }
+    .subnav__toggle[aria-expanded='true'] :global(.subnav__chevron) {
+      rotate: 180deg;
+    }
+    .subnav__panel {
+      position: absolute;
+      top: calc(100% + 0.6rem);
+      left: 50%;
+      z-index: 10;
+      display: none;
+      gap: 0.25rem;
+      min-width: 17rem;
+      padding: 0.5rem;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: var(--surface);
+      box-shadow: var(--shadow-lg);
+      translate: -50% 0;
+    }
+    /* Pont invisible entre le bouton et le panneau : le survol ne se perd pas dans l'espace. */
+    .subnav__panel::after {
+      content: '';
+      position: absolute;
+      inset: -0.7rem 0 auto;
+      height: 0.7rem;
+    }
+    /* Petite pointe vers le bouton */
+    .subnav__panel::before {
+      content: '';
+      position: absolute;
+      top: -0.45rem;
+      left: calc(50% - 0.45rem);
+      width: 0.9rem;
+      height: 0.9rem;
+      border-top: 1px solid var(--line);
+      border-left: 1px solid var(--line);
+      background: var(--surface);
+      rotate: 45deg;
+    }
+    /* Ouvert par le script ; sans JavaScript, au survol ou au focus clavier. */
+    .subnav__toggle[aria-expanded='true'] + .subnav__panel,
+    .subnav:not([data-ready]):is(:hover, :focus-within) .subnav__panel {
+      display: grid;
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      .subnav__toggle[aria-expanded='true'] + .subnav__panel {
+        animation: subnav-in 0.2s var(--ease);
+      }
+    }
+    @keyframes subnav-in {
+      from {
+        opacity: 0;
+        translate: -50% -0.35rem;
+      }
+    }
+    .site-nav__list .subnav__panel a {
+      gap: 0.85rem;
+      padding: 0.55rem 1rem 0.55rem 0.55rem;
+      border-radius: var(--radius-sm);
+      font-size: var(--fs-base);
+      font-weight: 700;
+    }
+    .site-nav__list .subnav__panel a:hover,
+    .site-nav__list .subnav__panel a[aria-current='page'] {
+      background: var(--surface-3);
     }
   }
   /* Téléphone dans l'en-tête dès 1440 px (D5). Pour lui faire de la place, l'en-tête s'élargit

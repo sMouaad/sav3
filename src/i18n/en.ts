@@ -40,6 +40,7 @@ export const en: Dictionary = {
     sectors: 'Sectors',
     method: 'Our approach',
     painting: 'Painting',
+    servicesMenu: 'Services',
     about: 'About',
     careers: 'Careers',
   },
@@ -286,12 +287,36 @@ export const en: Dictionary = {
       title: ['What we paint'],
       intro: 'For homeowners, landlords, property managers and businesses.',
       items: [
-        { icon: 'house', title: 'Houses' },
-        { icon: 'key', title: 'Apartments and units' },
-        { icon: 'buildings', title: 'Condo common areas' },
-        { icon: 'store', title: 'Offices and stores' },
-        { icon: 'clipboard', title: 'Turnovers between tenants' },
-        { icon: 'truck', title: 'After a renovation or a move' },
+        {
+          title: 'Houses',
+          photo: 'maisons',
+          imageAlt: 'Painter rolling green paint onto a living room wall next to a stone fireplace, the sofa covered with a drop cloth',
+        },
+        {
+          title: 'Apartments and units',
+          photo: 'logements',
+          imageAlt: 'Painter rolling a white wall in a high-rise apartment, with a large window overlooking the city',
+        },
+        {
+          title: 'Condo common areas',
+          photo: 'espaces-communs',
+          imageAlt: 'Painter repainting the wall next to the elevator in a building lobby, the floor protected by a drop cloth',
+        },
+        {
+          title: 'Offices and stores',
+          photo: 'bureaux-commerces',
+          imageAlt: 'Painter rolling blue paint onto an office wall, next to the reception desk and a glass-walled meeting room',
+        },
+        {
+          title: 'Turnovers between tenants',
+          photo: 'entre-locataires',
+          imageAlt: 'Painter repainting a wall white in an empty unit, the floor covered with a drop cloth',
+        },
+        {
+          title: 'After a renovation or a move',
+          photo: 'renovation-demenagement',
+          imageAlt: 'Painter with a roller in an empty room, wall edges masked with blue tape, a stepladder and a paint bucket on the floor',
+        },
       ],
     },
     prep: {
@@ -302,20 +327,6 @@ export const en: Dictionary = {
         'Surfaces not being painted masked off',
         'Surface preparation based on their condition, confirmed during the assessment',
         'Final cleaning of the space, included',
-      ],
-    },
-    gallery: {
-      title: ['Our work'],
-      intro: 'A few of our painting projects.',
-      introEmpty: 'Photos of our painting projects will be posted here soon.',
-      placeholder: 'Photo coming soon',
-      items: [
-        { photo: 'realisation-1', imageAlt: '' },
-        { photo: 'realisation-2', imageAlt: '' },
-        { photo: 'realisation-3', imageAlt: '' },
-        { photo: 'realisation-4', imageAlt: '' },
-        { photo: 'realisation-5', imageAlt: '' },
-        { photo: 'realisation-6', imageAlt: '' },
       ],
     },
     faq: {

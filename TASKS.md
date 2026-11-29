@@ -163,6 +163,14 @@ Décisions liées : D33, D34, D35 (remplacent en partie D32 et le lot 11)
 - [ ] Accord du client sur la photo du peintre (aspect généré, « SAV3group » sur la salopette, D35) ; EN du hero à relire au lot 5
 - [x] Supprimer les sources non publiées : `piture+entrien.jpg` (montage du lot 11, plus utilisé) et `pienture.png`
 
+## Lot 13 — Page Peinture en tuiles photo, menu « Services »  `[x]`  (reste en attente du client : D36)
+Décisions liées : D36 (remplace en partie D27 et D34)
+- [x] Retirer la galerie « Réalisations » de /peinture/ (textes, config `painting-gallery.ts`)
+- [x] « Ce que nous peignons » : 6 tuiles photo (`painting-photos.ts`), textes alternatifs FR/EN
+- [x] Menu déroulant « Services » (Entretien ménager, Peinture) : clic, clavier (Échap rend le focus), survol, repli sans JavaScript ; liste en retrait dans le menu mobile
+- [x] Vérifier : `check` et `build` OK, aucun débordement de 360 à 1920 px, aucune erreur console, captures 1440/390 px
+- [ ] Accord du client sur les 6 photos (aspect généré, « SAV3group » sur le t-shirt) ; EN à relire au lot 5
+
 ## Lot 6 — Vérification finale et mise en ligne  `[ ]`  → `/lot-6`
 Dépend de : tous les lots
 - [ ] Corriger le débordement horizontal de l'en-tête (`.site-header__actions`) : +13 px à 360 px, +20 px à 1024 px. Constaté au lot 1, antérieur au lot 1 (en-tête non modifié)

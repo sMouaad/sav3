@@ -40,6 +40,8 @@ export const fr = {
     sectors: 'Secteurs',
     method: 'Notre méthode',
     painting: 'Peinture',
+    /** Menu déroulant de l'en-tête qui regroupe Entretien ménager et Peinture (D36). */
+    servicesMenu: 'Services',
     about: 'À propos',
     careers: 'Carrières',
   },
@@ -289,7 +291,7 @@ export const fr = {
    * Page Peinture (/peinture/, lot 9).
    * BROUILLON rédigé à partir du brief, à valider par le client (D26) : aucun prix, délai, licence,
    * année d'expérience ni produit n'est mentionné. L'extérieur n'est pas annoncé (seul le formulaire le propose).
-   * `gallery.items[].photo` : clé de src/config/painting-gallery.ts ; `imageAlt` décrit la photo (D27).
+   * `places.items[].photo` : clé de src/config/painting-photos.ts ; `imageAlt` décrit la photo affichée (D36).
    */
   painting: {
     title: 'Peinture résidentielle et commerciale à Ottawa–Gatineau | SAV3GROUP',
@@ -311,12 +313,36 @@ export const fr = {
       title: ['Ce que nous peignons'],
       intro: "Pour les particuliers, les propriétaires, les gestionnaires d'immeubles et les entreprises.",
       items: [
-        { icon: 'house', title: 'Maisons' },
-        { icon: 'key', title: 'Logements et appartements' },
-        { icon: 'buildings', title: 'Espaces communs de copropriétés' },
-        { icon: 'store', title: 'Bureaux et commerces' },
-        { icon: 'clipboard', title: 'Remise en état entre locataires' },
-        { icon: 'truck', title: 'Après une rénovation ou un déménagement' },
+        {
+          title: 'Maisons',
+          photo: 'maisons',
+          imageAlt: "Peintre qui applique du vert au rouleau sur le mur d'un salon, à côté d'un foyer en pierre, le sofa couvert d'une bâche",
+        },
+        {
+          title: 'Logements et appartements',
+          photo: 'logements',
+          imageAlt: "Peintre qui passe le rouleau sur un mur blanc d'un appartement en hauteur, grande fenêtre avec vue sur la ville",
+        },
+        {
+          title: 'Espaces communs de copropriétés',
+          photo: 'espaces-communs',
+          imageAlt: "Peintre qui repeint le mur à côté de l'ascenseur dans le hall d'entrée d'un immeuble, le plancher protégé par une bâche",
+        },
+        {
+          title: 'Bureaux et commerces',
+          photo: 'bureaux-commerces',
+          imageAlt: "Peintre qui applique du bleu au rouleau sur un mur de bureau, à côté de la réception et d'une salle de réunion vitrée",
+        },
+        {
+          title: 'Remise en état entre locataires',
+          photo: 'entre-locataires',
+          imageAlt: "Peintre qui repeint en blanc le mur d'un logement vide, le plancher couvert d'une bâche",
+        },
+        {
+          title: 'Après une rénovation ou un déménagement',
+          photo: 'renovation-demenagement',
+          imageAlt: 'Peintre au rouleau dans une pièce vide, les contours des murs masqués au ruban bleu, un escabeau et un seau de peinture au sol',
+        },
       ],
     },
     prep: {
@@ -327,21 +353,6 @@ export const fr = {
         'Masquage des surfaces qui ne sont pas à peindre',
         "Préparation des surfaces selon leur état, confirmée lors de l'évaluation",
         'Nettoyage final des lieux, inclus',
-      ],
-    },
-    gallery: {
-      title: ['Réalisations'],
-      intro: 'Quelques-uns de nos projets de peinture.',
-      /** Affiché tant qu'aucune photo n'est fournie (D27). */
-      introEmpty: 'Les photos de nos projets de peinture seront publiées ici prochainement.',
-      placeholder: 'Photo à venir',
-      items: [
-        { photo: 'realisation-1', imageAlt: '' },
-        { photo: 'realisation-2', imageAlt: '' },
-        { photo: 'realisation-3', imageAlt: '' },
-        { photo: 'realisation-4', imageAlt: '' },
-        { photo: 'realisation-5', imageAlt: '' },
-        { photo: 'realisation-6', imageAlt: '' },
       ],
     },
     faq: {

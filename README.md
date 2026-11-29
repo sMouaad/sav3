@@ -40,7 +40,7 @@ En local, les formulaires valident les champs mais **n'envoient rien** (un messa
 | Textes en anglais | `src/i18n/en.ts` (doit avoir exactement la même structure que `fr.ts` — vérifié par TypeScript) |
 | Adresses des pages (FR/EN) | `src/i18n/routes.ts` |
 | Photos | `src/assets/photos/` (optimisées automatiquement en AVIF/WebP au build) |
-| Photos « Réalisations » de la page Peinture | `src/config/painting-gallery.ts` (mode d'emploi en tête du fichier) |
+| Photos « Ce que nous peignons » de la page Peinture | `src/config/painting-photos.ts` (mode d'emploi en tête du fichier) |
 | Logo vectoriel, favicon, image de partage | `public/brand/`, `public/favicon.svg`, `public/og-image-fr.jpg`, `public/og-image-en.jpg` |
 | Couleurs, typographie, espacements | `src/styles/global.css` (variables CSS en tête de fichier) |
 | En-têtes de sécurité, redirections | `public/_headers`, `public/_redirects` |

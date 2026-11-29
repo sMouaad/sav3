@@ -37,3 +37,57 @@ if (menu) {
     });
   }
 }
+
+/**
+ * Menu déroulant « Services » (bureau, D36). Sans ce script, le panneau s'ouvre au survol et au focus (CSS).
+ * Ouverture : clic, clavier (Entrée/Espace) ou survol à la souris. Fermeture : Échap (le focus revient
+ * au bouton), clic ou focus hors du menu, fin du survol, passage en affichage mobile.
+ */
+document.querySelectorAll<HTMLElement>('[data-subnav]').forEach((subnav) => {
+  const toggle = subnav.querySelector<HTMLButtonElement>('.subnav__toggle');
+  if (!toggle) return;
+  subnav.dataset.ready = '';
+  const desktop = window.matchMedia('(min-width: 80em)');
+  const canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
+  let leaveTimer: number | undefined;
+  // Ouvert par le survol : le clic qui suit (souvent réflexe) ne doit pas le refermer.
+  let openedByHover = false;
+
+  const isOpen = () => toggle.getAttribute('aria-expanded') === 'true';
+  const setOpen = (open: boolean) => {
+    if (!open) openedByHover = false;
+    toggle.setAttribute('aria-expanded', String(open));
+  };
+
+  toggle.addEventListener('click', () => {
+    if (openedByHover) openedByHover = false;
+    else setOpen(!isOpen());
+  });
+
+  subnav.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && isOpen()) {
+      event.stopPropagation();
+      setOpen(false);
+      toggle.focus();
+    }
+  });
+  subnav.addEventListener('focusout', (event) => {
+    if (!subnav.contains(event.relatedTarget as Node | null)) setOpen(false);
+  });
+  document.addEventListener('click', (event) => {
+    if (isOpen() && !subnav.contains(event.target as Node)) setOpen(false);
+  });
+
+  subnav.addEventListener('mouseenter', () => {
+    if (!desktop.matches || !canHover.matches) return;
+    window.clearTimeout(leaveTimer);
+    if (!isOpen()) openedByHover = true;
+    setOpen(true);
+  });
+  subnav.addEventListener('mouseleave', () => {
+    if (!desktop.matches || !canHover.matches) return;
+    leaveTimer = window.setTimeout(() => setOpen(false), 200);
+  });
+
+  desktop.addEventListener('change', () => setOpen(false));
+});
