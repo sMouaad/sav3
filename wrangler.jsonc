@@ -4,7 +4,8 @@
 // `name` doit rester identique au nom du Worker dans le tableau de bord Cloudflare.
 //
 // Le Worker (worker/index.ts) ne reçoit que /api/* : tout le reste est servi directement depuis dist/.
-// Secret à définir dans Cloudflare (jamais dans ce fichier) : RESEND_API_KEY (voir docs/envoi-courriels.md).
+// Courriels : service de courriel intégré à Cloudflare (liaison EMAIL, D41), sans clé ni secret.
+// Mise en service unique (activer sav3group.com dans Email Sending) : docs/envoi-courriels.md.
 {
   "name": "sav3",
   "main": "worker/index.ts",
@@ -17,6 +18,7 @@
   },
   // Gabarits des courriels (worker/courriels/) importés comme texte par worker/templates.ts.
   "rules": [{ "type": "Text", "globs": ["**/*.hbs", "**/*.txt"], "fallthrough": true }],
+  "send_email": [{ "name": "EMAIL" }],
   "observability": { "enabled": true },
   "previews": {}
 }

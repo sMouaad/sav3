@@ -5,8 +5,8 @@
  * POST /api/soumission  → courriel à l'équipe (site.forms.quoteTo) + confirmation au client
  * POST /api/candidature → courriel à l'équipe (site.forms.careersTo) + confirmation au candidat
  *
- * Envoi par l'API Resend (worker/mail.ts). Sans clé RESEND_API_KEY, l'envoi échoue :
- * le formulaire affiche alors un autre moyen de joindre l'entreprise.
+ * Envoi par le service de courriel de Cloudflare (liaison EMAIL, worker/mail.ts ; D41). Si l'envoi à l'équipe
+ * échoue (domaine pas encore activé, par exemple), le formulaire affiche un autre moyen de joindre l'entreprise.
  *
  * Réponse : JSON pour l'envoi en arrière-plan (scripts/forms.ts, en-tête Accept: application/json) ;
  * redirection 303 vers la page Merci pour l'envoi classique sans JavaScript.

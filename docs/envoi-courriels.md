@@ -1,7 +1,8 @@
-# Envoi des formulaires par courriel — mise en service (D39)
+# Envoi des formulaires par courriel — mise en service (D39, D41)
 
 Les formulaires **Demande de soumission** et **Carrières** sont envoyés à un petit Worker Cloudflare
-(`worker/index.ts`), qui expédie les courriels par **Resend** :
+(`worker/index.ts`), qui expédie les courriels par le **service de courriel intégré à Cloudflare**
+(*Email Service → Email Sending*, liaison `EMAIL` déclarée dans `wrangler.jsonc`). Aucun compte externe, aucune clé API, aucun secret.
 
 | Formulaire | Courriel à l'équipe | Confirmation |
 |---|---|---|
@@ -11,54 +12,53 @@ Les formulaires **Demande de soumission** et **Carrières** sont envoyés à un 
 Expéditeur : `SAV3GROUP <soumissions@sav3group.com>`. Les réponses aux confirmations arrivent à `info@sav3group.com`.
 Ces adresses se changent dans `src/config/site.ts` (`forms`).
 
-**Tant que les étapes ci-dessous ne sont pas faites, le formulaire affiche une erreur** (avec le téléphone et le courriel
+**Tant que l'étape 1 n'est pas faite, le formulaire affiche une erreur** (avec le téléphone et le courriel
 de l'entreprise) : aucune demande n'est perdue en silence.
 
 ---
 
-## Étapes (à faire une seule fois, dans un navigateur)
+## Étapes (à faire une seule fois, par la personne qui a accès au compte Cloudflare)
 
-### 1. Compte Resend — https://resend.com
-1. Créer un compte (de préférence avec une adresse de l'entreprise, ex. `info@sav3group.com`).
-2. **Domains → Add Domain** : `sav3group.com`, région au choix (ex. *North Virginia*).
-3. Resend affiche 3 ou 4 enregistrements DNS (MX et TXT sur le sous-domaine `send`, TXT DKIM `resend._domainkey`).
-   **Les laisser ouverts** pour l'étape 2.
+### 1. Activer l'envoi de courriels pour `sav3group.com`
+1. Cloudflare → **Compute → Email Service → Email Sending → Onboard Domain**.
+2. Choisir `sav3group.com`, puis **Done**. Cloudflare ajoute lui-même les enregistrements DNS
+   (MX, SPF et DKIM sur le sous-domaine `cf-bounce`, DMARC sur `_dmarc` s'il n'existe pas).
+   - Ils **ne touchent pas** aux courriels Microsoft 365 de `@sav3group.com` (MX principal inchangé).
+   - Si un enregistrement `_dmarc` existe déjà, le garder tel quel.
+3. Attendre que le domaine soit prêt (5 à 15 minutes en général).
 
-### 2. DNS dans Cloudflare (personne qui a accès au compte Cloudflare)
-1. Cloudflare → `sav3group.com` → **DNS → Records → Add record**.
-2. Ajouter **exactement** les enregistrements donnés par Resend (type, nom, valeur, priorité pour le MX).
-   - Ils portent sur le sous-domaine `send` et sur `resend._domainkey` : ils **ne touchent pas** aux courriels Microsoft 365
-     de `@sav3group.com` (MX principal et SPF `secureserver.net` inchangés).
-   - Mettre le **Proxy status** sur **DNS only** (nuage gris) s'il est proposé.
-3. Retour dans Resend → **Verify DNS Records**. Le domaine passe à *Verified* (quelques minutes en général).
+### 2. Plan Workers : qui peut recevoir les courriels ?
+- **Plan Workers Paid** (5 $ US/mois) : envoi à n'importe quelle adresse → courriel à l'équipe **et** confirmation au client.
+- **Plan gratuit** : envoi **seulement aux adresses vérifiées** du compte. Dans ce cas :
+  Cloudflare → **Email Service → Email Routing → Destination Addresses** : ajouter `smohamed@sav3group.com` et
+  `info@sav3group.com`, puis cliquer sur le lien de vérification reçu par chacune.
+  L'équipe reçoit alors les demandes, mais **la confirmation au client n'est pas envoyée** (l'échec est seulement
+  noté dans les journaux ; la demande, elle, est bien transmise).
 
-### 3. Clé API dans le Worker
-1. Resend → **API Keys → Create API Key** : nom `site-sav3`, permission **Sending access**, domaine `sav3group.com`.
-   Copier la clé (`re_…`), elle ne s'affiche qu'une fois.
-2. Cloudflare → **Workers & Pages → sav3 → Settings → Variables and Secrets → Add** :
-   - Type : **Secret** ; Nom : `RESEND_API_KEY` ; Valeur : la clé `re_…`.
-   - Le secret sert à la production et aux aperçus (branche `dev`).
-   - En ligne de commande, équivalent : `npx wrangler secret put RESEND_API_KEY`.
-3. Relancer un déploiement (ou pousser un commit) pour que le Worker prenne le secret.
+Rien à redéployer : la liaison `EMAIL` est déjà dans `wrangler.jsonc`.
 
-### 4. Test
+### 3. Test
 1. Sur l'aperçu https://dev-sav3.mouaadsdi-usthb.workers.dev/soumission/, envoyer une demande avec sa propre adresse.
 2. Vérifier : courriel reçu par `smohamed@` et `info@`, confirmation reçue par l'adresse saisie (regarder aussi les indésirables).
-3. En cas d'échec : Cloudflare → Workers → sav3 → **Logs** (messages « Envoi à l'équipe impossible… ») et Resend → **Logs**.
+3. En cas d'échec : Cloudflare → Workers → sav3 → **Logs** (messages « Envoi à l'équipe impossible… » avec un code) :
+   - `E_SENDER_DOMAIN_NOT_CONFIGURED` / `E_EMAIL_SENDING_NOT_READY` : étape 1 pas faite ou pas terminée ;
+   - `E_RECIPIENT_NOT_ALLOWED` / `E_RECIPIENT_PLAN_RESTRICTED` : adresse non vérifiée sur le plan gratuit (étape 2).
 
 ---
 
 ## Tester en local (développeurs)
 
 ```bash
-cp .dev.vars.example .dev.vars   # FORMS_DRY_RUN=true : les courriels s'affichent dans la console
 npm run dev:worker               # build + wrangler dev sur http://localhost:8787
 ```
 
-Pour un vrai envoi en local, ajouter `RESEND_API_KEY=re_…` dans `.dev.vars` (fichier ignoré par Git).
-`npm run dev` (Astro seul) n'envoie rien : le formulaire affiche un message d'aperçu local.
+`wrangler dev` **simule** la liaison `EMAIL` : les courriels s'affichent dans la console (contenu enregistré dans des
+fichiers temporaires), rien n'est envoyé. Pour un vrai envoi en local, ajouter `"remote": true` à la liaison dans
+`wrangler.jsonc` (sans le commiter). `npm run dev` (Astro seul) n'envoie rien : le formulaire affiche un message d'aperçu local.
 
 ## Limites connues
-- Offre gratuite de Resend : 3 000 courriels par mois, 100 par jour (chaque demande en envoie 2).
+- Le service d'envoi de Cloudflare est en **bêta** ; quota quotidien prudent pour un nouveau compte, relevé avec le temps
+  (chaque demande envoie 2 courriels). Si le quota est atteint : code `E_DAILY_LIMIT_EXCEEDED` dans les journaux.
 - Anti-pourriel : champ piège invisible et vérification des valeurs. Si des pourriels arrivent, ajouter Cloudflare Turnstile.
-- Politique de confidentialité : mentionne Cloudflare et Resend (données possiblement traitées aux États-Unis), **à valider** avec le reste de la politique.
+- Politique de confidentialité : mentionne Cloudflare (hébergement et envoi des courriels, données possiblement traitées
+  aux États-Unis), **à valider** avec le reste de la politique.

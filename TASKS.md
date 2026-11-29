@@ -188,9 +188,10 @@ Décisions liées : D37, D38, D39, D40
 - [x] Worker `worker/index.ts` + Resend : soumission (équipe + client) et candidature (équipe + candidat), FR/EN, sans JavaScript aussi
 - [x] Politique de confidentialité : Cloudflare + Resend (à valider avec le reste)
 - [x] Vérifier : `check` et `build` OK ; `wrangler dev` : envoi JSON et sans JS, valeurs refusées, champ piège, origine ; parcours navigateur des deux formulaires et message d'échec ; rendu des courriels 760/390 px
-- [ ] Mise en service : compte Resend, DNS, secret `RESEND_API_KEY` (docs/envoi-courriels.md), puis test réel sur l'aperçu
+- [x] Resend remplacé par le service de courriel intégré à Cloudflare (liaison `EMAIL`, sans clé ni secret, D41)
+- [ ] Mise en service : activer `sav3group.com` dans Cloudflare → Email Sending (+ plan Workers Paid pour les confirmations, ou adresses vérifiées) (docs/envoi-courriels.md), puis test réel sur l'aperçu
 - [x] Courriels Claude Design intégrés (gabarits A à D, worker/courriels/, rendus par worker/templates.ts ; E et F retirés avec le formulaire d'avis) ; vérifiés : aucune variable oubliée, pas de double échappement, texte des clients jamais interprété
-- [ ] Tester chaque courriel dans les vraies messageries (Outlook bureau et web, Gmail, Apple Mail) une fois Resend en service
+- [ ] Tester chaque courriel dans les vraies messageries (Outlook bureau et web, Gmail, Apple Mail) une fois l'envoi en service
 - [x] Section « Avis clients » de l'accueil (D40) : design Claude Design intégré, sans formulaire ni base de données ; avis publiés dans src/data/avis.json (section masquée s'il est vide) ; 20 avis fictifs pour `npm run dev` (src/data/avis-dev.json), absents du build
 - [ ] Recueillir les premiers avis réels (avec l'accord des clients) et les ajouter à src/data/avis.json
 - [ ] 4ᵉ logo annoncé par le client

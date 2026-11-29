@@ -54,11 +54,12 @@ export const site = {
   } as Record<string, { phone: string | null; email: string | null }>,
 
   /**
-   * Envoi des formulaires par courriel (D29, D39) : Worker Cloudflare (worker/index.ts) + Resend.
-   * `from` doit appartenir au domaine vérifié dans Resend. Les réponses des clients vont à `replyTo`.
+   * Envoi des formulaires par courriel (D29, D39, D41) : Worker Cloudflare (worker/index.ts) et service de
+   * courriel de Cloudflare. `from` doit appartenir au domaine activé dans Cloudflare (Email Sending).
+   * Les réponses des clients vont à `replyTo`.
    */
   forms: {
-    from: 'SAV3GROUP <soumissions@sav3group.com>',
+    from: { name: 'SAV3GROUP', email: 'soumissions@sav3group.com' },
     replyTo: 'info@sav3group.com',
     /** Destinataires des demandes de soumission (demande du client, 29/11/2026). */
     quoteTo: ['smohamed@sav3group.com', 'info@sav3group.com'],

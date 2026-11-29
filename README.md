@@ -3,7 +3,7 @@
 Site vitrine bilingue (français par défaut, anglais sous `/en/`) construit avec **[Astro](https://astro.build) 7**.
 Il est généré en pages HTML statiques, presque sans JavaScript, et hébergé sur **Cloudflare Workers** (ressources statiques, `wrangler.jsonc`).
 
-> ⚠ **Formulaires** : envoyés par courriel par le Worker `worker/index.ts` et Resend (D39). **Mise en service requise** (compte Resend, DNS, secret `RESEND_API_KEY`) : voir `docs/envoi-courriels.md`. D'ici là, le formulaire affiche une erreur avec le téléphone et le courriel de l'entreprise.
+> ⚠ **Formulaires** : envoyés par courriel par le Worker `worker/index.ts` et le service de courriel de Cloudflare (D39, D41), sans clé ni compte externe. **Mise en service requise** (activer `sav3group.com` dans Cloudflare → Email Sending, une fois) : voir `docs/envoi-courriels.md`. D'ici là, le formulaire affiche une erreur avec le téléphone et le courriel de l'entreprise.
 
 | | |
 |---|---|
@@ -73,7 +73,7 @@ src/
   scripts/                ← JS : menu mobile, validation et envoi des formulaires
   styles/                 ← système de design et styles des formulaires
 public/                   ← fichiers copiés tels quels (logo, icônes, logo des courriels, _headers, _redirects)
-worker/                   ← Worker Cloudflare : formulaires (/api/*) et courriels (gabarits courriels/, envoi Resend)
+worker/                   ← Worker Cloudflare : formulaires (/api/*) et courriels (gabarits courriels/, envoi par Cloudflare)
 legacy/                   ← ancienne version HTML statique, conservée pour référence (non publiée)
 ```
 
@@ -81,7 +81,7 @@ legacy/                   ← ancienne version HTML statique, conservée pour r�
 
 ## Formulaires
 
-> Envoyés en POST sur `/api/soumission` et `/api/candidature`, reçus par le Worker (`worker/index.ts`), qui valide les champs puis envoie, par Resend, un courriel à l'équipe et une confirmation à la personne (D39). Destinataires : `site.forms` dans `src/config/site.ts`. Mise en service et tests : `docs/envoi-courriels.md`.
+> Envoyés en POST sur `/api/soumission` et `/api/candidature`, reçus par le Worker (`worker/index.ts`), qui valide les champs puis envoie, par le service de courriel de Cloudflare, un courriel à l'équipe et une confirmation à la personne (D39). Destinataires : `site.forms` dans `src/config/site.ts`. Mise en service et tests : `docs/envoi-courriels.md`.
 
 Deux formulaires, **partagés par les versions française et anglaise** :
 
