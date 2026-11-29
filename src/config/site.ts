@@ -64,10 +64,13 @@ export const site = {
   forms: {
     from: { name: 'SAV3GROUP', email: 'soumissions@sav3group.com' },
     replyTo: 'info@sav3group.com',
-    /** Destinataires des demandes de soumission (demande du client, 29/11/2026). */
-    quoteTo: ['smohamed@sav3group.com', 'info@sav3group.com'],
-    /** Destinataires des candidatures. */
-    careersTo: ['info@sav3group.com'],
+    /**
+     * Destinataires (doivent être vérifiés dans Cloudflare, Email Routing → Destination addresses, plan gratuit).
+     * Temporairement smohamed@ seulement (29/11/2026) : info@ n'est pas encore vérifié, et une seule adresse non
+     * vérifiée fait refuser tout l'envoi. Remettre info@ une fois vérifiée (soumissions : les deux ; candidatures : info@).
+     */
+    quoteTo: ['smohamed@sav3group.com'],
+    careersTo: ['smohamed@sav3group.com'],
     /**
      * Courriel de confirmation à la personne qui remplit le formulaire. Désactivé : plan Workers gratuit choisi
      * (29/11/2026, D41), qui n'envoie qu'aux adresses vérifiées du compte. Passer à true avec le plan Workers Paid,

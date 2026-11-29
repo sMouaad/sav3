@@ -6,8 +6,12 @@ Les formulaires **Demande de soumission** et **Carrières** sont envoyés à un 
 
 | Formulaire | Courriel à l'équipe | Confirmation (désactivée, voir l'étape 2) |
 |---|---|---|
-| Soumission | `smohamed@sav3group.com` et `info@sav3group.com` (répondre = écrire au client) | au client, en FR ou EN selon la langue du formulaire |
-| Candidature | `info@sav3group.com` (répondre = écrire au candidat) | au candidat, en FR ou EN |
+| Soumission | `smohamed@sav3group.com` (répondre = écrire au client) | au client, en FR ou EN selon la langue du formulaire |
+| Candidature | `smohamed@sav3group.com` (répondre = écrire au candidat) | au candidat, en FR ou EN |
+
+> **Temporaire (29/11/2026)** : tout va à `smohamed@`, seule adresse vérifiée dans Cloudflare. `info@` doit d'abord
+> exister (Microsoft 365, compte GoDaddy) puis être vérifiée ; ensuite, la remettre dans `site.forms` (`quoteTo` : les
+> deux adresses ; `careersTo` : `info@`). Une seule adresse non vérifiée suffit à faire refuser tout l'envoi.
 
 Expéditeur : `SAV3GROUP <soumissions@sav3group.com>`. « Répondre » à un courriel de l'équipe écrit directement au client
 ou au candidat. Ces adresses se changent dans `src/config/site.ts` (`forms`).
