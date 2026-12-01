@@ -15,9 +15,12 @@ export interface PostalAddress {
   country: string; // ex. 'CA'
 }
 
+/**
+ * Personne responsable de la protection des renseignements personnels (Loi 25). La loi exige de publier son titre
+ * et ses coordonnées ; le titre affiché est `privacy.officerRole` (fr.ts/en.ts). `name` est facultatif (null = non affiché).
+ */
 export interface PrivacyOfficer {
-  name: string;
-  title: string;
+  name: string | null;
   email: string;
 }
 
@@ -95,12 +98,15 @@ export const site = {
 
   /** Politique de confidentialité (README, point 5). */
   privacy: {
-    /** Passer à true quand la politique est validée : retire l'encadré « à compléter » et autorise l'indexation. */
-    finalized: false,
-    /** Personne responsable de la protection des renseignements personnels (Loi 25). */
-    officer: null as PrivacyOfficer | null,
+    /** true = encadré « Document provisoire » retiré, page indexable et listée dans le sitemap (validée le 01/12/2026). */
+    finalized: true,
+    /**
+     * Personne responsable de la protection des renseignements personnels (Loi 25) : titre et courriel publiés,
+     * sans nom (choix du 01/12/2026). null = phrase d'attente `privacy.officerPending`.
+     */
+    officer: { name: null, email: 'info@sav3group.com' } as PrivacyOfficer | null,
     /** Date de dernière mise à jour affichée (AAAA-MM-JJ). */
-    lastUpdated: '2026-11-05',
+    lastUpdated: '2026-12-01',
   },
 };
 

@@ -426,6 +426,7 @@ export const fr = {
     types: [
       { value: 'Commercial', label: 'Commercial', icon: 'building' },
       { value: 'Résidentiel', label: 'Résidentiel', icon: 'house' },
+      { value: 'Industriel', label: 'Industriel', icon: 'warehouse' },
       { value: 'Immeuble / copropriété', label: 'Immeuble ou copropriété', icon: 'buildings' },
       { value: 'Construction / rénovation', label: 'Construction ou rénovation', icon: 'hardHat' },
       { value: 'Autre', label: 'Autre', icon: 'more' },
@@ -580,6 +581,8 @@ export const fr = {
       { title: 'Modifications', body: ['Cette politique peut être mise à jour en fonction des pratiques de l’entreprise et de la réglementation applicable. La date de dernière mise à jour figure en haut de cette page.'] },
     ],
     officerTitle: 'Personne responsable',
+    officerIntro: 'Pour toute question sur vos renseignements personnels, ou pour demander l’accès à vos renseignements, leur rectification ou leur suppression, écrivez à :',
+    officerRole: 'Responsable de la protection des renseignements personnels',
     officerPending: 'Les coordonnées de la personne responsable de la protection des renseignements personnels seront publiées avant le lancement du site.',
   },
 

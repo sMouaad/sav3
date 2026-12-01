@@ -60,13 +60,13 @@ Dépend de : Lot 2 · Bloqué par : D1 (nom), D5 (coordonnées)
 - [x] Google Search Console : balise de validation (`site.googleSiteVerification`, propriété `https://sav3group.com/`, 29/11/2026). Google affichait encore l'ancien titre « SAV3 Corporation Ottawa Ltd » (copie de l'ancien site) : soumettre le sitemap et demander l'indexation des pages principales
 - [~] Audit SEO du site fait le 29/11/2026 (liens internes, H1, JSON-LD, images, Lighthouse SEO 100). Reste l'audit `seo-local` complet (profil d'entreprise Google, annuaires), une fois l'adresse (D5) et le profil Google disponibles
 
-## Lot 4 — Conformité  `[!]`  → `/lot-4`
+## Lot 4 — Conformité  `[~]`  → `/lot-4`
 Dépend de : Lot 3 · Bloqué par : D8 (statistiques)
-- [ ] Finaliser la politique de confidentialité (Loi 25 : responsable des renseignements personnels, finalités, droits, contact)
+- [x] Finaliser la politique de confidentialité (01/12/2026) : encadré « Document provisoire » retiré, `privacy.finalized: true` (page indexable, ajoutée au sitemap), personne responsable publiée par son titre « Responsable de la protection des renseignements personnels » + info@sav3group.com, sans nom (`site.privacy.officer`, textes `officerIntro`/`officerRole`), date au 01/12/2026. Durées de conservation : texte général conservé
 - [ ] Formulaire de soumission : mention de consentement + lien vers la politique
 - [ ] Bandeau cookies **uniquement si D8 = oui** (statistiques ajoutées)
 - [x] Retirer les références non approuvées (D4) : rien à retirer, S&I Cleaning et United sont approuvées (23/11/2026)
-- [ ] Formulaire de soumission : il n'y a pas d'option « Industriel » dans le type de bâtiment ni dans les services (signalé au lot 2, rien n'a été modifié)
+- [x] Formulaire de soumission : carte « Industriel » (icône entrepôt) ajoutée au type d'espace, après « Résidentiel » (01/12/2026) ; 6 cartes, grille pleine. Pas de service « industriel » dans la liste : les prestations sont détaillées sur /entretien-menager/ (choix du client). Envoi vérifié (courriel : « Type d'espace : Industriel »)
 
 ## Lot 5 — Version anglaise  `[!]`  → `/lot-5`
 Dépend de : Lots 1 à 4 · Bloqué par : textes EN validés
@@ -109,7 +109,7 @@ Dépend de : rien · Décisions liées : D22, D23, D24, D25
 - [x] Coordonnées du directeur des opérations (téléphone, courriel) sous son portrait, dans `site.teamContacts` (24/11/2026)
 - [x] Vérifier : `check` et `build` OK, captures 1440/390 px FR et EN, 0 débordement de 360 à 1440 px, 0 erreur console, focus clavier visible sur la tuile Carrières
 - [x] Noms des 5 autres membres (fournis par le client dans les noms des PNG, 24/11/2026) : Louiné Marck Rolens, Said Zouak, Abigail Bercy, Birame N'diaye, Akram Amezile. JPEG renommés d'après chaque personne, nom affiché sous chaque portrait, `imageAlt` FR/EN mis à jour
-- [ ] Postes des 5 autres membres (`role` vide dans `about.team.members`) et orthographe exacte des noms à confirmer (D25)
+- [x] Postes et noms : le client juge l'affichage actuel suffisant (D25, 01/12/2026)
 - [x] Supprimer `src/assets/photos/Employes/` (PNG d'origine non publiés, remplacés par `src/assets/photos/equipe/`)
 
 ## Lot 9 — Service de peinture  `[x]`  (reste en attente du client : D26, D27 ; bloquant avant mise en ligne : D29)
@@ -139,7 +139,7 @@ Décisions liées : D30, D31
 - [x] Adresse `/services/` → `/entretien-menager/` (EN `/en/services/` → `/en/cleaning/`), redirections 301 dans `public/_redirects`
 - [x] En-tête : 6 liens avec « Entretien ménager » → menu en ligne dès 1280 px (burger en dessous), liens resserrés, en-tête élargi à 90rem dès 1440 px pour garder le téléphone (D5)
 - [x] Vérifier : `check` et `build` OK, 0 erreur console, aucun débordement de 360 à 1920 px (10 pages, 12 largeurs), slogan sans coupure de ligne de 360 à 1440 px, captures 1440/768/390/360 px
-- [ ] Photo de peinture : accord du client sur le logo et le texte peints sur le mur (D30)
+- [x] Photo de peinture : fournie et acceptée par le client, qui en est responsable (D30, 01/12/2026)
 - [x] Supprimer `src/assets/photos/pienture.png` (source PNG, remplacée par `peinture/hero-peinture.jpg`)
 
 ## Lot 11 — Hero de l'accueil « peinture + entretien », page « Notre méthode », menu  `[x]`  (reste en attente du client : D32)
@@ -150,7 +150,7 @@ Décisions liées : D10, D19, D32
 - [x] Section « Notre méthode » retirée de l'accueil et de la page Peinture (brouillon `painting.method` supprimé). Nouvelle page `/notre-methode/` (EN `/en/our-approach/`) avec la méthode générale (`home.method`), liée depuis le menu et le pied de page
 - [x] Menu : « Entretien ménager » et « Peinture » en boutons bleu foncé, texte blanc (bureau et menu mobile), liseré or sur la page en cours. Boutons « Soumission gratuite » / « Demander une soumission » de l'en-tête et du menu mobile passés en or
 - [x] Vérifier : `check` et `build` OK, 0 erreur console, aucun débordement de 360 à 1920 px (10 pages, 10 largeurs), menu sur une ligne dès 1280 px, captures 1440/1024/768/390/360 px et survol
-- [ ] Photo du hero : version plus grande (≥ 2560 px) pour la netteté en plein écran Retina ; accord du client sur l'image (D32)
+- [x] Accord du client sur l'image (D32, 01/12/2026). Une source ≥ 2560 px reste souhaitable pour la netteté en Retina
 
 ## Lot 12 — Hero de l'accueil d'après la maquette, menu allégé  `[x]`  (reste en attente du client : D35)
 Décisions liées : D33, D34, D35 (remplacent en partie D32 et le lot 11)
@@ -161,7 +161,7 @@ Décisions liées : D33, D34, D35 (remplacent en partie D32 et le lot 11)
 - [x] « Pourquoi choisir SAV3GROUP ? » : 9ᵉ raison « Des préposés formés aux méthodes d'entretien professionnel » ; +20 ans « pour certains membres de notre équipe »
 - [x] Nouvelle photo du peintre (D35) : source 2560 px, servie jusqu'à 1600 px ; fichiers servis ≤ 148 Ko
 - [x] Vérifier : `check` et `build` OK, aucun débordement de 360 à 1920 px, captures 1440/1024/768/390/360 px et survol
-- [ ] Accord du client sur la photo du peintre (aspect généré, « SAV3group » sur la salopette, D35) ; EN du hero à relire au lot 5
+- [x] Photo du peintre acceptée par le client, qui en est responsable (D35, 01/12/2026) ; EN du hero à relire au lot 5
 - [x] Supprimer les sources non publiées : `piture+entrien.jpg` (montage du lot 11, plus utilisé) et `pienture.png`
 
 ## Lot 13 — Page Peinture en tuiles photo, menu « Services »  `[x]`  (reste en attente du client : D36)
@@ -170,7 +170,7 @@ Décisions liées : D36 (remplace en partie D27 et D34)
 - [x] « Ce que nous peignons » : 6 tuiles photo (`painting-photos.ts`), textes alternatifs FR/EN
 - [x] Menu déroulant « Services » (Entretien ménager, Peinture) : clic, clavier (Échap rend le focus), survol, repli sans JavaScript ; liste en retrait dans le menu mobile
 - [x] Vérifier : `check` et `build` OK, aucun débordement de 360 à 1920 px, aucune erreur console, captures 1440/390 px
-- [ ] Accord du client sur les 6 photos (aspect généré, « SAV3group » sur le t-shirt) ; EN à relire au lot 5
+- [x] 6 photos acceptées par le client, qui en est responsable (D36, 01/12/2026) ; EN à relire au lot 5
 
 ## Lot 14 — Équipe agrandie, Carrières allégée  `[x]`  (reste en attente du client : D37)
 Décisions liées : D37
@@ -178,7 +178,7 @@ Décisions liées : D37
 - [x] Carrières : bloc « Ce que nous valorisons » retiré (textes FR/EN)
 - [x] Vérifier : `check` et `build` OK, aucun débordement de 360 à 1920 px, aucune erreur console, captures 1440/390 px
 - [x] Photos de Mame Alassane Laye Diop et d'Oliva inversées : corrigé le 29/11/2026 (indication du client) ; Mame placé juste après le directeur
-- [ ] Confirmer avec le client : noms complets de Brel et Oliva
+- [x] « Brel » et « Oliva » suffisent d'après le client (D37, 01/12/2026)
 
 ## Lot 15 — Formulaires par courriel, logos, accueil allégé  `[x]`  (reste : mise en service D39, avis D40)
 Décisions liées : D37, D38, D39, D40
@@ -198,13 +198,29 @@ Décisions liées : D37, D38, D39, D40
 - [ ] Recueillir les premiers avis réels (avec l'accord des clients) et les ajouter à src/data/avis.json
 - [ ] 4ᵉ logo annoncé par le client
 
-## Lot 6 — Vérification finale et mise en ligne  `[ ]`  → `/lot-6`
+## Lot 6 — Vérification finale et mise en ligne  `[!]`  → `/lot-6`
 Dépend de : tous les lots
+Verdict du 01/12/2026 : **pas prêt**. Le site est déjà en ligne sur sav3group.com depuis le 29/11/2026 et il affiche des avis fictifs (voir le 1er point ci-dessous).
+- [!] **Avis fictifs en production** (décision de l'équipe le 01/12/2026 : fichier conservé tel quel, ne pas le vider ; risque signalé : avis inventés présentés comme réels, et phrase « Avis clients » de la politique de confidentialité qui dit le contraire) : `src/data/avis.json` est identique à `avis-dev.json` (20 avis inventés, « Note moyenne 4,7 sur 5 · 20 avis »). Il a été rempli au commit ccc6fe1 pour l'aperçu dev (« à vider avant toute fusion dans main »), puis fusionné dans main. Vérifié en ligne sur https://sav3group.com/ le 01/12/2026. Contraire à D40 et à la règle « ne rien inventer ». Correctif : remettre `[]` dans avis.json, puis déployer main
+- [x] Corrigé le 01/12/2026 (solution B) : `scroll-behavior: smooth` ne s'applique plus qu'avec la classe `.is-smooth`, ajoutée par reviews.js après le chargement (reviews.css, reviews.js). LCP = photo du hero 20 fois sur 20 (FR/EN, 1440/390 px) ; carrousel inchangé (boutons fluides, compteur). Lighthouse accueil FR et EN avec les avis : mobile 98, ordinateur 100, accessibilité / bonnes pratiques / SEO 100. Constat d'origine : aucun LCP mesuré tant que la section des avis est affichée (Lighthouse : `NO_LCP`, performance 0 en mobile et en ordinateur, FR et EN). Cause probable : défilement initial du carrousel (`scroll-snap-type: x mandatory`, reviews.css:263), qui arrête la mesure du LCP dans Chrome. Sans la section : LCP = photo du hero (4 essais sur 4). À corriger avant de publier de vrais avis
+- [x] Build de production (`SITE_URL=https://sav3group.com`, Node 22.23.4) : `check` sans erreur, sans avertissement ni indice (79 fichiers), 20 pages, build sans avertissement (01/12/2026)
+- [x] Lighthouse local (`wrangler dev`, vraie CSP, 01/12/2026). Accessibilité, bonnes pratiques et SEO à 100 partout. Performance, mobile / ordinateur : Entretien ménager 93 / 100 (LCP mobile 3,2 s), Soumission 100 / 100, Peinture 97 / 100 ; accueil FR et EN **sans les avis fictifs** 99 / 100 (avec les avis : 0, voir plus haut)
+- [ ] Entretien ménager, mobile : `sizes` du hero = `1422px`, alors que la photo recadrée fait ≈ 1 084 px de large (610 px × 1,78) : l'AVIF le plus lourd (129 Ko) est chargé. Tuiles des prestations : fichiers 828 px pour un affichage de 505 px (≈ 260 Ko de trop d'après Lighthouse). Non bloquant (score ≥ 90)
+- [x] Images : fichiers hero servis ≤ 177 Ko, repli JPEG compris (accueil 128/148, Entretien ménager 162/177, Peinture 97). `fetchpriority="high"`, `loading="eager"`, `decoding="auto"`, `width`/`height` ; toutes les autres photos en `lazy` + `async`. Aucune image sans `alt` (les `alt=""` vides sont les copies décoratives du bandeau de logos, en `aria-hidden`)
+- [x] Liens : 0 lien interne cassé, 0 ancre manquante (20 pages) ; `tel:+16479140426`, `tel:+15144665997`, `mailto:` info@ et smohamed@ ; 0 ressource externe. Sélecteur de langue correct sur toutes les pages. Seul écart : sur la 404 anglaise, le lien « FR » pointe vers `/404/` (307 vers `/404`, puis la 404 française) : sans conséquence
+- [x] En ligne (01/12/2026) : https et www → 301 vers https://sav3group.com/, `/services/` → 301, 404 FR et EN (statut 404, `lang="en-CA"` sur /en/xyz/), CSP stricte présente, canonical en sav3group.com, sitemap (14 URL) et robots.txt OK, aperçu dev en `noindex`. Pas d'en-tête HSTS (à activer dans Cloudflare si souhaité)
+- [x] Parcours complet en local (`wrangler dev`, envoi simulé) : accueil → carte métier → Entretien ménager → Soumission → envoi → Merci, en FR et EN, 1440 et 390 px : 4 envois réussis (réponse 200), redirection vers /merci/ ou /en/thank-you/, 0 erreur console, 0 réponse en erreur, 0 débordement horizontal. Captures prises
+- [ ] Parcours complet avec courriels **réellement reçus** : impossible tant que l'envoi n'est pas en service (D41 : Email Sending, adresses vérifiées). Ne pas tester sur la production avant (les demandes partiraient vraiment)
 - [x] Débordement horizontal de l'en-tête : disparu avec la refonte de l'en-tête (lots 12 et 13). Remesuré le 29/11/2026 : 0 débordement sur 12 pages × 9 largeurs (360 à 1920 px), aucun élément de l'en-tête hors de l'écran
 - [x] Build de production (`SITE_URL=https://sav3group.com`), `check` OK, aucune erreur de console sur 20 pages FR/EN en 1440 et 390 px avec la vraie CSP (`wrangler dev`, 29/11/2026). Redirections `/services/` OK
 - [x] Page 404 anglaise : `/en/xyz/` affichait la 404 française (Cloudflare cherche `en/404.html`). Intégration `sav3-en-404` dans `astro.config.mjs` qui copie `en/404/index.html` en `en/404.html` (29/11/2026)
 - [x] `netlify.toml` supprimé (vestige de Netlify)
 - [x] Lighthouse mobile en local (29/11/2026) : performance 94 à 100, accessibilité, bonnes pratiques et SEO 100 (accueil, Entretien ménager, Peinture, Soumission, À propos, /en/). À refaire sur le domaine définitif
-- [ ] Parcours complet : accueil → service → soumission → merci (courriels réellement reçus, D39)
-- [ ] Captures finales FR/EN, desktop/mobile
-- [ ] Checklist avant publication (voir `docs/decisions.md`)
+- [ ] Captures finales FR/EN, desktop/mobile (à refaire une fois les avis fictifs retirés)
+- [~] Checklist avant publication (`docs/decisions.md`), mise à jour le 01/12/2026 :
+      [x] politique de confidentialité finalisée ; [x] images et références : acceptées ou demandées par le client (D30, D32, D35, D36, D38) ;
+      [ ] décisions encore en attente : D2, D3, D8, D12, D13, D14, D26, consentement des personnes photographiées (D25), 4ᵉ logo (D38), mise en service de l'envoi (D39/D41) ;
+      [ ] coordonnées : téléphone et courriel OK, adresse non fournie (D5) ;
+      [ ] version EN : pas encore validée par le client (lot 5)
+- [x] Destinataires des formulaires : smohamed@ seul, choix confirmé le 01/12/2026 (D41)
+- [x] Option « Industriel » ajoutée (voir lot 4)

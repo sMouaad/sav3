@@ -1,7 +1,8 @@
 /* ==========================================================================
    SAV3GROUP — Section « Avis clients » : amélioration progressive (design docs/sav3-avis-clients/, D40).
    Sans ce fichier, tout fonctionne : les avis défilent au clavier ou au doigt.
-   Ce script ajoute seulement les boutons précédent / suivant du défilement (jamais automatique).
+   Ce script ajoute seulement les boutons précédent / suivant du défilement (jamais automatique)
+   et le défilement fluide après le chargement (voir enableSmoothScroll).
    ========================================================================== */
 (function () {
   'use strict';
@@ -103,8 +104,22 @@
     update();
   }
 
+  // Défilement fluide en CSS seulement une fois la page chargée et affichée (voir reviews.css, .is-smooth) :
+  // plus tôt, le calage initial du carrousel serait animé et arrêterait la mesure du LCP dans Chrome.
+  function enableSmoothScroll() {
+    window.requestAnimationFrame(function () {
+      window.requestAnimationFrame(function () {
+        Array.prototype.forEach.call(document.querySelectorAll('[data-reviews-viewport]'), function (viewport) {
+          viewport.classList.add('is-smooth');
+        });
+      });
+    });
+  }
+
   function init() {
     Array.prototype.forEach.call(document.querySelectorAll('[data-reviews-wall]'), initWall);
+    if (document.readyState === 'complete') enableSmoothScroll();
+    else window.addEventListener('load', enableSmoothScroll, { once: true });
   }
 
   if (document.readyState === 'loading') {

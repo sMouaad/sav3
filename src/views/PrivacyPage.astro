@@ -53,11 +53,20 @@ const updated = new Intl.DateTimeFormat(htmlLang[lang], { dateStyle: 'long', tim
         <h2>{p.sections.length + 1}. {p.officerTitle}</h2>
         {
           officer ? (
-            <p>
-              <strong>{officer.name}</strong>, {officer.title}
-              <br />
-              <a href={`mailto:${officer.email}`}>{officer.email}</a>
-            </p>
+            <>
+              <p>{p.officerIntro}</p>
+              <p>
+                {officer.name ? (
+                  <>
+                    <strong>{officer.name}</strong>, {p.officerRole}
+                  </>
+                ) : (
+                  <strong>{p.officerRole}</strong>
+                )}
+                <br />
+                <a href={`mailto:${officer.email}`}>{officer.email}</a>
+              </p>
+            </>
           ) : (
             <p>{p.officerPending}</p>
           )

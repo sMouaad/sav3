@@ -400,6 +400,7 @@ export const en: Dictionary = {
     types: [
       { value: 'Commercial', label: 'Commercial', icon: 'building' },
       { value: 'Résidentiel', label: 'Residential', icon: 'house' },
+      { value: 'Industriel', label: 'Industrial', icon: 'warehouse' },
       { value: 'Immeuble / copropriété', label: 'Building or condo', icon: 'buildings' },
       { value: 'Construction / rénovation', label: 'Construction or renovation', icon: 'hardHat' },
       { value: 'Autre', label: 'Other', icon: 'more' },
@@ -543,6 +544,8 @@ export const en: Dictionary = {
       { title: 'Changes', body: ['This policy may be updated to reflect the company’s practices and applicable regulations. The date of the last update appears at the top of this page.'] },
     ],
     officerTitle: 'Person responsible',
+    officerIntro: 'For any question about your personal information, or to request access to, correction or deletion of your information, write to:',
+    officerRole: 'Person in charge of the protection of personal information',
     officerPending: 'Contact details for the person responsible for the protection of personal information will be published before the website launches.',
   },
 

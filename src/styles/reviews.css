@@ -267,8 +267,13 @@
   border-radius: var(--rv-r-sm);
 }
 
+/*
+ * Défilement fluide (clavier, pavé tactile) activé par reviews.js seulement après le chargement de la page.
+ * Dès le départ, le calage (scroll-snap) déclencherait un défilement animé que Chrome compte comme un geste
+ * de la personne : la mesure du LCP s'arrêterait avant la photo du hero (Lighthouse : NO_LCP, lot 6).
+ */
 @media (prefers-reduced-motion: no-preference) {
-  .sav3-wall__viewport {
+  .sav3-wall__viewport.is-smooth {
     scroll-behavior: smooth;
   }
 }
