@@ -257,8 +257,8 @@ export const fr = {
     description: "Entretien ménager commercial, résidentiel et industriel à Ottawa et Gatineau : planchers, bureaux et commerces, nettoyage après construction, locations de courte durée, déménagements, entrepôts et quais de chargement.",
     eyebrow: 'Entretien ménager',
     heading: "Des solutions d'entretien complètes",
-    /** Photo de fond du hero (services/commercial/commerces-bureaux.jpg, aussi utilisée pour la tuile « Commerces et bureaux »). */
-    imageAlt: "Agente d'entretien essuyant un bureau avec un chiffon en microfibre bleu, un aspirateur posé derrière elle, dans des bureaux à aire ouverte",
+    /** Photo de fond du hero (services/hero-entretien-menager.jpg). */
+    imageAlt: "Camionnette SAV3GROUP « Entretien ménager professionnel » garée dans le stationnement d'un magasin à grande surface, à côté d'une autolaveuse et d'un panneau « Attention plancher mouillé »",
     lead: "Commercial, résidentiel ou industriel : chaque prestation est adaptée à vos lieux, à vos horaires et à vos priorités. L'étendue exacte des tâches est confirmée lors de l'évaluation.",
     jumpLabel: "Catégories d'entretien ménager",
     quoteFor: 'Demander une soumission',

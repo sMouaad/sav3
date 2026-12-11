@@ -5,7 +5,7 @@ import CtaBand from '../components/CtaBand.astro';
 import { Picture } from 'astro:assets';
 import Icon from '../components/Icon.astro';
 import { serviceItemPhotos, type ServiceItemPhoto } from '../config/service-photos';
-import heroImage from '../assets/photos/services/commercial/commerces-bureaux.jpg';
+import heroImage from '../assets/photos/services/hero-entretien-menager.jpg';
 import { useT } from '../i18n';
 import { path, type Lang } from '../i18n/routes';
 
@@ -54,7 +54,7 @@ const itemWidths = [480, 760, 1100, 1520];
     title={s.heading}
     lead={s.lead}
     crumb={t.nav.services}
-    image={{ src: heroImage, alt: s.imageAlt, side: 'start', class: 'hero-services__img' }}
+    image={{ src: heroImage, alt: s.imageAlt, side: 'end', class: 'hero-services__img' }}
   >
     <nav class="jump" aria-label={s.jumpLabel}>
       <ul role="list">
@@ -160,9 +160,14 @@ const itemWidths = [480, 760, 1100, 1520];
   .jump :global(svg) {
     color: var(--blue-600);
   }
-  /* Photo du hero : la préposée est dans le tiers droit, le texte à gauche (bureau) ou en bas (mobile). */
+  /* Photo du hero : la camionnette SAV3GROUP est à gauche ; le texte est à droite (bureau) ou en bas (mobile). */
   :global(.hero-services__img) {
-    object-position: 78% 30%;
+    object-position: 17% 40%;
+  }
+  @media (min-width: 64em) {
+    :global(.hero-services__img) {
+      object-position: 0% 45%;
+    }
   }
   .category__grid {
     display: grid;
