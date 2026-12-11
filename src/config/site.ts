@@ -59,10 +59,12 @@ export const site = {
 
   /**
    * Coordonnées directes de membres de l'équipe, affichées sous leur portrait (page À propos).
-   * Clé = clé de la photo dans src/config/team.ts. Fournies par le client le 24/11/2026.
+   * Clé = clé de la photo dans src/config/team.ts. Fournies par le client le 24/11/2026 (edilbertoJimenez : 11/12/2026,
+   * courriel donné « Admin@sav3groupe.com », corrigé en admin@sav3group.com, D42).
    */
   teamContacts: {
     director: { phone: '+1 (514) 466-5997', email: 'smohamed@sav3group.com' },
+    edilbertoJimenez: { phone: '+1 (343) 998-4888', email: 'admin@sav3group.com' },
   } as Record<string, { phone: string | null; email: string | null }>,
 
   /**

@@ -19,23 +19,26 @@ const a = t.about;
 const xp = t.home.whyUs.experience;
 
 /*
- * Grille de l'équipe : 2 colonnes, puis 4 colonnes à partir de 48em (conteneur max 76rem, écart 0,625rem).
- * Le directeur (1er membre) occupe 2 × 2 cases ; la tuile Carrières ferme la grille.
- * Avec 9 membres (D37), les portraits remplissent exactement la grille (4 + 8 = 12 cases) : 4 × 3 en version bureau,
- * 2 × 6 en mobile. La tuile Carrières forme alors un bandeau sur toute la largeur, sous les portraits.
- * Si le nombre de membres change, revoir l'étendue de .tile--join pour garder une grille sans trou.
+ * Grille de l'équipe : 2 colonnes, puis 8 pistes à partir de 48em (conteneur max 76rem, écart 0,625rem).
+ * Rangée de direction (D42, 11/12/2026) : les `leadCount` premiers membres, côte à côte et centrés
+ * (3 pistes chacun, pistes 2 à 7 ; ≈ 28,1rem au maximum, réduits à la demande du client : avant, le directeur
+ * occupait 2 × 2 cases, ≈ 37,8rem). En mobile, ils prennent toute la largeur, l'un sous l'autre.
+ * Les autres portraits prennent 2 pistes (4 par rangée) : avec 8 membres, ils remplissent exactement 2 rangées.
+ * La tuile Carrières forme un bandeau sur toute la largeur, sous les portraits.
+ * Si le nombre de membres change, revoir la grille pour garder des rangées sans trou.
  *
  * `sizes` : largeur réellement affichée (les cases gardent le ratio des sources, pas de recadrage notable).
- * - case simple : (76rem − 3 écarts) / 4 ≈ 18,6rem au maximum, 25vw en dessous ; en mobile, (100vw − 2 gouttières − écart) / 2 < 50vw ;
- * - directeur : ≈ 37,8rem au maximum, 50vw en dessous ; en mobile, < 100vw.
+ * - case simple : (76rem − 3 écarts) / 4 ≈ 18,5rem au maximum, 25vw en dessous ; en mobile, (100vw − 2 gouttières − écart) / 2 < 50vw ;
+ * - direction : ≈ 28,1rem au maximum, 3/8 de la largeur (< 38vw) en dessous ; en mobile, < 100vw.
  */
+const leadCount = 2;
 const sizesSingle = '(min-width: 76em) 19rem, (min-width: 48em) 25vw, 50vw';
-const sizesDouble = '(min-width: 76em) 38rem, (min-width: 48em) 50vw, 100vw';
+const sizesLead = '(min-width: 76em) 29rem, (min-width: 48em) 38vw, 100vw';
 
 const members = a.team.members.map((m, i) => ({
   ...m,
   image: teamPhoto(m.photo),
-  lead: i === 0,
+  lead: i < leadCount,
   contact: site.teamContacts[m.photo] ?? null,
 }));
 ---
@@ -84,8 +87,8 @@ const members = a.team.members.map((m, i) => ({
                 <Picture
                   src={m.image}
                   alt={m.imageAlt}
-                  widths={m.lead ? [480, 720, 1088] : [240, 360, 480, 720]}
-                  sizes={m.lead ? sizesDouble : sizesSingle}
+                  widths={m.lead ? [360, 480, 720, 960] : [240, 360, 480, 720]}
+                  sizes={m.lead ? sizesLead : sizesSingle}
                   formats={['avif', 'webp']}
                   loading="lazy"
                   decoding="async"
@@ -208,8 +211,7 @@ const members = a.team.members.map((m, i) => ({
     background: #2e3034; /* gris du fond studio des portraits, visible avant le chargement */
   }
   .tile--lead {
-    grid-column: span 2;
-    grid-row: span 2;
+    grid-column: 1 / -1;
   }
   .tile figure {
     height: 100%;
@@ -247,7 +249,11 @@ const members = a.team.members.map((m, i) => ({
     font-weight: 600;
   }
   .tile--lead figcaption {
-    padding: 5rem clamp(1.25rem, 3vw, 2rem) clamp(1.25rem, 3vw, 2rem);
+    padding: 5rem clamp(1rem, 2vw, 2rem) clamp(1.25rem, 3vw, 2rem);
+  }
+  /* Coordonnées l'une sous l'autre : les deux légendes de la rangée de direction gardent la même hauteur. */
+  .tile--lead .tile__contact {
+    flex-direction: column;
   }
   .tile--lead .tile__name {
     font-size: clamp(1.25rem, 1rem + 1.2vw, 1.75rem);
@@ -334,13 +340,28 @@ const members = a.team.members.map((m, i) => ({
   }
 
   @media (min-width: 48em) {
+    /* 8 pistes : portrait simple sur 2 (4 par rangée), direction sur 3, centrée (pistes 2 à 7). */
     .team__grid {
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: repeat(8, minmax(0, 1fr));
       gap: 0.625rem;
     }
-    /* Le directeur partage ses rangées avec des portraits 3:4 : il en prend la hauteur exacte. */
+    .tile {
+      grid-column: span 2;
+    }
     .tile--lead {
-      aspect-ratio: auto;
+      grid-column: span 3;
+    }
+    .tile--lead:first-child {
+      grid-column: 2 / span 3;
+    }
+    .tile--join {
+      grid-column: 1 / -1;
+    }
+  }
+  /* Tuiles de direction les plus étroites (≈ 16rem) : courriel sur une ligne, sans coupure. */
+  @media (min-width: 48em) and (max-width: 63.99em) {
+    .tile--lead .tile__contact a {
+      font-size: var(--fs-xs);
     }
     /* Bandeau Carrières : titre à gauche, lien à droite */
     .tile--join a {

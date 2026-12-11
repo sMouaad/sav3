@@ -498,7 +498,7 @@ export const fr = {
    * `lead` et `goal.text` : textes de l'ancienne section « À propos » de l'accueil (retirée en D22), repris ici sans la devise.
    * Le chiffre d'expérience vient de home.whyUs.experience (D23) et la tuile Carrières de home.careers : pas de doublon.
    * `team.members` : ordre d'affichage de la grille. `photo` = clé de src/config/team.ts ; `imageAlt` décrit la photo affichée.
-   *   Noms fournis par le client le 24/11/2026 (D25). `role` vide = poste non fourni (À COMPLÉTER) : seul le nom s'affiche.
+   *   Les 2 premiers forment la rangée de direction (D42). Noms fournis par le client le 24/11/2026 (D25). `role` vide = poste non fourni (À COMPLÉTER) : seul le nom s'affiche.
    */
   about: {
     title: 'À propos de SAV3GROUP | Entretien ménager à Ottawa–Gatineau',
@@ -514,6 +514,7 @@ export const fr = {
       title: 'Notre équipe',
       members: [
         { photo: 'director', name: 'Sadi Mohamed Akram', role: 'Directeur des opérations', imageAlt: 'Portrait de Sadi Mohamed Akram, souriant, en complet sombre, chemise blanche et cravate noire, une épinglette SAV3 au revers' },
+        { photo: 'edilbertoJimenez', name: 'Edilberto Jimenez', role: "Directeur de l'administration", imageAlt: "Portrait d'Edilberto Jimenez, aux cheveux gris et à lunettes noires, en complet sombre, chemise blanche et cravate marine, une épinglette SAV3 au revers" },
         { photo: 'mameAlassaneLayeDiop', name: 'Mame Alassane Laye Diop', role: "Chef d'équipe", imageAlt: 'Portrait de Mame Alassane Laye Diop en chemise noire boutonnée, le logo SAV3 GROUP brodé sur la poitrine' },
         { photo: 'louineMarckRolens', name: 'Louiné Marck Rolens', role: '', imageAlt: "Louiné Marck Rolens, souriant, en polo noir SAV3GROUP et gants jetables, derrière un chariot d'entretien avec vadrouille, vaporisateurs et essuie-tout" },
         { photo: 'saidZouak', name: 'Said Zouak', role: '', imageAlt: 'Said Zouak, barbu et à lunettes, en polo noir SAV3GROUP, les mains jointes devant lui' },

@@ -1,5 +1,6 @@
 import type { ImageMetadata } from 'astro';
 import director from '../assets/photos/equipe/directeur-operations.jpg';
+import edilbertoJimenez from '../assets/photos/equipe/edilberto-jimenez.jpg';
 import louineMarckRolens from '../assets/photos/equipe/louine-marck-rolens.jpg';
 import saidZouak from '../assets/photos/equipe/said-zouak.jpg';
 import abigailBercy from '../assets/photos/equipe/abigail-bercy.jpg';
@@ -14,6 +15,7 @@ import oliva from '../assets/photos/equipe/oliva.jpg';
  * (PNG d'origine fournis par le client, convertis en JPEG qualité 88 ; originaux supprimés le 28/11/2026).
  * Noms des personnes fournis par le client le 24/11/2026 (noms des fichiers PNG).
  * Mame Alassane Laye Diop, Brel et Oliva : photos et noms fournis le 29/11/2026 (D37).
+ * Edilberto Jimenez (directeur de l'administration) : photo, poste et coordonnées fournis le 11/12/2026 (D42).
  *
  * Les noms, postes et textes alternatifs sont dans `about.team.members` (src/i18n/fr.ts et en.ts),
  * qui renvoient à ces photos par leur clé. Pour ajouter une personne :
@@ -23,6 +25,7 @@ import oliva from '../assets/photos/equipe/oliva.jpg';
  */
 export const teamPhotos = {
   director,
+  edilbertoJimenez,
   louineMarckRolens,
   saidZouak,
   abigailBercy,

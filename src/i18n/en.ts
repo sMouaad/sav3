@@ -477,6 +477,7 @@ export const en: Dictionary = {
       title: 'Our team',
       members: [
         { photo: 'director', name: 'Sadi Mohamed Akram', role: 'Director of Operations', imageAlt: 'Portrait of Sadi Mohamed Akram, smiling, in a dark suit, white shirt and black tie, with a SAV3 pin on the lapel' },
+        { photo: 'edilbertoJimenez', name: 'Edilberto Jimenez', role: 'Director of Administration', imageAlt: 'Portrait of Edilberto Jimenez, with grey hair and black glasses, in a dark suit, white shirt and navy tie, with a SAV3 pin on the lapel' },
         { photo: 'mameAlassaneLayeDiop', name: 'Mame Alassane Laye Diop', role: 'Team Lead', imageAlt: 'Portrait of Mame Alassane Laye Diop in a black button-up shirt with the SAV3 GROUP logo embroidered on the chest' },
         { photo: 'louineMarckRolens', name: 'Louiné Marck Rolens', role: '', imageAlt: 'Louiné Marck Rolens, smiling, in a black SAV3GROUP polo and disposable gloves, behind a cleaning cart with a mop, spray bottles and paper towels' },
         { photo: 'saidZouak', name: 'Said Zouak', role: '', imageAlt: 'Said Zouak, bearded and wearing glasses, in a black SAV3GROUP polo, hands clasped in front' },
