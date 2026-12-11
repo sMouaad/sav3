@@ -63,7 +63,7 @@ export const site = {
    * courriel donné « Admin@sav3groupe.com », corrigé en admin@sav3group.com, D42).
    */
   teamContacts: {
-    director: { phone: '+1 (514) 466-5997', email: 'smohamed@sav3group.com' },
+    director: { phone: '+1 (343) 254-4940', email: 'smohamed@sav3group.com' },
     edilbertoJimenez: { phone: '+1 (343) 998-4888', email: 'admin@sav3group.com' },
   } as Record<string, { phone: string | null; email: string | null }>,
 
