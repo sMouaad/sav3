@@ -258,7 +258,7 @@ export const fr = {
     eyebrow: 'Entretien ménager',
     heading: "Des solutions d'entretien complètes",
     /** Photo de fond du hero (services/hero-entretien-menager.jpg). */
-    imageAlt: "Camionnette SAV3GROUP « Entretien ménager professionnel » garée dans le stationnement d'un magasin à grande surface, à côté d'une autolaveuse et d'un panneau « Attention plancher mouillé »",
+    imageAlt: "Camionnette SAV3GROUP « Commercial & Residential Cleaning » garée dans le stationnement d'un magasin à grande surface, à côté d'une autolaveuse et d'un panneau « Attention plancher mouillé »",
     lead: "Commercial, résidentiel ou industriel : chaque prestation est adaptée à vos lieux, à vos horaires et à vos priorités. L'étendue exacte des tâches est confirmée lors de l'évaluation.",
     jumpLabel: "Catégories d'entretien ménager",
     quoteFor: 'Demander une soumission',

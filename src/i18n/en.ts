@@ -244,7 +244,7 @@ export const en: Dictionary = {
     description: 'Commercial, residential and industrial cleaning in Ottawa and Gatineau: floor care, offices and stores, post-construction cleaning, short-term rentals, moves, warehouses and loading docks.',
     eyebrow: 'Cleaning',
     heading: 'Complete cleaning solutions',
-    imageAlt: 'SAV3GROUP “Entretien ménager professionnel” van parked in a big-box store parking lot, next to a floor scrubber and a “Wet floor” sign',
+    imageAlt: 'SAV3GROUP “Commercial & Residential Cleaning” van parked in a big-box store parking lot, next to a floor scrubber and a “Wet floor” sign',
     lead: 'Commercial, residential or industrial: every service is adapted to your space, your schedule and your priorities. The exact scope of work is confirmed during the assessment.',
     jumpLabel: 'Cleaning categories',
     quoteFor: 'Request a quote',

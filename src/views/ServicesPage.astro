@@ -55,6 +55,7 @@ const itemWidths = [480, 760, 1100, 1520];
     lead={s.lead}
     crumb={t.nav.services}
     image={{ src: heroImage, alt: s.imageAlt, side: 'end', class: 'hero-services__img' }}
+    class="hero-services"
   >
     <nav class="jump" aria-label={s.jumpLabel}>
       <ul role="list">
@@ -162,11 +163,38 @@ const itemWidths = [480, 760, 1100, 1520];
   }
   /* Photo du hero : la camionnette SAV3GROUP est à gauche ; le texte est à droite (bureau) ou en bas (mobile). */
   :global(.hero-services__img) {
-    object-position: 17% 40%;
+    object-position: 9% 40%;
   }
   @media (min-width: 64em) {
     :global(.hero-services__img) {
       object-position: 0% 45%;
+    }
+  }
+  /*
+   * Voile plus léger et neutre que celui de PageHero (bleu marine), pour laisser voir la photo.
+   * Il reste assez sombre derrière le texte pour un contraste AA (vérifié à 360, 390 et 1440 px).
+   */
+  :global(.hero-services.page-hero--photo)::before {
+    background: linear-gradient(
+      0deg,
+      rgb(8 12 20 / 0.7) 0%,
+      rgb(8 12 20 / 0.6) 55%,
+      rgb(8 12 20 / 0.58) 76%,
+      rgb(8 12 20 / 0.15) 90%,
+      rgb(8 12 20 / 0) 100%
+    );
+  }
+  @media (min-width: 64em) {
+    :global(.hero-services.page-hero--photo)::before {
+      /* --text-edge : distance entre le bord droit et le début du texte (.container + .page-hero__copy de 42rem). */
+      --text-edge: calc((100% - min(var(--container), 100% - 2 * var(--gutter))) / 2 + 42rem);
+      background: linear-gradient(
+        270deg,
+        rgb(8 12 20 / 0.62) 0%,
+        rgb(8 12 20 / 0.56) calc(var(--text-edge) + 1rem),
+        rgb(8 12 20 / 0.15) calc(var(--text-edge) + 8rem),
+        rgb(8 12 20 / 0) calc(var(--text-edge) + 16rem)
+      );
     }
   }
   .category__grid {
