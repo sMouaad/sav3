@@ -38,6 +38,9 @@ const photoFor = (key: string | undefined) => {
  * ~24vw (64–76em, 2 colonnes dans la colonne droite), 323 px au-delà (conteneur plafonné).
  */
 const itemSizes = '(min-width: 76em) 440px, (min-width: 64em) 34vw, (min-width: 40em) 60vw, 125vw';
+/** Photo au format de la tuile (4:3 ou plus haute, ex. lavage-haute-pression) : pas de recadrage, affichée à la largeur de la tuile. */
+const itemSizesTileRatio = '(min-width: 76em) 330px, (min-width: 64em) 26vw, (min-width: 40em) 45vw, 94vw';
+const sizesFor = (photo: { width: number; height: number }) => (photo.width / photo.height > 4 / 3 + 0.01 ? itemSizes : itemSizesTileRatio);
 const itemWidths = [480, 760, 1100, 1520];
 ---
 
@@ -105,7 +108,7 @@ const itemWidths = [480, 760, 1100, 1520];
                             alt={item.imageAlt ?? ''}
                             width={1100}
                             widths={itemWidths.filter((w) => w <= photo.width)}
-                            sizes={itemSizes}
+                            sizes={sizesFor(photo)}
                             formats={['avif', 'webp']}
                             loading="lazy"
                             decoding="async"

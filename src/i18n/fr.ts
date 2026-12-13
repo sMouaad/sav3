@@ -88,6 +88,8 @@ export const fr = {
           items: [
             { photo: 'apres-construction', imageAlt: "Agent d'entretien masqué aspirant la poussière le long d'un mur, dans un local vide où restent des matériaux de rénovation", title: 'Nettoyage après construction ou rénovation', text: "Dépoussiérage des surfaces, nettoyage des vitres accessibles et lavage des planchers avant l'ouverture ou la réoccupation des locaux." },
             { photo: 'profondeur-ponctuel', imageAlt: "Agent d'entretien accroupi frottant le pied d'un comptoir d'accueil avec une brosse électrique, à côté de son chariot", title: 'Nettoyage en profondeur ponctuel', text: 'Remise en état des espaces qui nécessitent un entretien plus poussé, notamment après des travaux, un déménagement ou une période de fort achalandage.' },
+            /** BROUILLON (lot 16, D43) : d'après le message du client du 13/12/2026. Unité des « 120 degrés » à confirmer. */
+            { photo: 'lavage-haute-pression', imageAlt: "Laveuse à pression rouge aux couleurs de SAV3GROUP, sur quatre roues, avec un cylindre en inox et un moteur noir, posée sur une dalle de béton dans une cour extérieure", title: 'Lavage à haute pression et enlèvement des gommes à mâcher', text: 'Lavage à haute pression des garages et des patios, et enlèvement des gommes à mâcher incrustées au sol avec une machine de 5 000 PSI pouvant atteindre 120 degrés.' },
           ],
         },
       ],
@@ -110,6 +112,8 @@ export const fr = {
             { photo: 'menage-regulier', imageAlt: "Agente d'entretien passant l'aspirateur sur le tapis d'un salon", title: 'Ménage résidentiel régulier', text: 'Dépoussiérage, aspiration, lavage des sols et entretien de la cuisine et des salles de bain, selon la fréquence souhaitée.' },
             { photo: 'grand-menage', imageAlt: "Agente d'entretien accroupie nettoyant une plinthe avec une brosse et un chiffon en microfibre", title: 'Grand ménage ponctuel', text: "Nettoyage approfondi des surfaces, des plinthes et des zones difficiles d'accès." },
             { photo: 'lavage-vitres', imageAlt: "Agente d'entretien lavant une grande fenêtre avec une raclette, un seau bleu à ses pieds et un jardin à l'extérieur", title: 'Lavage de vitres résidentielles', text: 'Nettoyage des vitres intérieures et extérieures accessibles, des portes vitrées et des cadres.' },
+            /** BROUILLON (lot 16, D43) : d'après le message du client du 13/12/2026. Unité des « 120 degrés » à confirmer. */
+            { photo: 'lavage-haute-pression', imageAlt: "Laveuse à pression rouge aux couleurs de SAV3GROUP, sur quatre roues, avec un cylindre en inox et un moteur noir, posée sur une dalle de béton dans une cour extérieure", title: 'Lavage à haute pression des garages et des patios', text: 'Lavage à haute pression des garages et des patios avec une machine de 5 000 PSI pouvant atteindre 120 degrés.' },
           ],
         },
       ],
@@ -440,6 +444,7 @@ export const fr = {
       { value: 'Vitres accessibles', label: 'Vitres accessibles' },
       { value: 'Grand ménage', label: 'Grand ménage' },
       { value: 'Préposé de jour', label: "Préposé à l'entretien de jour" },
+      { value: 'Lavage à haute pression', label: 'Lavage à haute pression' },
       { value: 'Peinture', label: 'Peinture' },
       { value: 'Autre service', label: 'Autre service' },
     ],

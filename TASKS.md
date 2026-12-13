@@ -198,6 +198,16 @@ Décisions liées : D37, D38, D39, D40
 - [ ] Recueillir les premiers avis réels (avec l'accord des clients) et les ajouter à src/data/avis.json
 - [ ] 4ᵉ logo annoncé par le client
 
+## Lot 16 — Lavage à haute pression  `[x]`  (reste en attente du client : D43)
+Décisions liées : D43
+- [x] Photo de la laveuse à pression fournie le 13/12/2026 (PNG 1280 × 960) convertie en JPEG (`src/assets/photos/services/lavage-haute-pression.jpg`, 195 Ko, servie en AVIF/WebP)
+- [x] Tuile « Lavage à haute pression et enlèvement des gommes à mâcher » (Commercial › Nettoyage spécialisé) et tuile « Lavage à haute pression des garages et des patios » (Résidentiel), même photo ; textes d'après le message du client seulement, marqués BROUILLON
+- [x] Option « Lavage à haute pression » dans le formulaire de soumission (acceptée par le Worker, qui lit `quote.services`)
+- [x] `sizes` des tuiles adapté aux photos au format 4:3 (non recadrées)
+- [x] EN : même structure, traduction provisoire (à relire au lot 5)
+- [x] Vérifier : `check` et `build` OK ; captures 1440 et 390 px, aucun débordement
+- [ ] Unité des « 120 degrés » (°C ou °F) et emplacement des tuiles à confirmer par le client (D43)
+
 ## Lot 6 — Vérification finale et mise en ligne  `[!]`  → `/lot-6`
 Dépend de : tous les lots
 Verdict du 01/12/2026 : **pas prêt**. Le site est déjà en ligne sur sav3group.com depuis le 29/11/2026 et il affiche des avis fictifs (voir le 1er point ci-dessous).

@@ -84,6 +84,8 @@ export const en: Dictionary = {
           items: [
             { photo: 'apres-construction', imageAlt: 'Masked cleaner vacuuming dust along a wall in an empty space where renovation materials remain', title: 'Post-construction or renovation cleaning', text: 'Dusting of surfaces, cleaning of accessible windows and floor washing before the premises open or are reoccupied.' },
             { photo: 'profondeur-ponctuel', imageAlt: 'Cleaner crouching to scrub the base of a reception counter with a power brush, next to a cart', title: 'One-time deep cleaning', text: 'Restoring spaces that need more thorough care, especially after work, a move or a period of heavy traffic.' },
+            /** DRAFT (lot 16, D43), from the client's message of 13/12/2026. Unit of the "120 degrees" to be confirmed. */
+            { photo: 'lavage-haute-pression', imageAlt: 'Red SAV3GROUP pressure washer on four wheels, with a stainless steel cylinder and a black engine, standing on a concrete slab in an outdoor yard', title: 'Pressure washing and chewing gum removal', text: 'Pressure washing of garages and patios, and removal of chewing gum stuck to the ground with a 5,000 PSI machine that can reach 120 degrees.' },
           ],
         },
       ],
@@ -106,6 +108,8 @@ export const en: Dictionary = {
             { photo: 'menage-regulier', imageAlt: 'Cleaner vacuuming the rug in a living room', title: 'Regular home cleaning', text: 'Dusting, vacuuming, floor washing and kitchen and bathroom upkeep, at the frequency you choose.' },
             { photo: 'grand-menage', imageAlt: 'Cleaner crouching to clean a baseboard with a brush and a microfibre cloth', title: 'One-time deep cleaning', text: 'Thorough cleaning of surfaces, baseboards and hard-to-reach areas.' },
             { photo: 'lavage-vitres', imageAlt: 'Cleaner washing a large window with a squeegee, a blue bucket at her feet and a garden outside', title: 'Residential window cleaning', text: 'Cleaning of accessible interior and exterior windows, glass doors and frames.' },
+            /** DRAFT (lot 16, D43), from the client's message of 13/12/2026. Unit of the "120 degrees" to be confirmed. */
+            { photo: 'lavage-haute-pression', imageAlt: 'Red SAV3GROUP pressure washer on four wheels, with a stainless steel cylinder and a black engine, standing on a concrete slab in an outdoor yard', title: 'Pressure washing of garages and patios', text: 'Pressure washing of garages and patios with a 5,000 PSI machine that can reach 120 degrees.' },
           ],
         },
       ],
@@ -414,6 +418,7 @@ export const en: Dictionary = {
       { value: 'Vitres accessibles', label: 'Accessible windows' },
       { value: 'Grand ménage', label: 'Deep cleaning' },
       { value: 'Préposé de jour', label: 'Day porter' },
+      { value: 'Lavage à haute pression', label: 'Pressure washing' },
       { value: 'Peinture', label: 'Painting' },
       { value: 'Autre service', label: 'Other service' },
     ],

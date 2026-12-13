@@ -27,6 +27,8 @@ import quaisChargement from '../assets/photos/services/industriel/quais-chargeme
 import depoussierageSurfaces from '../assets/photos/services/industriel/depoussierage-surfaces.jpg';
 import espacesPersonnel from '../assets/photos/services/industriel/espaces-personnel.jpg';
 import apresTravauxIndustriel from '../assets/photos/services/industriel/apres-travaux-industriel.jpg';
+/* Lavage à haute pression (lot 16, 13/12/2026) : utilisée en Commercial et en Résidentiel. */
+import lavageHautePression from '../assets/photos/services/lavage-haute-pression.jpg';
 
 /**
  * Une photo par prestation, fournie par le client (commercial et résidentiel le 24/11/2026,
@@ -59,6 +61,7 @@ export const serviceItemPhotos = {
   'depoussierage-surfaces': depoussierageSurfaces,
   'espaces-personnel': espacesPersonnel,
   'apres-travaux-industriel': apresTravauxIndustriel,
+  'lavage-haute-pression': lavageHautePression,
 } satisfies Record<string, ImageMetadata>;
 
 export type ServiceItemPhoto = keyof typeof serviceItemPhotos;
